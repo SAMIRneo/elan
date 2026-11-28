@@ -1,6 +1,6 @@
-# Élan ⚡ — muscu • cardio • streak
+# Élan — carnet d'entraînement
 
-**🌐 En ligne** : https://samirneo.github.io/elan/ (GitHub Pages, dépôt `SAMIRneo/elan`, branche `master`, dossier `/elan`). Tout le projet est rangé dans ce dossier ; `index.html` est la page servie et `elan.html` en est une copie.
+**🌐 En ligne** : https://samirneo.github.io/elan/ (GitHub Pages, dépôt `SAMIRneo/elan`, branche `master`, dossier `/elan`). Tout le projet est rangé dans ce dossier ; `index.html` est la page servie et `elan.html` en est une copie. La DA et la logique sont désormais dans `styles.css` et `app.js` (phase 0 du plan « challenger Hevy », voir `PRODUCT-BRIEF.md`).
 
 Version 4 — **reconstruite de zéro**. La v3 multi-sport était trop éparpillée : on resserre tout autour de trois piliers — **musculation, cardio, streak** — en gardant ce qui servait vraiment (progression, poids/IMC, exos, défis, nutrition, cycle, Panthéon) et en supprimant les sports variés (padel, escalade, natation, volley…), remplacés par un **onglet Cardio complet** (course, vélo, corde, rameur, HIIT, marche).
 
@@ -33,17 +33,52 @@ L'avatar par défaut est une **silhouette vectorielle** (plus d'emoji 👤). Les
 
 Les animations CSS (flamme, cadres, titres, sweeps) restent appliquées par-dessus. Navigation basse sur 5 entrées (Jour / Muscu / ＋ / Cardio / Progrès) ; le menu ☰ donne accès aux écrans secondaires.
 
-## Design
+## Phases 2 à 4 — intelligence, portabilité, écosystème
 
-Dark-first : fond `#0a0a0c`, cartes `#16161a`, **lime électrique `#ccff00`** réservé aux actions et à la progression. Mode clair complet en miroir ; l'accent est automatiquement assombri en clair pour garder le contraste, et la couleur du texte d'action est choisie d'après la luminance WCAG. DA Olympe limitée au Panthéon, aux badges et aux rangs. Cibles tactiles ≥ 44 px, français tutoyé.
+- **Phase 2** : cycle d'entraînement (Force / Volume / Endurance / Équilibre), rapport hebdomadaire calculé localement (3 insights), détection de stagnation sur 3 séances, rappels `Notification` quotidiens activables.
+- **Phase 3** : export/import **chiffré** (AES-GCM, clé PBKDF2 dérivée d'une phrase secrète, aucun serveur), horodatage de la dernière sauvegarde dans Profil. *La sync cloud multi-appareils n'est pas implémentée : elle nécessite un backend et un choix d'hébergement.*
+- **Phase 4** : suivi **GPS** des séances cardio (Geolocation API + distance haversine, aucun envoi réseau), défis partagés par code (Web Share API / presse-papiers), codes d'ami. *Pas d apps natives ni d'intégration Apple Health / Garmin dans cette version.*
+
+## Phase 1 — parité Hevy (en cours)
+
+Fonctionnalités ajoutées :
+
+- **Import Hevy** (CSV ou JSON) depuis le menu Comptes : fusion des séances, détection automatique des exercices (création des exos inconnus), ignore les doublons, conserve les données existantes.
+- **Suggestion de progression** : pour chaque exo, prochaine charge/répétitions calculée depuis la dernière séance (incrément 2,5 kg si ≥ 8 reps), 1RM estimé par Epley. Affichée sur Jour (« Prochain pas ») et dans la séance.
+- **Timer de repos** : boutons 60/90/120 s, compte à rebours et barre de progression dans la séance muscu.
+- **Routines avec objectifs** : l'éditeur de programme permet de définir kg/reps cibles par exercice ; ils pré-remplissent les séries au démarrage de la séance.
+- **Historique par exercice** dans Progrès : courbe de charge, 1RM estimé, meilleures séries et sélecteur d'exercice.
+- **Fiches exercices** : bouton « Fiche » dans le catalogue, avec animation locale, description et points clés pour les exos principaux (repli générique par groupe musculaire).
+
+## Architecture (phase 0 — challenger Hevy)
+
+Le monolithe a été découpé en trois fichiers locaux, sans dépendance ni CDN :
+
+- `index.html` — structure, CSP, liens vers les assets (~1,4 Ko) ; `elan.html` en est une copie synchro.
+- `styles.css` — toute la DA (tokens v6 + surcharge v7 + correctifs accessibilité), ~32 Ko.
+- `js/01-core.js` à `js/10-boot.js` — la logique découpée par domaine : utilitaires/icônes/catalogues, état & stockage, logique métier, compagnon, rendu, vues, feuilles, handlers, actions, démarrage (~128 Ko au total). chargés dans l'ordre comme scripts classiques (scope global partagé).
+- `DESIGN.md` — design system (tokens, typographie, composants, motion, a11y).
+- `PRODUCT-BRIEF.md` — cadrage produit « challenger Hevy » (roadmap, prix, métriques).
+
+Le service worker précache `styles.css` et les 10 fichiers `js/` (`CACHE` `elan-v67`). Les fichiers sont chargés dans l'ordre dans `index.html` ; ils partagent le scope global (pas de bundler, pas d'import). Prochaine étape : convertir ces scripts en modules ES avec import/exports explicites une fois la parité Hevy engagée.
+
+## Design (v7 — Athlete OS)
+
+Direction « data-first » : fond obsidienne bleuté `#0b0d10`, surfaces `#171c23` → `#28313b`, **accent lime `#c8ff3d`** et ambre `#ffb347` pour les records. Chiffres en monospace tabulaire très grands, titres condensed, libellés 9–10 px en majuscules espacées. L'écran Jour est une **grille bento** (série en héros, objectif avec anneau de progression, volume 7 jours avec sparkline, défi, humeur, objectif du jour). La navigation basse devient un **dock flottant** en pilule avec bouton `＋` circulaire et indicateur actif lime ; les icônes SVG remplacent les emojis dans la nav, l'en-tête et les titres d'écran (🔥 💎 sont conservés). Sur ≥ 1280 px, la coquille s'organise en rail latéral + contenu + panneau compagnon. Les compteurs s'animent à l'ouverture, les barres et anneaux se remplissent — le tout désactivé par `prefers-reduced-motion`.
+
+Mode clair en miroir : accent assombri `#4f6b00` pour préserver le contraste (WCAG AA). Cibles tactiles ≥ 44 px, français tutoyé.
+
+**Compagnon** : personnage **pixel art en corps entier**, placé sur le côté gauche de l'app, avec une **bulle dorée qui s'anime quand il parle** (bordure or, halo, lettrage espacé). Sur écran large (≥ 1280 px), il occupe la marge de gauche en grand (192 × 288 px) ; sur écran étroit il reste compact en bas (64 × 96 px). Feuilles de sprites `assets/coach-apollon.png` (laurier,drapé clair) et `assets/coach-athena.png` (casque d'or, tunique bleue) : **6 poses × 2 frames de bouche** (fermée / ouverte), rendu `image-rendering:pixelated`. La bouche bat pendant le message, la pose change au message suivant, toutes les 9 secondes et via le bouton « Changer de pose » dans la modale. **Apollon** pour les profils homme, ton solaire et direct ; **Athéna** pour les profils femme, ton bienveillant. Le compagnon peut être masqué depuis Profil.
+
+**Bonhommes d'exercice** : la feuille locale `assets/ex-figures.png` contient **un personnage unique par exercice** : 97 exos × 2 frames = 194 cases (14 × 14). Chaque exercice a son propre geste et sa propre variation (angle, couleur du matériel, teinte du haut) : développé couché, incliné, écarté, pompes, dips, tractions, tirage, rowing, soulevé de terre, shrug, élévations, curl, extension triceps, kickback, squat, presse à cuisses, fentes, leg extension/curl, hip thrust, mollets, crunch, gainage, ab wheel, course, vélo, rameur, corde, marche, étirements… L'association se fait par ID dans `EX_FIG_DATA.map`, avec repli par groupe musculaire pour les exos personnalisés. Les bonhommes apparaissent dans le catalogue, la séance muscu, le sélecteur, l'écran cardio et les activités récentes. Aucun asset distant : l'app reste hors-ligne.
 
 ## Contraintes (à respecter pour toute modification)
 
-1. Tout dans `index.html` — pas de fichiers CSS/JS séparés, zéro dépendance
+1. Zéro dépendance externe : `index.html` (structure), `styles.css` (DA), `app.js` (logique) — tous servis en local, aucun CDN. `elan.html` reste une copie synchro de `index.html`
 2. Zéro backend, données en localStorage (`el-v1:<compte>`), comptes dans `sg-accounts`
 3. Version de données `v:5` (actuelle) — `v:4` est **migrée automatiquement une seule fois** (un ancien exo « 1 poids / 1 reps » devient 1 série) et une copie de l'ancien format est conservée dans `el-v4-backup:<compte>` avant conversion ; toute structure plus ancienne déclenche une remise à zéro
 4. Toute nouvelle couleur a sa déclinaison light **et** dark dans les tokens
-5. **Incrémenter `CACHE` dans `sw.js` à chaque modification** (actuellement `elan-v55`) — la page est network-first avec `cache:"no-store"` pour éviter les 304 masquant une nouvelle version, mais retombe sur le cache si la réponse n'est pas ok
+5. **Incrémenter `CACHE` dans `sw.js` à chaque modification** (actuellement `elan-v69`) — la page est network-first avec `cache:"no-store"` pour éviter les 304 masquant une nouvelle version, mais retombe sur le cache si la réponse n'est pas ok
 6. Cibles tactiles ≥ 44 px
 7. L'onglet Cycle n'apparaît que si `profile.sexe === "femme"`
 

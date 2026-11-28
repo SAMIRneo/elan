@@ -1,5 +1,6 @@
-const CACHE="elan-v55";
-const CRITICAL=["./","./index.html","./manifest.webmanifest","./icon.svg","./icon-192.png","./icon-512.png"];
+const CACHE="elan-v69";
+const CRITICAL=["./","./index.html","./styles.css","./js/01-core.js","./js/02-state.js","./js/03-logic.js","./js/04-coach.js","./js/05-app.js","./js/06-views.js","./js/07-sheets.js","./js/08-handlers.js","./js/09-actions.js","./js/10-boot.js","./manifest.webmanifest","./icon.svg","./icon-192.png","./icon-512.png",
+  "./assets/ex-figures.png","./assets/coach-apollon.png","./assets/coach-athena.png"];
 const OPTIONAL=[
   "./assets/cos-flame-gold.jpg","./assets/cos-flame-ice.jpg","./assets/cos-flame-rainbow.jpg",
   "./assets/cos-title-pr.jpg","./assets/cos-title-streak.jpg","./assets/cos-title-olympe.jpg",
@@ -12,9 +13,8 @@ const OPTIONAL=[
 self.addEventListener("install",e=>{
   e.waitUntil((async()=>{
     const c=await caches.open(CACHE);
-    // les ressources critiques sont obligatoires, les images sont tolérantes aux erreurs
-    await Promise.allSettled([...CRITICAL,...OPTIONAL].map(u=>c.add(u)));
-    await c.addAll(CRITICAL);
+    await c.addAll(CRITICAL); // une seule passe, échoue si une ressource critique manque
+    await Promise.allSettled(OPTIONAL.map(u=>c.add(u))); // images cosmétiques tolérantes
     self.skipWaiting();
   })());
 });
@@ -35,25 +35,32 @@ self.addEventListener("fetch",e=>{
     // network-first avec cache:no-store pour éviter les 304 masquant une nouvelle version
     e.respondWith(fetch(req,{cache:"no-store"}).then(async res=>{
       if(!res.ok)throw new Error("offline");
-      const copy=res.clone(),c=await caches.open(CACHE);
-      const key=url.pathname.endsWith("/elan.html")?"./elan.html":"./index.html";
-      await c.put(key,copy);
+      const c=await caches.open(CACHE);
+      // seules les pages de l'app peuvent devenir l'app-shell
+      if(["/", "/index.html", "/elan/index.html", "/elan/elan.html"].includes(url.pathname)&&
+         (res.headers.get("content-type")||"").includes("text/html")){
+        await c.put("./index.html",res.clone());
+      }
       return res;
-    }).catch(async()=>await caches.match("./elan.html")||await caches.match("./index.html")));
+    }).catch(async()=>{
+      const c=await caches.open(CACHE);
+      return await c.match("./index.html")||await c.match("./elan.html")||Response.error();
+    }));
     return;
   }
   // assets : cache immédiat + revalidation silencieuse en tâche de fond
   e.respondWith((async()=>{
-    const cached=await caches.match(req);
+    const c=await caches.open(CACHE);
+    const cached=await c.match(req); // uniquement notre cache, jamais un cache tiers
     if(cached){
       fetch(req).then(async res=>{
-        if(res.ok){const c=await caches.open(CACHE);await c.put(req,res.clone())}
+        if(res.ok)await c.put(req,res.clone());
       }).catch(()=>{});
       return cached;
     }
     try{
       const res=await fetch(req);
-      if(res.ok){const c=await caches.open(CACHE);await c.put(req,res.clone())}
+      if(res.ok)await c.put(req,res.clone());
       return res;
     }catch{
       // pas de fallback HTML pour un asset : on échoue proprement
