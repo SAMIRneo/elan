@@ -5,6 +5,14 @@
 
 ---
 
+## 0. Mise à jour — modèle 100 % gratuit
+
+Le brief initial supposait un backend payant (Cloudflare/Supabase) et Shopify. **Décision utilisateur : tout faire gratuitement, sans compte externe.** Remplacements livrés :
+
+- **Sync** : WebRTC pair-à-pair avec codes SDP échangés manuellement (`js/13-sync.js`). Aucun serveur, chiffrement DTLS, vérifié entre deux appareils.
+- **Licences Pro** : fichier signé Ed25519 généré localement (`tools/make-license.js`), vérifié hors-ligne par l'app (`js/12-license.js`). Aucun Shopify, aucun Stripe.
+- Le reste du brief (parité Hevy, IA, landing) reste valable ; les sections sync/paiement ci-dessous décrivent l'option historique, pas le choix retenu.
+
 ## 1. Décision
 
 **GO, mais avec un coude tactile obligatoire.**

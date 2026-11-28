@@ -37,6 +37,19 @@ document.addEventListener('click',e=>{
       D.cosmetics.equipped[a.dataset.cat]='';commit();toast('Cosmétique retiré');break;
     }
     case 'hevy':openHevySheet();break;
+    case 'license':licenseSheet();break;
+    case 'sync-host':syncHost();break;
+    case 'sync-join-open':syncJoinSheet();break;
+    case 'sync-join':syncJoin();break;
+    case 'sync-finish':syncFinish();break;
+    case 'sync-ready':closeSheet();break;
+    case 'sync-send':syncSend();break;
+    case 'sync-copy':{
+      const code=$('#sync-code')?.value;
+      if(code&&navigator.clipboard)navigator.clipboard.writeText(code).then(()=>toast('Code copié'));
+      else openSheet('Code P2P',`<textarea class="f" style="min-height:120px;font-size:10px">${esc(code||'')}</textarea>`);
+      break;
+    }
     case 'period':D.settings.period=v;save();render();toast('Cycle : '+PERIODS[v].nom);break;
     case 'notify':askNotify();break;
     case 'enc-export':openPassSheet('export');break;
@@ -303,6 +316,9 @@ document.addEventListener('change',e=>{
   }
   if(e.target.matches('[data-act="pexo"]')){SUB.pexo=e.target.value;SUB.pmes='';render()}
   if(e.target.matches('[data-act="hexo"]')){SUB.hexo=e.target.value;render()}
+  if(e.target.matches('[data-act="license-file"]')){
+    const f=e.target.files[0];if(f)applyLicenseFile(f);return;
+  }
   if(e.target.matches('[data-act="hevy-file"]')){
     const f=e.target.files[0];if(!f)return;
     const r=new FileReader();

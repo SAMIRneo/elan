@@ -33,6 +33,14 @@ L'avatar par défaut est une **silhouette vectorielle** (plus d'emoji 👤). Les
 
 Les animations CSS (flamme, cadres, titres, sweeps) restent appliquées par-dessus. Navigation basse sur 5 entrées (Jour / Muscu / ＋ / Cardio / Progrès) ; le menu ☰ donne accès aux écrans secondaires.
 
+## Modèle 100 % gratuit (mise à jour)
+
+Aucun compte externe n'est nécessaire :
+
+- **Licences Pro locales** : `node tools/make-license.js pro email 365` génère un fichier signé Ed25519. L'app vérifie la signature **hors-ligne** avec sa clé publique intégrée (`js/12-license.js`). La clé privée (`tools/license-private.txt`) reste chez le propriétaire et est gitignorée.
+- **Sync pair-à-pair gratuite** (`js/13-sync.js`) : WebRTC sans serveur avec échange manuel des codes SDP. Chiffré de bout en bout, zéro backend, zéro abonnement. Vérifié entre deux appareils (données remplacées après confirmation).
+- Le cloud optionnel (Cloudflare/Supabase) et Shopify restent des pistes, **pas des dépendances**.
+
 ## Landing page (GTM)
 
 `landing/index.html` : page statique autonome qui reprend le design system Athlete OS — comparatif honnête Hevy vs Élan, 6 fonctionnalités, section confidentialité, tarifs prévus (gratuit / Pro / Lifetime) et FAQ. Aucun dépendance, aucun script, responsive 390 → 1440 px. Elle est précachée par le service worker (`CACHE` `elan-v70`) et accessible en `https://samirneo.github.io/elan/landing/`.
@@ -82,7 +90,7 @@ Mode clair en miroir : accent assombri `#4f6b00` pour préserver le contraste (W
 2. Zéro backend, données en localStorage (`el-v1:<compte>`), comptes dans `sg-accounts`
 3. Version de données `v:5` (actuelle) — `v:4` est **migrée automatiquement une seule fois** (un ancien exo « 1 poids / 1 reps » devient 1 série) et une copie de l'ancien format est conservée dans `el-v4-backup:<compte>` avant conversion ; toute structure plus ancienne déclenche une remise à zéro
 4. Toute nouvelle couleur a sa déclinaison light **et** dark dans les tokens
-5. **Incrémenter `CACHE` dans `sw.js` à chaque modification** (actuellement `elan-v70`) — la page est network-first avec `cache:"no-store"` pour éviter les 304 masquant une nouvelle version, mais retombe sur le cache si la réponse n'est pas ok
+5. **Incrémenter `CACHE` dans `sw.js` à chaque modification** (actuellement `elan-v72`) — la page est network-first avec `cache:"no-store"` pour éviter les 304 masquant une nouvelle version, mais retombe sur le cache si la réponse n'est pas ok
 6. Cibles tactiles ≥ 44 px
 7. L'onglet Cycle n'apparaît que si `profile.sexe === "femme"`
 

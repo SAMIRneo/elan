@@ -4,3 +4,4 @@ PACK-README.md
 *.zip
 Thumbs.db
 .superpowers/
+tools/license-private.txt

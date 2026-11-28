@@ -8,7 +8,7 @@ function blank(){
     activities:[],weights:[],customExos:[],programs:JSON.parse(JSON.stringify(DEF_PROGRAMS)),
     measurements:[],records:[],moods:{},challenges:{},nutrition:{eau:0,eauDate:ymd(),repas:[],mode:'assiettes'},
     cycle:{debut:'',longueur:28,regles:5},
-    badges:[],settings:{theme:'dark',coachHidden:false,period:'equilibre',notify:false,notifyHour:19,lastBackup:'',pal:{dark:{bg:'#0b0d10',ac:'#c8ff3d'},light:{bg:'#f7f8f4',ac:'#4f6b00'}}},
+    badges:[],settings:{theme:'dark',coachHidden:false,license:null,period:'equilibre',notify:false,notifyHour:19,lastBackup:'',pal:{dark:{bg:'#0b0d10',ac:'#c8ff3d'},light:{bg:'#f7f8f4',ac:'#4f6b00'}}},
     streak:{best:0,rest:[]},
     gems:0,gemLog:[],cosmetics:{owned:[],equipped:{flame:'classic',title:'',frame:'',banner:''}}
   };
@@ -86,7 +86,9 @@ function sanitizeData(o){
   const hex=v=>/^#[0-9a-f]{6}$/i.test(v)?v:'';
   const inPal=s.pal||{},legacyBg=hex(s.bg)||'#0e1013',legacyAc=hex(s.accent)||'#ff7a52';
   const mkPal=(p,fb)=>({bg:hex(p?.bg)||fb.bg,ac:hex(p?.ac)||fb.ac});
-  d.settings={theme:s.theme==='light'?'light':'dark',coachHidden:s.coachHidden===true,period:['force','volume','endurance','equilibre'].includes(s.period)?s.period:'equilibre',notify:s.notify===true,notifyHour:clamp(N(s.notifyHour,19,0,23),0,23),lastBackup:typeof s.lastBackup==='string'?s.lastBackup:'',pal:{dark:mkPal(inPal.dark,{bg:legacyBg,ac:legacyAc}),light:mkPal(inPal.light,THEMES[0].l)}};
+  d.settings={theme:s.theme==='light'?'light':'dark',coachHidden:s.coachHidden===true,
+    license:(s.license&&['pro','lifetime'].includes(s.license.plan))?{plan:s.license.plan,email:String(s.license.email||'').slice(0,120),exp:typeof s.license.exp==='string'?s.license.exp:''}:null,
+    period:['force','volume','endurance','equilibre'].includes(s.period)?s.period:'equilibre',notify:s.notify===true,notifyHour:clamp(N(s.notifyHour,19,0,23),0,23),lastBackup:typeof s.lastBackup==='string'?s.lastBackup:'',pal:{dark:mkPal(inPal.dark,{bg:legacyBg,ac:legacyAc}),light:mkPal(inPal.light,THEMES[0].l)}};
   const st=o.streak||{};
   d.streak={best:N(st.best,0,0,10000),rest:A(st.rest).map(Dt).slice(0,1000)};
   d.gems=N(o.gems,0,0,1000000);
