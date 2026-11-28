@@ -1,7 +1,8 @@
-const CACHE="elan-v69";
+const CACHE="elan-v70";
 const CRITICAL=["./","./index.html","./styles.css","./js/01-core.js","./js/02-state.js","./js/03-logic.js","./js/04-coach.js","./js/05-app.js","./js/06-views.js","./js/07-sheets.js","./js/08-handlers.js","./js/09-actions.js","./js/10-boot.js","./manifest.webmanifest","./icon.svg","./icon-192.png","./icon-512.png",
   "./assets/ex-figures.png","./assets/coach-apollon.png","./assets/coach-athena.png"];
 const OPTIONAL=[
+  "./landing/index.html",
   "./assets/cos-flame-gold.jpg","./assets/cos-flame-ice.jpg","./assets/cos-flame-rainbow.jpg",
   "./assets/cos-title-pr.jpg","./assets/cos-title-streak.jpg","./assets/cos-title-olympe.jpg",
   "./assets/cos-frame-gold.jpg","./assets/cos-frame-laurel.jpg","./assets/cos-frame-volt.jpg",
