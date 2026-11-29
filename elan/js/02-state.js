@@ -1,29 +1,29 @@
 'use strict';
 /* ============ ÉTAT ============ */
-let ACCTS=[],CUR=null,D=null,VIEW='today',SUB={},EDIT={};
-function blank(){
+globalThis.ACCTS=[];globalThis.CUR=null;globalThis.D=null;globalThis.VIEW='today';globalThis.SUB={};globalThis.EDIT={};
+globalThis.blank=function blank(){
   return {
     v:5,created:ymd(),mig:null,
     profile:{prenom:'',sexe:'homme',age:28,taille:175,poids:75,objectif:'Progresser',rythme:{muscu:3,cardio:2},photo:'',photos:[]},
     activities:[],weights:[],customExos:[],programs:JSON.parse(JSON.stringify(DEF_PROGRAMS)),
     measurements:[],records:[],moods:{},challenges:{},nutrition:{eau:0,eauDate:ymd(),repas:[],mode:'assiettes'},
     cycle:{debut:'',longueur:28,regles:5},
-    badges:[],settings:{theme:'dark',coachHidden:false,license:null,period:'equilibre',notify:false,notifyHour:19,lastBackup:'',pal:{dark:{bg:'#0b0d10',ac:'#c8ff3d'},light:{bg:'#f7f8f4',ac:'#4f6b00'}}},
+    badges:[],settings:{theme:'dark',lang:'fr',coachHidden:false,license:null,period:'equilibre',notify:false,notifyHour:19,lastBackup:'',pal:{dark:{bg:'#0b0d10',ac:'#c8ff3d'},light:{bg:'#f7f8f4',ac:'#4f6b00'}}},
     streak:{best:0,rest:[]},
     gems:0,gemLog:[],cosmetics:{owned:[],equipped:{flame:'classic',title:'',frame:'',banner:''}}
   };
 }
-function safeParse(s,f){try{return s?JSON.parse(s):f}catch{return f}}
-function safeRaw(k){try{return localStorage.getItem(k)}catch{return null}}
-const safeRemove=k=>{try{localStorage.removeItem(k);return true}catch{return false}};
-const safeSetRaw=(k,v)=>{try{localStorage.setItem(k,v);return true}catch{return false}};
-function safeGet(k,f){return safeParse(safeRaw(k),f)}
-function safeSet(k,v){
+globalThis.safeParse=function safeParse(s,f){try{return s?JSON.parse(s):f}catch{return f}}
+globalThis.safeRaw=function safeRaw(k){try{return localStorage.getItem(k)}catch{return null}}
+globalThis.safeRemove=k=>{try{localStorage.removeItem(k);return true}catch{return false}};
+globalThis.safeSetRaw=(k,v)=>{try{localStorage.setItem(k,v);return true}catch{return false}};
+globalThis.safeGet=function safeGet(k,f){return safeParse(safeRaw(k),f)}
+globalThis.safeSet=function safeSet(k,v){
   try{localStorage.setItem(k,JSON.stringify(v));return true}
   catch{toast('Stockage plein — données non sauvegardées');return false}
 }
 /* Validation stricte : reconstruit un objet propre, jamais d'assignation directe */
-function sanitizeData(o){
+globalThis.sanitizeData=function sanitizeData(o){
   if(!o||typeof o!=='object'||Array.isArray(o)||(o.v!==4&&o.v!==5)||!o.profile||typeof o.profile!=='object')return null;
   const d=blank();
   if(/^\d{4}-\d{2}-\d{2}$/.test(o.created)){
@@ -86,7 +86,7 @@ function sanitizeData(o){
   const hex=v=>/^#[0-9a-f]{6}$/i.test(v)?v:'';
   const inPal=s.pal||{},legacyBg=hex(s.bg)||'#0e1013',legacyAc=hex(s.accent)||'#ff7a52';
   const mkPal=(p,fb)=>({bg:hex(p?.bg)||fb.bg,ac:hex(p?.ac)||fb.ac});
-  d.settings={theme:s.theme==='light'?'light':'dark',coachHidden:s.coachHidden===true,
+  d.settings={theme:s.theme==='light'?'light':'dark',lang:s.lang==='en'?'en':'fr',coachHidden:s.coachHidden===true,
     license:(s.license&&['pro','lifetime'].includes(s.license.plan))?{plan:s.license.plan,email:String(s.license.email||'').slice(0,120),exp:typeof s.license.exp==='string'?s.license.exp:''}:null,
     period:['force','volume','endurance','equilibre'].includes(s.period)?s.period:'equilibre',notify:s.notify===true,notifyHour:clamp(N(s.notifyHour,19,0,23),0,23),lastBackup:typeof s.lastBackup==='string'?s.lastBackup:'',pal:{dark:mkPal(inPal.dark,{bg:legacyBg,ac:legacyAc}),light:mkPal(inPal.light,THEMES[0].l)}};
   const st=o.streak||{};
@@ -106,7 +106,7 @@ function sanitizeData(o){
   return d;
 }
 /* chargement unique : migration v4 → v5 sauvegardée UNE fois, quel que soit le chemin d'accès */
-function loadAccount(id){
+globalThis.loadAccount=function loadAccount(id){
   const raw=safeGet('el-v1:'+id,null);
   if(raw&&raw.v===4&&!safeRaw('el-v4-backup:'+id)&&!safeSet('el-v4-backup:'+id,raw)){
     /* copie impossible : on n'écrase PAS le v4 présent dans le stockage */
@@ -117,10 +117,11 @@ function loadAccount(id){
   _countSeen={};_badgeKey='';
   D=sanitizeData(raw)||blank();
   COACH_HIDDEN=!!D.settings.coachHidden;
+  I18N.lang=D.settings.lang==='en'?'en':'fr';
   migrate();syncBadges();safeSet('el-v1:'+id,D);
   return D;
 }
-function initState(){
+globalThis.initState=function initState(){
   ACCTS=safeGet('sg-accounts',[]);
   if(!Array.isArray(ACCTS))ACCTS=[];
   ACCTS=ACCTS.filter(a=>a&&typeof a==='object'&&a.id).map(a=>({id:String(a.id).slice(0,40).replace(/[<>"`]/g,''),nom:typeof a.nom==='string'?a.nom.slice(0,40).replace(/[<>"`]/g,''):'Compte'}));
@@ -140,7 +141,7 @@ function initState(){
   if(CUR)try{localStorage.setItem('sg-current',CUR)}catch{}
   if(CUR)loadAccount(CUR);
 }
-function migrate(){
+globalThis.migrate=function migrate(){
   const b=blank();
   for(const k in b)if(D[k]===undefined)D[k]=b[k];
   for(const k of ['activities','weights','measurements','records','customExos','programs','badges','gemLog'])if(!Array.isArray(D[k]))D[k]=b[k];
@@ -163,38 +164,38 @@ function migrate(){
   if(!D.programs.length)D.programs=JSON.parse(JSON.stringify(DEF_PROGRAMS));
   if(!D.checked||typeof D.checked!=='object')D.checked={};
 }
-let _saveT=null;
-function save(){
+globalThis._saveT=null;
+globalThis.save=function save(){
   if(!CUR||!D)return false;
   if((D.activities?.length||0)<300)return safeSet('el-v1:'+CUR,D);
   clearTimeout(_saveT);_saveT=setTimeout(()=>{_saveT=null;safeSet('el-v1:'+CUR,D)},250);
   return true;
 }
-function flushSave(){if(_saveT){clearTimeout(_saveT);_saveT=null;safeSet('el-v1:'+CUR,D)}}
+globalThis.flushSave=function flushSave(){if(_saveT){clearTimeout(_saveT);_saveT=null;safeSet('el-v1:'+CUR,D)}}
 addEventListener('pagehide',flushSave);addEventListener('visibilitychange',()=>{if(document.hidden)flushSave()});
-function shade(hex,n){
+globalThis.shade=function shade(hex,n){
   const v=parseInt(hex.slice(1),16);
   return '#'+[16,8,0].map(s=>clamp(((v>>s)&255)+n,0,255).toString(16).padStart(2,'0')).join('');
 }
-function luminance(hex){
+globalThis.luminance=function luminance(hex){
   const ch=[16,8,0].map(s=>{const v=((parseInt(hex.slice(1),16)>>s)&255)/255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});
   return ch[0]*.2126+ch[1]*.7152+ch[2]*.0722;
 }
-function colorMix(a,b,pct){
+globalThis.colorMix=function colorMix(a,b,pct){
   const av=parseInt(a.slice(1),16),bv=parseInt(b.slice(1),16);
   return '#'+[16,8,0].map(s=>Math.round(((av>>s)&255)*pct/100+((bv>>s)&255)*(100-pct)/100).toString(16).padStart(2,'0')).join('');
 }
-function luminanceRatio(a,b){const x=lum(a),y=lum(b),hi=Math.max(x,y),lo=Math.min(x,y);return (hi+.05)/(lo+.05)}
-const lum=hex=>{const h=hex.replace('#','');const f=v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)};const [r,g,b]=[0,2,4].map(i=>f(parseInt(h.slice(i,i+2),16)));return .2126*r+.7152*g+.0722*b};
-function themeColor(raw,dark){
+globalThis.luminanceRatio=function luminanceRatio(a,b){const x=lum(a),y=lum(b),hi=Math.max(x,y),lo=Math.min(x,y);return (hi+.05)/(lo+.05)}
+globalThis.lum=hex=>{const h=hex.replace('#','');const f=v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)};const [r,g,b]=[0,2,4].map(i=>f(parseInt(h.slice(i,i+2),16)));return .2126*r+.7152*g+.0722*b};
+globalThis.themeColor=function themeColor(raw,dark){
   const lum=luminance(raw);
   const c=!dark&&lum>.38?shade(raw,-72):dark&&lum<.07?shade(raw,64):raw;
   let t=c;
   if(!dark){let guard=0;while(luminance(t)>.18&&guard++<20)t=shade(t,-12)}
   return {c,text:dark?c:t};
 }
-let _themeKey='';
-function applyTheme(){
+globalThis._themeKey='';
+globalThis.applyTheme=function applyTheme(){
   const dark=(D?.settings.theme||'dark')==='dark';
   const r=document.documentElement;
   const modePal=D?.settings?.pal?.[dark?'dark':'light']||{};

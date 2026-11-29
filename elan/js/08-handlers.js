@@ -38,6 +38,7 @@ document.addEventListener('click',e=>{
     }
     case 'hevy':openHevySheet();break;
     case 'license':licenseSheet();break;
+    case 'lang':toggleLang();break;
     case 'sync-host':syncHost();break;
     case 'sync-join-open':syncJoinSheet();break;
     case 'sync-join':syncJoin();break;

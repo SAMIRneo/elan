@@ -1,30 +1,30 @@
 'use strict';
 /* ============ ACTIONS ============ */
-function syncWorkout(){
+globalThis.syncWorkout=function syncWorkout(){
   syncSets();
   const n=$('#w-note');if(n)EDIT.wNote=n.value;
 }
-function syncSets(){
+globalThis.syncSets=function syncSets(){
   $$('[data-wset]').forEach(x=>{
     if(!EDIT.workout)return;
     const s=EDIT.workout.exos[+x.dataset.wset]?.sets?.[+x.dataset.s];
     if(s)s[x.dataset.k]=x.value;
   });
 }
-function openExoPicker(){
+globalThis.openExoPicker=function openExoPicker(){
   openSheet('Ajouter un exercice',`
     <input class="f" id="ex-search" placeholder="Rechercher un exercice…" autocomplete="off">
     <div class="tiny muted" style="margin-top:8px">Bibliothèque complète + tes exercices personnalisés.</div>
     <div id="ex-results" style="margin-top:10px">${exoListHTML('')}</div>`);
   $('#ex-search').addEventListener('input',e=>{$('#ex-results').innerHTML=exoListHTML(e.target.value)});
 }
-function exoListHTML(q){
+globalThis.exoListHTML=function exoListHTML(q){
   const l=allExos().filter(e=>e.cat!=='cardio'&&(e.nom.toLowerCase().includes(q.toLowerCase())||String(e.grp||'').toLowerCase().includes(q.toLowerCase())));
   return l.map(e=>`<button class="list-row" style="width:100%;text-align:left" data-act="pick-exo" data-id="${e.id}">
     ${exFigure(e)}<div class="grow"><b>${esc(e.nom)}</b><div class="tiny muted">${esc(e.grp||'')}</div></div><div class="ac">＋</div>
   </button>`).join('')||'<div class="empty tiny">Aucun résultat.</div>';
 }
-function saveWorkout(){
+globalThis.saveWorkout=function saveWorkout(){
   syncWorkout();
   const w=EDIT.workout;
   const exos=w.exos.map(e=>({...e,sets:(e.sets||[]).map(s=>({kg:setVal(s.kg),reps:setVal(s.reps)})).filter(s=>s.kg||s.reps)})).filter(e=>e.sets.length);
@@ -50,7 +50,7 @@ function saveWorkout(){
   commit();
   toast(recs.length?`Séance enregistrée · ${recs.length} record${recs.length>1?'s':''}`:'Séance enregistrée');
 }
-function saveCardio(){
+globalThis.saveCardio=function saveCardio(){
   const m=EDIT.cmode||'course',cfg=CARDIO.find(c=>c.id===m);
   const duree=numv('#c-duree'),dist=numv('#c-dist');
   if(!duree||duree<=0){toast('Indique une durée en minutes',$('#c-duree'));return}
@@ -60,7 +60,7 @@ function saveCardio(){
   EDIT.cDuree='';EDIT.cDist='';EDIT.cNote='';EDIT.cAvis=0;
   burst('volt');commit();toast('Séance cardio enregistrée');
 }
-function openProgramEditor(p){
+globalThis.openProgramEditor=function openProgramEditor(p){
   const all=allExos().filter(e=>e.cat!=='cardio'&&e.cat!=='warm'&&e.cat!=='stretch');
   openSheet(p?'Modifier '+p.nom:'Nouveau programme',`
     <label class="f">Nom</label><input class="f" id="pg-nom" value="${esc(p?.nom||'')}" placeholder="Ex : Push A">
@@ -84,7 +84,7 @@ function openProgramEditor(p){
     <div class="tiny muted" style="margin-top:8px">Objectifs facultatifs : ils pré-rempliront les séries de la séance.</div>
     <button class="btn pri block" style="margin-top:12px" data-act="psaveProg" data-id="${p?.id||''}">Enregistrer</button>`);
 }
-function saveProgram(){
+globalThis.saveProgram=function saveProgram(){
   const nom=val('#pg-nom').trim();if(!nom){toast('Donne un nom au programme');return}
   const exos=$$('.ptoggle.on').map(x=>{
     const id=x.dataset.id,row=document.querySelector('.pg-target[data-pg="'+id+'"]');
@@ -99,7 +99,7 @@ function saveProgram(){
   if(EDIT.workout)EDIT.workout=null;
   closeSheet();commit();toast('Programme enregistré');
 }
-function openMeasure(exoid){
+globalThis.openMeasure=function openMeasure(exoid){
   const e=exoById(exoid),sport=SUB.msport==='cardio'?'cardio':'muscu';
   openSheet('Mesurer '+(e?e.nom:'un exercice'),`
     <label class="f">Sport</label><div class="seg">${['muscu','cardio'].map(s=>`<button class="${sport===s?'on':''}" data-act="msport" data-v="${s}">${s==='muscu'?' Muscu':' Cardio'}</button>`).join('')}</div>
@@ -116,8 +116,8 @@ function openMeasure(exoid){
     <button class="btn pri block" style="margin-top:14px" data-act="saveMeasure">Enregistrer la mesure</button>
     <div class="tiny muted" style="margin-top:8px">Chaque mesure compte comme une séance pour ta streak.</div>`);
 }
-function parseTemps(s){if(!s)return 0;const p=s.split(':').map(Number);return p.length===2?(p[0]*60+p[1]):(p[0]||0)}
-function saveMeasure(){
+globalThis.parseTemps=function parseTemps(s){if(!s)return 0;const p=s.split(':').map(Number);return p.length===2?(p[0]*60+p[1]):(p[0]||0)}
+globalThis.saveMeasure=function saveMeasure(){
   const id=$('#ms-exo').value,e=exoById(id),nom=e?.nom||'Exercice';
   const vals={kg:numv('#ms-kg'),reps:numv('#ms-reps'),series:numv('#ms-series'),temps:parseTemps(val('#ms-temps')),distance:numv('#ms-dist'),vitesse:numv('#ms-vit')};
   const LABEL={kg:'kg',reps:'répétitions',series:'séries',temps:'temps',distance:'distance',vitesse:'vitesse'};
@@ -134,7 +134,7 @@ function saveMeasure(){
   burst(recs.length?'laurel':'spark');
   closeSheet();commit();toast(recs.length?'Mesure enregistrée · record':'Mesure enregistrée');
 }
-function openExoEditor(e){
+globalThis.openExoEditor=function openExoEditor(e){
   openSheet(e?'Modifier l’exercice':'Nouvel exercice',`
     <label class="f">Nom</label><input class="f" id="xe-nom" value="${esc(e?.nom||'')}" placeholder="Ex : Rowing cable">
     <label class="f">Groupe musculaire</label><input class="f" id="xe-grp" list="xe-grps" value="${esc(e?.grp||'')}" placeholder="Ex : Dos">
@@ -144,7 +144,7 @@ function openExoEditor(e){
     </select>
     <button class="btn pri block" style="margin-top:12px" data-act="saveExo" data-id="${e?.id||''}">Enregistrer</button>`);
 }
-function saveExo(){
+globalThis.saveExo=function saveExo(){
   const nom=val('#xe-nom').trim();if(!nom){toast('Donne un nom',$('#xe-nom'));return}
   const id=document.querySelector('[data-act="saveExo"]')?.dataset.id||'';
   const key=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
@@ -154,13 +154,13 @@ function saveExo(){
   else D.customExos.push({id:uid(),...data,custom:true});
   closeSheet();commit();toast('Exercice enregistré');
 }
-function saveCycle(){
+globalThis.saveCycle=function saveCycle(){
   const debut=val('#cy-debut'),longueur=clamp(Math.round(numv('#cy-long')||28),20,45);
   if(!debut){toast('Choisis une date');return}
   D.cycle={debut,longueur,regles:clamp(Math.round(numv('#cy-reg')||D.cycle.regles||5),1,15)};
   commit();toast('Cycle mis à jour');
 }
-function doExport(){
+globalThis.doExport=function doExport(){
   const blob=new Blob([JSON.stringify(D)],{type:'application/json'});
   const u=URL.createObjectURL(blob),a=document.createElement('a');
   a.href=u;a.download='elan-'+ymd()+'.json';document.body.appendChild(a);a.click();a.remove();
@@ -170,13 +170,13 @@ function doExport(){
 
 
 /* ============ PHASE 1 — import Hevy ============ */
-function normKey(k){return String(k||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'')}
-function dateValid(v){
+globalThis.normKey=function normKey(k){return String(k||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'')}
+globalThis.dateValid=function dateValid(v){
   if(typeof v!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(v))return ymd();
   const d=new Date(v+'T12:00:00');
   return Number.isFinite(+d)&&ymd(d)===v?v:ymd();
 }
-function parseCSV(text){
+globalThis.parseCSV=function parseCSV(text){
   const first=text.split('\n')[0]||'';
   let delim=',',best=0;
   for(const d of [',',';','\t']){const n=first.split(d).length-1;if(n>best){best=n;delim=d}}
@@ -193,7 +193,7 @@ function parseCSV(text){
   const head=rows[0].map(normKey);
   return rows.slice(1).map(r=>{const o={};head.forEach((h,i)=>o[h]=r[i]??'');return o});
 }
-const HEVY_FIELDS={
+globalThis.HEVY_FIELDS={
   date:['starttime','date','workoutdate','start','day','time'],
   exo:['exercisetitle','exercise','exercisename','name'],
   reps:['reps','repetitions'],
@@ -203,8 +203,8 @@ const HEVY_FIELDS={
   titre:['title','workouttitle','name'],
   note:['notes','note','comments']
 };
-function hfield(row,list){for(const k of list){const nk=normKey(k);if(row[nk]!==undefined&&String(row[nk]).trim()!=='')return row[nk]}return ''}
-function matchHevyExo(name){
+globalThis.hfield=function hfield(row,list){for(const k of list){const nk=normKey(k);if(row[nk]!==undefined&&String(row[nk]).trim()!=='')return row[nk]}return ''}
+globalThis.matchHevyExo=function matchHevyExo(name){
   const n=normKey(name),all=allExos();
   let e=all.find(x=>normKey(x.nom)===n)||all.find(x=>normKey(x.nom).includes(n)||n.includes(normKey(x.nom)));
   if(!e){
@@ -214,7 +214,7 @@ function matchHevyExo(name){
   }
   return e.id;
 }
-function hevyImport(text){
+globalThis.hevyImport=function hevyImport(text){
   const rows=text.trim().startsWith('[')||text.trim().startsWith('{')
     ? (Array.isArray(safeParse(text,null))?safeParse(text,null):(safeParse(text,null)?.workouts||[]))
     : parseCSV(text);
@@ -249,7 +249,7 @@ function hevyImport(text){
   _countSeen={};_badgeKey='';save();closeSheet();navigate('muscu');
   toast(added+' séances Hevy importées');
 }
-function openHevySheet(){
+globalThis.openHevySheet=function openHevySheet(){
   openSheet('Importer depuis Hevy',`
     <div class="hint">Exporte tes séances depuis Hevy au format CSV ou JSON, puis sélectionne le fichier. Tes données actuelles sont conservées et fusionnées.</div>
     <label class="f">Fichier d'export Hevy</label>
@@ -257,18 +257,18 @@ function openHevySheet(){
     <div class="tiny muted" style="margin-top:10px">Les exercices inconnus sont créés dans ta bibliothèque personnelle. Les doublons de séances sont ignorés.</div>`);
 }
 
-function doImport(){
+globalThis.doImport=function doImport(){
   openSheet('Importer des données',`<p class="small muted">Choisis un fichier JSON exporté depuis Élan.</p>
     <input class="f" type="file" accept="application/json,.json" data-act="import-file" style="margin-top:12px;padding:8px">
     <button class="btn gh block" style="margin-top:10px" data-act="close">Annuler</button>`);
 }
 
 /* ============ PHASE 3 — export chiffré ============ */
-async function deriveKey(pass,salt){
+globalThis.deriveKey=async function deriveKey(pass,salt){
   const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveKey']);
   return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:120000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
 }
-async function encExport(pass){
+globalThis.encExport=async function encExport(pass){
   if(!pass){toast('Phrase secrète requise');return}
   const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
   const key=await deriveKey(pass,salt);
@@ -280,7 +280,7 @@ async function encExport(pass){
   setTimeout(()=>URL.revokeObjectURL(u),10000);
   D.settings.lastBackup=ymd();save();closeSheet();render();toast('Export chiffré téléchargé');
 }
-async function encImport(file,pass){
+globalThis.encImport=async function encImport(file,pass){
   const o=safeParse(await file.text(),null);
   if(!o||o.app!=='elan'||o.v!==1){toast('Fichier chiffré invalide');return}
   try{
@@ -293,7 +293,7 @@ async function encImport(file,pass){
     _countSeen={};_badgeKey='';D=clean;save();closeSheet();navigate(VIEW);toast('Import chiffré validé');
   }catch{toast('Phrase secrète incorrecte')}
 }
-function openPassSheet(mode){
+globalThis.openPassSheet=function openPassSheet(mode){
   openSheet(mode==='export'?'Export chiffré':'Import chiffré',`
     <div class="hint">Choisis une phrase secrète. Elle ne quitte pas cet appareil : sans elle, le fichier est illisible.</div>
     <label class="f">Phrase secrète</label><input class="f" id="enc-pass" type="password" autocomplete="off">
@@ -302,22 +302,22 @@ function openPassSheet(mode){
 }
 
 /* ============ PHASE 4 — défis partagés ============ */
-function defiCode(){
+globalThis.defiCode=function defiCode(){
   const ch=challengeOfDay(),d=ymd();
   return btoa(unescape(encodeURIComponent(ch.id+'|'+d))).replace(/=/g,'');
 }
-function shareDefi(){
+globalThis.shareDefi=function shareDefi(){
   const code=defiCode(),txt=`Défi du jour sur Élan — code ${code}`;
   if(navigator.share)navigator.share({title:'Élan',text:txt}).catch(()=>{});
   else if(navigator.clipboard)navigator.clipboard.writeText(code).then(()=>toast('Code copié : '+code));
   else openSheet('Code du défi',`<div class="hint">${esc(code)}</div>`);
 }
-function joinDefi(){
+globalThis.joinDefi=function joinDefi(){
   openSheet('Rejoindre un défi',`
     <label class="f">Code reçu</label><input class="f" id="defi-code" placeholder="Code du défi">
     <button class="btn pri block" style="margin-top:12px" data-act="defi-join">Rejoindre</button>`);
 }
-function joinDefiApply(){
+globalThis.joinDefiApply=function joinDefiApply(){
   const raw=val('#defi-code').trim();if(!raw){toast('Entre un code');return}
   try{
     const s=decodeURIComponent(escape(atob(raw.replace(/-/g,'+').replace(/_/g,'/'))));

@@ -1,6 +1,6 @@
 'use strict';
 /* ============ COMPAGNON : ZAPPOLON / ATHÉNA ============ */
-const COACH={
+globalThis.COACH={
   homme:{nom:'Apollon',mode:'Mode solaire',msgs:[
     "Pas besoin d'être motivé. Il faut juste commencer.",
     "Une série propre vaut mieux que trois bâclées.",
@@ -54,20 +54,20 @@ const COACH={
     "Tu n'as rien à rattraper. Tu continues, c'est tout."
   ]}
 };
-let COACH_I=-1,COACH_G=null,COACH_HIDDEN=false,COACH_POSE=0,COACH_MOUTH=0,COACH_LAST='',COACH_MOUTH_T=null,COACH_TALK_T=null;
-function coachCfg(){
+globalThis.COACH_I=-1;globalThis.COACH_G=null;globalThis.COACH_HIDDEN=false;globalThis.COACH_POSE=0;globalThis.COACH_MOUTH=0;globalThis.COACH_LAST='';globalThis.COACH_MOUTH_T=null;globalThis.COACH_TALK_T=null;
+globalThis.coachCfg=function coachCfg(){
   const f=D?.profile?.sexe==='femme';
   if(COACH_G!==f){COACH_G=f;COACH_I=-1}
   return f?COACH.femme:COACH.homme;
 }
-function coachSprite(f){return f?'assets/coach-athena.png':'assets/coach-apollon.png'}
-function coachFrame(el,f){
+globalThis.coachSprite=function coachSprite(f){return f?'assets/coach-athena.png':'assets/coach-apollon.png'}
+globalThis.coachFrame=function coachFrame(el,f){
   if(!el)return;
   const idx=COACH_POSE*2+COACH_MOUTH,col=idx%4,row=Math.floor(idx/4);
   el.style.backgroundImage=`url("${coachSprite(f)}")`;
   el.style.setProperty('--cx',col);el.style.setProperty('--cy',row);
 }
-function coachTalk(){
+globalThis.coachTalk=function coachTalk(){
   clearInterval(COACH_MOUTH_T);clearTimeout(COACH_TALK_T);
   if(REDUCE())return;
   const f=D.profile.sexe==='femme';COACH_MOUTH=1;coachFrame($('#coach .coach-side'),f);
@@ -77,12 +77,12 @@ function coachTalk(){
     if(++n>=10){clearInterval(COACH_MOUTH_T);COACH_MOUTH=0;coachFrame($('#coach .coach-side'),D.profile.sexe==='femme')}
   },160);
 }
-function coachMessage(){
+globalThis.coachMessage=function coachMessage(){
   const cfg=coachCfg(),n=cfg.msgs.length;
   if(COACH_I<0){const [y,m,d]=ymd().split('-').map(Number);COACH_I=Math.floor(Date.UTC(y,m-1,d)/86400000)%n}
   return cfg.msgs[((COACH_I%n)+n)%n];
 }
-function updateCoach(){
+globalThis.updateCoach=function updateCoach(){
   const el=$('#coach');if(!el)return;
   if(!D||!ACCTS.length||COACH_HIDDEN){el.classList.remove('on');el.innerHTML='';el._key='';return}
   const cfg=coachCfg(),f=D.profile.sexe==='femme',msg=coachMessage();
@@ -98,7 +98,7 @@ function updateCoach(){
   coachFrame($('#coach .coach-side'),f);
   if(changed&&!REDUCE()){el.classList.remove('talking');void el.offsetWidth;el.classList.add('talking');coachTalk()}
 }
-function coachSheet(){
+globalThis.coachSheet=function coachSheet(){
   const cfg=coachCfg(),f=D.profile.sexe==='femme',n=cfg.msgs.length;
   const i=((COACH_I<0?0:COACH_I)%n+n)%n;
   const list=[0,1,2,3].map(k=>`<div class="coach-line">${esc(cfg.msgs[(i+k)%n])}</div>`).join('');
@@ -108,6 +108,6 @@ function coachSheet(){
     <div class="coach-list">${list}</div>
     <div class="row" style="gap:8px;margin-top:14px;flex-wrap:wrap"><button class="btn grow" data-act="coach-next-sheet">Autre conseil</button><button class="btn gh" data-act="coach-change-pose">Changer de pose</button><button class="btn gh" data-act="coach-toggle">Masquer</button></div>`);
 }
-function coachAdvance(){const n=coachCfg().msgs.length;COACH_I=((COACH_I<0?0:COACH_I)+1)%n;updateCoach()}
-function coachChangePose(){COACH_POSE=(COACH_POSE+1)%6;updateCoach();if($('#sheet')?.classList.contains('open'))coachSheet()}
+globalThis.coachAdvance=function coachAdvance(){const n=coachCfg().msgs.length;COACH_I=((COACH_I<0?0:COACH_I)+1)%n;updateCoach()}
+globalThis.coachChangePose=function coachChangePose(){COACH_POSE=(COACH_POSE+1)%6;updateCoach();if($('#sheet')?.classList.contains('open'))coachSheet()}
 setInterval(()=>{if(!REDUCE()&&D&&ACCTS.length&&!COACH_HIDDEN){COACH_POSE=(COACH_POSE+1)%6;coachFrame($('#coach .coach-side'),D.profile.sexe==='femme')}},9000);

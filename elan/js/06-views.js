@@ -1,5 +1,5 @@
 'use strict';
-const VIEWS={};
+globalThis.VIEWS={};
 
 /* ---------- Aujourd'hui ---------- */
 VIEWS.today=()=>{
@@ -77,12 +77,12 @@ VIEWS.today=()=>{
   `;
 };
 
-function setsSummary(a){
+globalThis.setsSummary=function setsSummary(a){
   const all=activitySets(a);
   const shown=all.slice(0,4).map(s=>`${fmtNum(s.reps)} × ${fmtNum(s.kg)} kg`);
   return shown.join(' · ')+(all.length>4?` · +${all.length-4}`:'');
 }
-function activityRow(a){
+globalThis.activityRow=function activityRow(a){
   const isM=a.type==='muscu';
   const mode=CARDIO.find(c=>c.id===a.mode);
   const detail=setsSummary(a);
@@ -97,14 +97,14 @@ function activityRow(a){
     ${detail?`<div class="tiny mono muted" style="flex-basis:100%;word-break:break-word">${esc(detail)}</div>`:''}
   </div>`;
 }
-function totalActivitySets(a){return activitySets(a).length}
-const CH_STRIDE=(()=>{const gcd=(a,b)=>b?gcd(b,a%b):a;let s=DEFIS.length-1;while(s>1&&gcd(s,DEFIS.length)!==1)s--;return s})();
-function challengeIndex(date){
+globalThis.totalActivitySets=function totalActivitySets(a){return activitySets(a).length}
+globalThis.CH_STRIDE=(()=>{const gcd=(a,b)=>b?gcd(b,a%b):a;let s=DEFIS.length-1;while(s>1&&gcd(s,DEFIS.length)!==1)s--;return s})();
+globalThis.challengeIndex=function challengeIndex(date){
   const [y,m,d]=date.split('-').map(Number);
   const day=Math.floor(Date.UTC(y,m-1,d)/86400000);
   return ((day*CH_STRIDE+5)%DEFIS.length+DEFIS.length)%DEFIS.length;
 }
-function challengeOfDay(){return DEFIS[challengeIndex(ymd())]}
+globalThis.challengeOfDay=function challengeOfDay(){return DEFIS[challengeIndex(ymd())]}
 
 /* ---------- Musculation ---------- */
 VIEWS.muscu=()=>{
@@ -117,10 +117,10 @@ VIEWS.muscu=()=>{
   </div>
   ${tab==='seance'?muscuSeance():tab==='prog'?muscuPrograms():muscuHistory()}`;
 };
-function allExos(){return [...MUSCU_EXOS,...D.customExos.map(e=>({...e,custom:true}))]}
-function exoById(id){return allExos().find(e=>e.id===id)}
-const EX_FIG_GROUPS={push:['Pectoraux','Triceps','Épaules'],pull:['Dos','Biceps'],legs:['Jambes'],core:['Abdominaux'],cardio:['Cardio'],stretch:['Général']};
-function exFigKey(e){
+globalThis.allExos=function allExos(){return [...MUSCU_EXOS,...D.customExos.map(e=>({...e,custom:true}))]}
+globalThis.exoById=function exoById(id){return allExos().find(e=>e.id===id)}
+globalThis.EX_FIG_GROUPS={push:['Pectoraux','Triceps','Épaules'],pull:['Dos','Biceps'],legs:['Jambes'],core:['Abdominaux'],cardio:['Cardio'],stretch:['Général']};
+globalThis.exFigKey=function exFigKey(e){
   const grp=(e&&e.grp)||'',cat=(e&&e.cat)||'',nom=(typeof e==='string'?e:(e&&e.nom)||'');
   if(cat==='cardio'||grp==='Cardio'||/course|vélo|rameur|hiit|marche|tapis|elliptique|stepper|corde/i.test(nom))return 'cardio';
   if(cat==='warm'||cat==='stretch'||/étirement|échauffement|foam/i.test(nom))return 'stretch';
@@ -130,8 +130,8 @@ function exFigKey(e){
   if(/curl|row|tirage|traction|deadlift|shrug/i.test(nom))return 'pull';
   return 'push';
 }
-const EX_FIG_DATA={"cols":14,"rows":14,"map":{"dev-couch":0,"dev-couch-halt":1,"dev-couch-machine":2,"dev-couch-smith":3,"dev-incline":4,"dev-incline-halt":5,"dev-decline":6,"ecarte-halt":7,"ecarte-poulie":8,"pec-deck":9,"dips":10,"pompes":11,"pull-over":12,"tractions-pron":13,"tractions-sup":14,"tractions-neutre":15,"tractions-lestees":16,"tirage-lat":17,"tirage-serree":18,"tirage-neutre":19,"tirage-horizontal":20,"tirage-horizontal-machine":21,"row-barre":22,"row-halteres":23,"row-tbar":24,"row-machine":25,"pull-over-poulie":26,"deadlift":27,"extension-lombaire":28,"shrugs":29,"dev-mil":30,"dev-mil-halt":31,"dev-mil-machine":32,"lat-lateral":33,"elev-lat-poulie":34,"elev-front":35,"oiseau":36,"row-face":37,"arnold":38,"tirage-menton":39,"barre-biceps":40,"curl-ez":41,"curl-biceps":42,"curl-marteau":43,"curl-pupitre":44,"curl-incline":45,"curl-poulie":46,"curl-concentre":47,"poulie-triceps":48,"extension-triceps":49,"barre-front":50,"extension-nuque":51,"kickback":52,"dips-banc":53,"dev-couch-serre":54,"squat":55,"squat-smith":56,"squat-goblet":57,"leg-press":58,"hack-squat":59,"fentes":60,"squat-bulgare":61,"leg-extension":62,"curl-ischio":63,"leg-curl-allonge":64,"sld-roumain":65,"jambes-tendues":66,"hip-thrust":67,"mollets":68,"mollets-assis":69,"mollets-presse":70,"adducteurs":71,"abducteurs":72,"ab-crunch":73,"crunch-poulie":74,"releve-jambes-susp":75,"releve-jambes-sol":76,"planche":77,"gainage":78,"roue-abdo":79,"russian-twist":80,"tapis":81,"velo-machine":82,"elliptique":83,"rameur-machine":84,"stepper":85,"corde-a-sauter":86,"marche-inclinee":87,"ep-court":88,"ep-roul":89,"etirement":90,"course":91,"velo":92,"corde":93,"rameur":94,"hiit":95,"marche":96}};
-function exFigure(e){
+globalThis.EX_FIG_DATA={"cols":14,"rows":14,"map":{"dev-couch":0,"dev-couch-halt":1,"dev-couch-machine":2,"dev-couch-smith":3,"dev-incline":4,"dev-incline-halt":5,"dev-decline":6,"ecarte-halt":7,"ecarte-poulie":8,"pec-deck":9,"dips":10,"pompes":11,"pull-over":12,"tractions-pron":13,"tractions-sup":14,"tractions-neutre":15,"tractions-lestees":16,"tirage-lat":17,"tirage-serree":18,"tirage-neutre":19,"tirage-horizontal":20,"tirage-horizontal-machine":21,"row-barre":22,"row-halteres":23,"row-tbar":24,"row-machine":25,"pull-over-poulie":26,"deadlift":27,"extension-lombaire":28,"shrugs":29,"dev-mil":30,"dev-mil-halt":31,"dev-mil-machine":32,"lat-lateral":33,"elev-lat-poulie":34,"elev-front":35,"oiseau":36,"row-face":37,"arnold":38,"tirage-menton":39,"barre-biceps":40,"curl-ez":41,"curl-biceps":42,"curl-marteau":43,"curl-pupitre":44,"curl-incline":45,"curl-poulie":46,"curl-concentre":47,"poulie-triceps":48,"extension-triceps":49,"barre-front":50,"extension-nuque":51,"kickback":52,"dips-banc":53,"dev-couch-serre":54,"squat":55,"squat-smith":56,"squat-goblet":57,"leg-press":58,"hack-squat":59,"fentes":60,"squat-bulgare":61,"leg-extension":62,"curl-ischio":63,"leg-curl-allonge":64,"sld-roumain":65,"jambes-tendues":66,"hip-thrust":67,"mollets":68,"mollets-assis":69,"mollets-presse":70,"adducteurs":71,"abducteurs":72,"ab-crunch":73,"crunch-poulie":74,"releve-jambes-susp":75,"releve-jambes-sol":76,"planche":77,"gainage":78,"roue-abdo":79,"russian-twist":80,"tapis":81,"velo-machine":82,"elliptique":83,"rameur-machine":84,"stepper":85,"corde-a-sauter":86,"marche-inclinee":87,"ep-court":88,"ep-roul":89,"etirement":90,"course":91,"velo":92,"corde":93,"rameur":94,"hiit":95,"marche":96}};
+globalThis.exFigure=function exFigure(e){
   const id=typeof e==='object'?(e.id||''):'',name=typeof e==='string'?e:(e.nom||'');
   let i=(id&&EX_FIG_DATA.map[id]!==undefined)?EX_FIG_DATA.map[id]:undefined;
   if(i===undefined){
@@ -140,20 +140,20 @@ function exFigure(e){
   }
   return `<span class="ex-fig" style="${exFigStyle(i)}" aria-hidden="true"></span>`;
 }
-function exFigStyle(i){
+globalThis.exFigStyle=function exFigStyle(i){
   const f=i*2,c=EX_FIG_DATA.cols;
   return `--fx0:${f%c};--fx1:${(f+1)%c};--fy:${Math.floor(f/c)}`;
 }
-function lastMeasure(exo,mesure){
+globalThis.lastMeasure=function lastMeasure(exo,mesure){
   const arr=D.measurements.filter(m=>m.exo===exo&&m.mesure===mesure).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
   return arr.length?arr[0].valeur:null;
 }
-function overloadHint(exo){
+globalThis.overloadHint=function overloadHint(exo){
   const kg=lastMeasure(exo,'kg'),reps=lastMeasure(exo,'répétitions'),series=lastMeasure(exo,'séries');
   if(kg===null&&reps===null&&series===null)return '';
   return [kg!==null?fmtNum(kg)+' kg':null,reps!==null?fmtNum(reps)+' rep':null,series!==null?fmtNum(series)+' séries':null].filter(Boolean).join(' · ');
 }
-function openOverload(i){
+globalThis.openOverload=function openOverload(i){
   syncWorkout();
   const e=EDIT.workout?.exos[i];if(!e)return;
   const kg=lastMeasure(e.nom,'kg'),reps=lastMeasure(e.nom,'répétitions'),series=lastMeasure(e.nom,'séries');
@@ -166,8 +166,8 @@ function openOverload(i){
     <div class="tiny muted" style="margin-top:8px">Une série sera ajoutée avec ces valeurs.</div>
     <button class="btn pri block" style="margin-top:14px" data-act="ovapply" data-i="${i}">Ajouter la série </button>`);
 }
-function newExo(id,targets){return {id,nom:exoById(id)?.nom||id,sets:(targets&&targets.length?targets.map(t=>({kg:t.kg||'',reps:t.reps||''})):[{kg:'',reps:''}]),note:''}}
-function ensureWorkout(){
+globalThis.newExo=function newExo(id,targets){return {id,nom:exoById(id)?.nom||id,sets:(targets&&targets.length?targets.map(t=>({kg:t.kg||'',reps:t.reps||''})):[{kg:'',reps:''}]),note:''}}
+globalThis.ensureWorkout=function ensureWorkout(){
   if(!EDIT.workout){
     const p=D.programs[0]||DEF_PROGRAMS[0];
     EDIT.workout={prog:p.id,exos:p.exos.map(x=>typeof x==='string'?newExo(x):newExo(x.id,x.targets))};
@@ -175,7 +175,7 @@ function ensureWorkout(){
   EDIT.workout.exos.forEach(e=>{if(!Array.isArray(e.sets))e.sets=e.kg||e.reps?[{kg:e.kg||'',reps:e.reps||''}]:[]});
   return EDIT.workout;
 }
-function muscuSeance(){
+globalThis.muscuSeance=function muscuSeance(){
   const w=ensureWorkout();
   return `${restHTML()}
   <div class="card">
@@ -212,7 +212,7 @@ function muscuSeance(){
   <button class="btn pri block" style="margin-top:18px;min-height:52px" data-act="wsave">Terminer la séance</button>
   <button class="btn gh block" style="margin-top:6px" data-act="wreset">Vider</button>`;
 }
-function muscuPrograms(){
+globalThis.muscuPrograms=function muscuPrograms(){
   return `<div class="card">
     ${D.programs.map(p=>`<div class="list-row">
       <div class="grow"><b>${esc(p.nom)}</b><div class="tiny muted">${p.exos.length} exercices</div></div>
@@ -223,7 +223,7 @@ function muscuPrograms(){
   </div>
   <button class="btn block" style="margin-top:10px" data-go="exos">Catalogue d'exercices</button>`;
 }
-function muscuHistory(){
+globalThis.muscuHistory=function muscuHistory(){
   const a=D.activities.filter(x=>x.type==='muscu').slice().reverse();
   return a.length?a.map(activityRow).join(''):'<div class="empty">Aucune séance de musculation.</div>';
 }
@@ -239,7 +239,7 @@ VIEWS.cardio=()=>{
   </div>
   ${tab==='seance'?cardioSeance():tab==='records'?cardioRecords():cardioHistory()}`;
 };
-function cardioSeance(){
+globalThis.cardioSeance=function cardioSeance(){
   const m=EDIT.cmode||'course',cfg=CARDIO.find(c=>c.id===m);
   return `<div class="row" style="gap:10px;margin-top:14px"><span class="ex-fig" style="${exFigStyle(EX_FIG_DATA.map['course'])}"></span>
     <div class="grow"><b>${cfg.nom}</b><div class="tiny muted">${cfg.dist?'Distance en km':'Séries / tours'}</div></div></div>
@@ -260,7 +260,7 @@ function cardioSeance(){
   <div class="seg">${[1,2,3,4,5].map(i=>`<button class="${(EDIT.cAvis||0)>=i?'on':''}" data-act="cavis" data-v="${i}" aria-label="Note ${i} sur 5">${i}</button>`).join('')}</div>
   <button class="btn pri block" style="margin-top:18px;min-height:52px" data-act="csave">Terminer la séance</button>`;
 }
-function cardioRecords(){
+globalThis.cardioRecords=function cardioRecords(){
   return CARDIO.map(c=>{
     const a=D.activities.filter(x=>x.type==='cardio'&&x.mode===c.id);
     if(!a.length)return '';
@@ -271,7 +271,7 @@ function cardioRecords(){
       <div class="center"><div class="small mono">${fmtMin(bestT)}</div><div class="tiny muted">durée max</div></div></div></div>`;
   }).join('')||'<div class="empty">Aucun record cardio.</div>';
 }
-function cardioHistory(){
+globalThis.cardioHistory=function cardioHistory(){
   const a=D.activities.filter(x=>x.type==='cardio').slice().reverse();
   return a.length?a.map(activityRow).join(''):'<div class="empty">Aucune séance de cardio.</div>';
 }
@@ -325,7 +325,7 @@ VIEWS.progres=()=>{
   ${exerciseHistory()}
   </div>`;
 };
-function buildHeat(){
+globalThis.buildHeat=function buildHeat(){
   const counts=new Map();D.activities.forEach(a=>counts.set(a.date,(counts.get(a.date)||0)+1));
   const rest=new Set(D.streak.rest),out=[],start=dayAdd(weekKey(ymd()),-7*15);
   for(let i=0;i<112;i++){const x=dayAdd(start,i),n=counts.get(x)||0;
@@ -333,9 +333,9 @@ function buildHeat(){
     out.push(`<i class="${c}" title="${x}"></i>`)}
   return out.join('');
 }
-function imc(){const h=(D.profile.taille||175)/100;return (D.profile.poids/(h*h)).toFixed(1)}
-function imcTxt(){const v=+imc();return v<18.5?'Insuffisance':v<25?'Zone normale':v<30?'Surpoids':'Obésité'}
-function weightChart(pts){
+globalThis.imc=function imc(){const h=(D.profile.taille||175)/100;return (D.profile.poids/(h*h)).toFixed(1)}
+globalThis.imcTxt=function imcTxt(){const v=+imc();return v<18.5?'Insuffisance':v<25?'Zone normale':v<30?'Surpoids':'Obésité'}
+globalThis.weightChart=function weightChart(pts){
   if(pts.length<2)return `<div class="empty tiny">Ajoute au moins 2 pesées pour voir la courbe.</div>`;
   const vs=pts.map(p=>p.kg),min=Math.min(...vs)-.5,max=Math.max(...vs)+.5,rng=max-min||1;
   const w=280,h=70;const xy=vs.map((v,i)=>[i/(vs.length-1)*w,h-(v-min)/rng*h]);
@@ -344,7 +344,7 @@ function weightChart(pts){
   return `<svg role="img" aria-label="Courbe de poids sur ${pts.length} pesées" viewBox="0 0 ${w} ${h}" style="width:100%;height:88px;margin-top:8px;overflow:visible">${labels}<polyline points="${xy.map(p=>p.join(',')).join(' ')}" fill="none" stroke="var(--ac)" stroke-width="3" stroke-linejoin="round"/>${dots}</svg>
   <div class="row between tiny muted"><span>${fmtDate(pts[0].date,{day:'numeric',month:'short'})}</span><span>${fmtDate(pts[pts.length-1].date,{day:'numeric',month:'short'})}</span></div>`;
 }
-function lineChart(pts){
+globalThis.lineChart=function lineChart(pts){
   if(pts.length<2)return `<div class="empty tiny">Pas assez de mesures pour tracer une courbe.</div>`;
   const vs=pts.map(p=>p.valeur),min=Math.min(...vs)*.95,max=Math.max(...vs)*1.05||1,rng=max-min||1;
   const w=280,h=70;const xy=vs.map((v,i)=>[i/(vs.length-1)*w,h-(v-min)/rng*h]);
@@ -370,7 +370,7 @@ VIEWS.exos=()=>{
   <button class="btn block" data-act="exnew">＋ Créer un exercice</button>
   <div class="hint" style="margin-top:12px">Une mesure enregistrée compte comme séance du jour.</div>`;
 };
-function exoCatalogHTML(cat,q,grp){
+globalThis.exoCatalogHTML=function exoCatalogHTML(cat,q,grp){
   const checked=D.checked||{};
   const needle=q.trim().toLowerCase();
   const list=allExos().filter(e=>
@@ -446,7 +446,7 @@ VIEWS.defis=()=>{
 };
 
 /* ---------- Panthéon ---------- */
-function badgeGroups(sp,got){
+globalThis.badgeGroups=function badgeGroups(sp,got){
   const defs=badgeDefs().filter(b=>b.id.startsWith(sp+'-'));
   const groups=[
     {k:'-n',t:'Séances'},
@@ -509,7 +509,7 @@ VIEWS.cycle=()=>{
       <div><label class="f">Règles</label><input class="f" id="cy-reg" type="text" inputmode="numeric" value="${c.regles}"></div></div>
     <button class="btn block" style="margin-top:8px" data-act="cysave">Mettre à jour</button></div>`;
 };
-function calendar(y,m){
+globalThis.calendar=function calendar(y,m){
   const first=new Date(y,m,1).getDay()||7,days=new Date(y,m+1,0).getDate();
   let h='<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;margin-top:10px">';
   ['L','M','M','J','V','S','D'].forEach(x=>h+=`<div class="tiny dim">${x}</div>`);
@@ -617,20 +617,20 @@ VIEWS.profil=()=>{
 };
 
 /* ============ PHASE 1 — timer de repos ============ */
-let REST={end:0,total:0,int:null};
-function stopRest(){if(REST.int)clearInterval(REST.int);REST.int=null;REST.end=0}
-function restTick(){
+globalThis.REST={end:0,total:0,int:null};
+globalThis.stopRest=function stopRest(){if(REST.int)clearInterval(REST.int);REST.int=null;REST.end=0}
+globalThis.restTick=function restTick(){
   const el=$('#rest-countdown');if(!el){stopRest();return}
   const left=Math.max(0,Math.ceil((REST.end-Date.now())/1000));
   el.textContent=left?left+' s':'Prêt';
   const bar=$('#rest-bar');if(bar)bar.style.width=(REST.total?left/REST.total*100:0)+'%';
   if(!left){const t=REST.total;stopRest();if(t){toast('Repos terminé');burst('spark')}}
 }
-function startRest(sec){
+globalThis.startRest=function startRest(sec){
   stopRest();REST.end=Date.now()+sec*1000;REST.total=sec;
   REST.int=setInterval(restTick,250);restTick();toast('Repos '+sec+' s');
 }
-function restHTML(){
+globalThis.restHTML=function restHTML(){
   return `<div class="card rest-box">
     <div class="row between"><span class="kpi-lab">${icon('clock')} Repos</span><span class="mono" id="rest-countdown">—</span></div>
     <div class="row" style="gap:6px;margin:10px 0 8px">${[60,90,120].map(v=>`<button class="btn sm grow" data-act="rest-start" data-v="${v}">${v} s</button>`).join('')}
@@ -640,17 +640,110 @@ function restHTML(){
 }
 
 /* ============ PHASE 1 — fiches exercices ============ */
-const EX_INFO={
+globalThis.EX_INFO={
   'dev-couch':{d:'Développé couché : pectoraux, triceps et deltoïdes antérieurs. Allongé, barre ou haltères.',t:['Épaules basses et rentrées','Contrôle la descente','Pieds ancrés au sol']},
-  'squat':{d:'Squat : quadriceps, fessiers et ischio-jambiers. Barre sur le dos, descente profonde.',t:['Dos droit, regard droit','Genoux dans l’axe des pieds','Pousse depuis les talons']},
-  'deadlift':{d:'Soulevé de terre : chaîne postérieure complète. Barre au sol, hanches en arrière.',t:['Dos neutre, jamais arrondi','Barre collée au corps','Verrouille en haut sans cambrer']},
-  'tractions-pron':{d:'Tractions en pronation : grand dorsal, trapèze inférieur et biceps.',t:['Épaules actives avant de tirer','Torse légèrement creusé','Descente complète et lente']},
-  'tirage-lat':{d:'Tirage vertical : grand dorsal. Poitrine contre le coussin, poignée vers le haut.',t:['Épaules basses','Tire avec les coudes','Ne pas se balancer en arrière']},
-  'curl-biceps':{d:'Curl biceps : flexion du coude, bras au corps.',t:['Coudes fixes','Pas de balancier','Monte en supination']},
+  'dev-couch-halt':{d:'Développé couché (haltères) : poussée horizontale, groupe pectoraux. Exécution contrôlée, amplitude complète.',t:['Épaules basses et rentrées','Contrôle la descente','Pousse jusqu’à l’extension complète']},
+  'dev-couch-machine':{d:'Développé couché (machine) : poussée horizontale, groupe pectoraux. Exécution contrôlée, amplitude complète.',t:['Épaules basses et rentrées','Contrôle la descente','Pousse jusqu’à l’extension complète']},
+  'dev-couch-smith':{d:'Développé couché (Smith) : poussée horizontale, groupe pectoraux. Exécution contrôlée, amplitude complète.',t:['Épaules basses et rentrées','Contrôle la descente','Pousse jusqu’à l’extension complète']},
+  'dev-incline':{d:'Développé incliné (barre) : poussée horizontale, groupe pectoraux. Exécution contrôlée, amplitude complète.',t:['Épaules basses et rentrées','Contrôle la descente','Pousse jusqu’à l’extension complète']},
+  'dev-incline-halt':{d:'Développé incliné (haltères) : poussée horizontale, groupe pectoraux. Exécution contrôlée, amplitude complète.',t:['Épaules basses et rentrées','Contrôle la descente','Pousse jusqu’à l’extension complète']},
+  'dev-decline':{d:'Développé décliné : poussée horizontale, groupe pectoraux. Exécution contrôlée, amplitude complète.',t:['Épaules basses et rentrées','Contrôle la descente','Pousse jusqu’à l’extension complète']},
+  'ecarte-halt':{d:'Écarté haltères : poussée horizontale, groupe pectoraux. Exécution contrôlée, amplitude complète.',t:['Épaules basses et rentrées','Contrôle la descente','Pousse jusqu’à l’extension complète']},
+  'ecarte-poulie':{d:'Écarté poulie vis-à-vis : poussée horizontale, groupe pectoraux. Exécution contrôlée, amplitude complète.',t:['Épaules basses et rentrées','Contrôle la descente','Pousse jusqu’à l’extension complète']},
+  'pec-deck':{d:'Pec deck : poussée horizontale, groupe pectoraux. Exécution contrôlée, amplitude complète.',t:['Épaules basses et rentrées','Contrôle la descente','Pousse jusqu’à l’extension complète']},
+  'dips':{d:'Dips : poussée horizontale, groupe pectoraux. Exécution contrôlée, amplitude complète.',t:['Épaules basses et rentrées','Contrôle la descente','Pousse jusqu’à l’extension complète']},
   'pompes':{d:'Pompes : pectoraux, triceps et gainage au poids du corps.',t:['Corps aligné','Descente jusqu’au sol','Pousse jusqu’à extension complète']},
-  'hip-thrust':{d:'Hip thrust : fessiers et ischio-jambiers, barre ou poids sur les hanches.',t:['Menton rentré','Dos plat en haut','Serre les fessiers 1 s']}
+  'pull-over':{d:'Pull-over haltère : poussée horizontale, groupe pectoraux. Exécution contrôlée, amplitude complète.',t:['Épaules basses et rentrées','Contrôle la descente','Pousse jusqu’à l’extension complète']},
+  'tractions-pron':{d:'Tractions en pronation : grand dorsal, trapèze inférieur et biceps.',t:['Épaules actives avant de tirer','Torse légèrement creusé','Descente complète et lente']},
+  'tractions-sup':{d:'Tractions (supination) : tirage, groupe dos. Exécution contrôlée, amplitude complète.',t:['Épaules actives avant de tirer','Tire avec les coudes','Descente lente et complète']},
+  'tractions-neutre':{d:'Tractions (prise neutre) : tirage, groupe dos. Exécution contrôlée, amplitude complète.',t:['Épaules actives avant de tirer','Tire avec les coudes','Descente lente et complète']},
+  'tractions-lestees':{d:'Tractions lestées : tirage, groupe dos. Exécution contrôlée, amplitude complète.',t:['Épaules actives avant de tirer','Tire avec les coudes','Descente lente et complète']},
+  'tirage-lat':{d:'Tirage vertical : grand dorsal. Poitrine contre le coussin, poignée vers le haut.',t:['Épaules basses','Tire avec les coudes','Ne pas se balancer en arrière']},
+  'tirage-serree':{d:'Tirage vertical (prise serrée) : tirage, groupe dos. Exécution contrôlée, amplitude complète.',t:['Épaules actives avant de tirer','Tire avec les coudes','Descente lente et complète']},
+  'tirage-neutre':{d:'Tirage vertical (prise neutre) : tirage, groupe dos. Exécution contrôlée, amplitude complète.',t:['Épaules actives avant de tirer','Tire avec les coudes','Descente lente et complète']},
+  'tirage-horizontal':{d:'Tirage horizontal (poulie basse) : tirage, groupe dos. Exécution contrôlée, amplitude complète.',t:['Épaules actives avant de tirer','Tire avec les coudes','Descente lente et complète']},
+  'tirage-horizontal-machine':{d:'Tirage horizontal (machine) : tirage, groupe dos. Exécution contrôlée, amplitude complète.',t:['Épaules actives avant de tirer','Tire avec les coudes','Descente lente et complète']},
+  'row-barre':{d:'Rowing barre : tirage, groupe dos. Exécution contrôlée, amplitude complète.',t:['Épaules actives avant de tirer','Tire avec les coudes','Descente lente et complète']},
+  'row-halteres':{d:'Rowing haltère : tirage, groupe dos. Exécution contrôlée, amplitude complète.',t:['Épaules actives avant de tirer','Tire avec les coudes','Descente lente et complète']},
+  'row-tbar':{d:'Rowing T-bar : tirage, groupe dos. Exécution contrôlée, amplitude complète.',t:['Épaules actives avant de tirer','Tire avec les coudes','Descente lente et complète']},
+  'row-machine':{d:'Rowing machine : tirage, groupe dos. Exécution contrôlée, amplitude complète.',t:['Épaules actives avant de tirer','Tire avec les coudes','Descente lente et complète']},
+  'pull-over-poulie':{d:'Pull-over poulie : poussée horizontale, groupe dos. Exécution contrôlée, amplitude complète.',t:['Épaules basses et rentrées','Contrôle la descente','Pousse jusqu’à l’extension complète']},
+  'deadlift':{d:'Soulevé de terre : chaîne postérieure complète. Barre au sol, hanches en arrière.',t:['Dos neutre, jamais arrondi','Barre collée au corps','Verrouille en haut sans cambrer']},
+  'extension-lombaire':{d:'Extension lombaire : extension du bras, groupe dos. Exécution contrôlée, amplitude complète.',t:['Coudes serrés','Ne compense pas avec les épaules','Extension contrôlée']},
+  'shrugs':{d:'Shrugs : tirage, groupe dos. Exécution contrôlée, amplitude complète.',t:['Épaules actives avant de tirer','Tire avec les coudes','Descente lente et complète']},
+  'dev-mil':{d:'Développé militaire (barre) : poussée horizontale, groupe épaules. Exécution contrôlée, amplitude complète.',t:['Épaules basses et rentrées','Contrôle la descente','Pousse jusqu’à l’extension complète']},
+  'dev-mil-halt':{d:'Développé militaire (haltères) : poussée horizontale, groupe épaules. Exécution contrôlée, amplitude complète.',t:['Épaules basses et rentrées','Contrôle la descente','Pousse jusqu’à l’extension complète']},
+  'dev-mil-machine':{d:'Développé militaire (machine) : poussée horizontale, groupe épaules. Exécution contrôlée, amplitude complète.',t:['Épaules basses et rentrées','Contrôle la descente','Pousse jusqu’à l’extension complète']},
+  'lat-lateral':{d:'Élévations latérales (haltères) : élévation latérale, groupe épaules. Exécution contrôlée, amplitude complète.',t:['Dos droit, pas d’arched','Monte à hauteur d’épaules','Charge légère, mouvement propre']},
+  'elev-lat-poulie':{d:'Élévations latérales (poulie) : extension du bras, groupe épaules. Exécution contrôlée, amplitude complète.',t:['Coudes serrés','Ne compense pas avec les épaules','Extension contrôlée']},
+  'elev-front':{d:'Élévations frontales : élévation latérale, groupe épaules. Exécution contrôlée, amplitude complète.',t:['Dos droit, pas d’arched','Monte à hauteur d’épaules','Charge légère, mouvement propre']},
+  'oiseau':{d:'Oiseau : élévation latérale, groupe épaules. Exécution contrôlée, amplitude complète.',t:['Dos droit, pas d’arched','Monte à hauteur d’épaules','Charge légère, mouvement propre']},
+  'row-face':{d:'Face pull : élévation latérale, groupe épaules. Exécution contrôlée, amplitude complète.',t:['Dos droit, pas d’arched','Monte à hauteur d’épaules','Charge légère, mouvement propre']},
+  'arnold':{d:'Arnold press : élévation latérale, groupe épaules. Exécution contrôlée, amplitude complète.',t:['Dos droit, pas d’arched','Monte à hauteur d’épaules','Charge légère, mouvement propre']},
+  'tirage-menton':{d:'Tirage menton : tirage, groupe épaules. Exécution contrôlée, amplitude complète.',t:['Épaules actives avant de tirer','Tire avec les coudes','Descente lente et complète']},
+  'barre-biceps':{d:'Curl barre droite : flexion du bras, groupe biceps. Exécution contrôlée, amplitude complète.',t:['Coudes fixes le long du corps','Pas de balancier','Monte en supination']},
+  'curl-ez':{d:'Curl barre EZ : flexion du bras, groupe biceps. Exécution contrôlée, amplitude complète.',t:['Coudes fixes le long du corps','Pas de balancier','Monte en supination']},
+  'curl-biceps':{d:'Curl biceps : flexion du coude, bras au corps.',t:['Coudes fixes','Pas de balancier','Monte en supination']},
+  'curl-marteau':{d:'Curl marteau : flexion du bras, groupe biceps. Exécution contrôlée, amplitude complète.',t:['Coudes fixes le long du corps','Pas de balancier','Monte en supination']},
+  'curl-pupitre':{d:'Curl au pupitre : flexion du bras, groupe biceps. Exécution contrôlée, amplitude complète.',t:['Coudes fixes le long du corps','Pas de balancier','Monte en supination']},
+  'curl-incline':{d:'Curl incliné : flexion du bras, groupe biceps. Exécution contrôlée, amplitude complète.',t:['Coudes fixes le long du corps','Pas de balancier','Monte en supination']},
+  'curl-poulie':{d:'Curl poulie : flexion du bras, groupe biceps. Exécution contrôlée, amplitude complète.',t:['Coudes fixes le long du corps','Pas de balancier','Monte en supination']},
+  'curl-concentre':{d:'Curl concentré : flexion du bras, groupe biceps. Exécution contrôlée, amplitude complète.',t:['Coudes fixes le long du corps','Pas de balancier','Monte en supination']},
+  'poulie-triceps':{d:'Extension poulie haute (corde) : extension du bras, groupe triceps. Exécution contrôlée, amplitude complète.',t:['Coudes serrés','Ne compense pas avec les épaules','Extension contrôlée']},
+  'extension-triceps':{d:'Extension poulie haute (barre) : extension du bras, groupe triceps. Exécution contrôlée, amplitude complète.',t:['Coudes serrés','Ne compense pas avec les épaules','Extension contrôlée']},
+  'barre-front':{d:'Barre au front : extension du bras, groupe triceps. Exécution contrôlée, amplitude complète.',t:['Coudes serrés','Ne compense pas avec les épaules','Extension contrôlée']},
+  'extension-nuque':{d:'Extension nuque : extension du bras, groupe triceps. Exécution contrôlée, amplitude complète.',t:['Coudes serrés','Ne compense pas avec les épaules','Extension contrôlée']},
+  'kickback':{d:'Kickback : extension du bras, groupe triceps. Exécution contrôlée, amplitude complète.',t:['Coudes serrés','Ne compense pas avec les épaules','Extension contrôlée']},
+  'dips-banc':{d:'Dips banc : poussée horizontale, groupe triceps. Exécution contrôlée, amplitude complète.',t:['Épaules basses et rentrées','Contrôle la descente','Pousse jusqu’à l’extension complète']},
+  'dev-couch-serre':{d:'Développé couché prise serrée : poussée horizontale, groupe triceps. Exécution contrôlée, amplitude complète.',t:['Épaules basses et rentrées','Contrôle la descente','Pousse jusqu’à l’extension complète']},
+  'squat':{d:'Squat : quadriceps, fessiers et ischio-jambiers. Barre sur le dos, descente profonde.',t:['Dos droit, regard droit','Genoux dans l’axe des pieds','Pousse depuis les talons']},
+  'squat-smith':{d:'Squat (Smith) : poussée des jambes, groupe jambes. Exécution contrôlée, amplitude complète.',t:['Genoux dans l’axe des pieds','Dos neutre','Pousse depuis les talons']},
+  'squat-goblet':{d:'Squat goblet : poussée des jambes, groupe jambes. Exécution contrôlée, amplitude complète.',t:['Genoux dans l’axe des pieds','Dos neutre','Pousse depuis les talons']},
+  'leg-press':{d:'Presse à cuisses : poussée des jambes, groupe jambes. Exécution contrôlée, amplitude complète.',t:['Genoux dans l’axe des pieds','Dos neutre','Pousse depuis les talons']},
+  'hack-squat':{d:'Hack squat : poussée des jambes, groupe jambes. Exécution contrôlée, amplitude complète.',t:['Genoux dans l’axe des pieds','Dos neutre','Pousse depuis les talons']},
+  'fentes':{d:'Fentes : poussée des jambes, groupe jambes. Exécution contrôlée, amplitude complète.',t:['Genoux dans l’axe des pieds','Dos neutre','Pousse depuis les talons']},
+  'squat-bulgare':{d:'Squat bulgare : poussée des jambes, groupe jambes. Exécution contrôlée, amplitude complète.',t:['Genoux dans l’axe des pieds','Dos neutre','Pousse depuis les talons']},
+  'leg-extension':{d:'Leg extension : extension du bras, groupe jambes. Exécution contrôlée, amplitude complète.',t:['Coudes serrés','Ne compense pas avec les épaules','Extension contrôlée']},
+  'curl-ischio':{d:'Leg curl (assis) : flexion du bras, groupe jambes. Exécution contrôlée, amplitude complète.',t:['Coudes fixes le long du corps','Pas de balancier','Monte en supination']},
+  'leg-curl-allonge':{d:'Leg curl (allongé) : flexion du bras, groupe jambes. Exécution contrôlée, amplitude complète.',t:['Coudes fixes le long du corps','Pas de balancier','Monte en supination']},
+  'sld-roumain':{d:'Soulevé de terre roumain : tirage, groupe jambes. Exécution contrôlée, amplitude complète.',t:['Épaules actives avant de tirer','Tire avec les coudes','Descente lente et complète']},
+  'jambes-tendues':{d:'Jambes tendues : poussée des jambes, groupe jambes. Exécution contrôlée, amplitude complète.',t:['Genoux dans l’axe des pieds','Dos neutre','Pousse depuis les talons']},
+  'hip-thrust':{d:'Hip thrust : fessiers et ischio-jambiers, barre ou poids sur les hanches.',t:['Menton rentré','Dos plat en haut','Serre les fessiers 1 s']},
+  'mollets':{d:'Mollets debout : poussée des jambes, groupe jambes. Exécution contrôlée, amplitude complète.',t:['Genoux dans l’axe des pieds','Dos neutre','Pousse depuis les talons']},
+  'mollets-assis':{d:'Mollets assis : poussée des jambes, groupe jambes. Exécution contrôlée, amplitude complète.',t:['Genoux dans l’axe des pieds','Dos neutre','Pousse depuis les talons']},
+  'mollets-presse':{d:'Mollets presse : poussée des jambes, groupe jambes. Exécution contrôlée, amplitude complète.',t:['Genoux dans l’axe des pieds','Dos neutre','Pousse depuis les talons']},
+  'adducteurs':{d:'Adducteurs : poussée des jambes, groupe jambes. Exécution contrôlée, amplitude complète.',t:['Genoux dans l’axe des pieds','Dos neutre','Pousse depuis les talons']},
+  'abducteurs':{d:'Abducteurs : poussée des jambes, groupe jambes. Exécution contrôlée, amplitude complète.',t:['Genoux dans l’axe des pieds','Dos neutre','Pousse depuis les talons']},
+  'ab-crunch':{d:'Crunch : gainage, groupe abdominaux. Exécution contrôlée, amplitude complète.',t:['Ventre rentré','Mouvement lent et contrôlé','Respire, ne retiens pas ton souffle']},
+  'crunch-poulie':{d:'Crunch poulie : extension du bras, groupe abdominaux. Exécution contrôlée, amplitude complète.',t:['Coudes serrés','Ne compense pas avec les épaules','Extension contrôlée']},
+  'releve-jambes-susp':{d:'Relevé de jambes (suspendu) : élévation latérale, groupe abdominaux. Exécution contrôlée, amplitude complète.',t:['Dos droit, pas d’arched','Monte à hauteur d’épaules','Charge légère, mouvement propre']},
+  'releve-jambes-sol':{d:'Relevé de jambes (au sol) : élévation latérale, groupe abdominaux. Exécution contrôlée, amplitude complète.',t:['Dos droit, pas d’arched','Monte à hauteur d’épaules','Charge légère, mouvement propre']},
+  'planche':{d:'Gainage : gainage, groupe abdominaux. Exécution contrôlée, amplitude complète.',t:['Ventre rentré','Mouvement lent et contrôlé','Respire, ne retiens pas ton souffle']},
+  'gainage':{d:'Gainage latéral : gainage, groupe abdominaux. Exécution contrôlée, amplitude complète.',t:['Ventre rentré','Mouvement lent et contrôlé','Respire, ne retiens pas ton souffle']},
+  'roue-abdo':{d:'Roue abdominale : gainage, groupe abdominaux. Exécution contrôlée, amplitude complète.',t:['Ventre rentré','Mouvement lent et contrôlé','Respire, ne retiens pas ton souffle']},
+  'russian-twist':{d:'Russian twist : gainage, groupe abdominaux. Exécution contrôlée, amplitude complète.',t:['Ventre rentré','Mouvement lent et contrôlé','Respire, ne retiens pas ton souffle']},
+  'tapis':{d:'Tapis de course : cardio, groupe cardio. Exécution contrôlée, amplitude complète.',t:['Échauffe 5 minutes','Garde un rythme régulier','Hydrate-toi avant et après']},
+  'velo-machine':{d:'Vélo : cardio, groupe cardio. Exécution contrôlée, amplitude complète.',t:['Échauffe 5 minutes','Garde un rythme régulier','Hydrate-toi avant et après']},
+  'elliptique':{d:'Elliptique : cardio, groupe cardio. Exécution contrôlée, amplitude complète.',t:['Échauffe 5 minutes','Garde un rythme régulier','Hydrate-toi avant et après']},
+  'rameur-machine':{d:'Rameur : tirage, groupe cardio. Exécution contrôlée, amplitude complète.',t:['Épaules actives avant de tirer','Tire avec les coudes','Descente lente et complète']},
+  'stepper':{d:'Stepper : cardio, groupe cardio. Exécution contrôlée, amplitude complète.',t:['Échauffe 5 minutes','Garde un rythme régulier','Hydrate-toi avant et après']},
+  'corde-a-sauter':{d:'Corde à sauter : cardio, groupe cardio. Exécution contrôlée, amplitude complète.',t:['Échauffe 5 minutes','Garde un rythme régulier','Hydrate-toi avant et après']},
+  'marche-inclinee':{d:'Marche inclinée : cardio, groupe cardio. Exécution contrôlée, amplitude complète.',t:['Échauffe 5 minutes','Garde un rythme régulier','Hydrate-toi avant et après']},
+  'ep-court':{d:'Échauffement dynamique : mobilisation, groupe général. Exécution contrôlée, amplitude complète.',t:['Mouvement doux, sans à-coups','Respire profondément','Respecte ta amplitude']},
+  'ep-roul':{d:'Foam roller : mobilisation, groupe général. Exécution contrôlée, amplitude complète.',t:['Mouvement doux, sans à-coups','Respire profondément','Respecte ta amplitude']},
+  'etirement':{d:'Étirements globals : mobilisation, groupe général. Exécution contrôlée, amplitude complète.',t:['Mouvement doux, sans à-coups','Respire profondément','Respecte ta amplitude']},
+  'course':{d:'Course à pied : cardio, groupe cardio. Exécution contrôlée, amplitude complète.',t:['Échauffe 5 minutes','Garde un rythme régulier','Hydrate-toi avant et après']},
+  'velo':{d:'Vélo : cardio, groupe cardio. Exécution contrôlée, amplitude complète.',t:['Échauffe 5 minutes','Garde un rythme régulier','Hydrate-toi avant et après']},
+  'corde':{d:'Corde à sauter : cardio, groupe cardio. Exécution contrôlée, amplitude complète.',t:['Échauffe 5 minutes','Garde un rythme régulier','Hydrate-toi avant et après']},
+  'rameur':{d:'Rameur : tirage, groupe cardio. Exécution contrôlée, amplitude complète.',t:['Épaules actives avant de tirer','Tire avec les coudes','Descente lente et complète']},
+  'hiit':{d:'HIIT / Tabata : cardio, groupe cardio. Exécution contrôlée, amplitude complète.',t:['Échauffe 5 minutes','Garde un rythme régulier','Hydrate-toi avant et après']},
+  'marche':{d:'Marche rapide : cardio, groupe cardio. Exécution contrôlée, amplitude complète.',t:['Échauffe 5 minutes','Garde un rythme régulier','Hydrate-toi avant et après']},
+  'push':{d:'Push : cardio, groupe cardio. Exécution contrôlée, amplitude complète.',t:['Échauffe 5 minutes','Garde un rythme régulier','Hydrate-toi avant et après']},
+  'pull':{d:'Pull : cardio, groupe cardio. Exécution contrôlée, amplitude complète.',t:['Échauffe 5 minutes','Garde un rythme régulier','Hydrate-toi avant et après']},
+  'legs':{d:'Legs : cardio, groupe cardio. Exécution contrôlée, amplitude complète.',t:['Échauffe 5 minutes','Garde un rythme régulier','Hydrate-toi avant et après']},
+  'full':{d:'Full body : cardio, groupe cardio. Exécution contrôlée, amplitude complète.',t:['Échauffe 5 minutes','Garde un rythme régulier','Hydrate-toi avant et après']},
 };
-function exInfo(e){
+globalThis.exInfo=function exInfo(e){
   const key=typeof e==='object'?(e.id||''):e,base=EX_INFO[key]||null;
   const nom=typeof e==='object'?(e.nom||key):(e||'Exercice'),grp=(e&&e.grp)||'Général';
   const info=base||{d:`${nom} — groupe musculaire : ${grp}.`,t:['Garde une posture stable','Contrôle le mouvement','Ajuste la charge à ton niveau']};
@@ -664,7 +757,7 @@ function exInfo(e){
 }
 
 /* ============ PHASE 1 — historique exercice / 1RM ============ */
-function exerciseHistory(){
+globalThis.exerciseHistory=function exerciseHistory(){
   const acts=D.activities.filter(a=>a.type==='muscu'&&(a.exos||[]).length);
   const names=[...new Set(acts.flatMap(a=>a.exos.map(e=>e.nom)))];
   if(!names.length)return `<div class="card"><b class="small">${icon('chart')} Historique par exercice</b>
@@ -691,14 +784,14 @@ function exerciseHistory(){
 }
 
 /* ============ PHASE 4 — GPS cardio ============ */
-let GPS={watch:null,active:false,last:null,meters:0,start:0};
-function gpsDistance(a,b){
+globalThis.GPS={watch:null,active:false,last:null,meters:0,start:0};
+globalThis.gpsDistance=function gpsDistance(a,b){
   const R=6371000,rad=x=>x*Math.PI/180;
   const dLat=rad(b.lat-a.lat),dLon=rad(b.lon-a.lon);
   const x=Math.sin(dLat/2)**2+Math.cos(rad(a.lat))*Math.cos(rad(b.lat))*Math.sin(dLon/2)**2;
   return 2*R*Math.asin(Math.sqrt(x));
 }
-function gpsHTML(){
+globalThis.gpsHTML=function gpsHTML(){
   return `<div class="card" id="gps-card">
     <div class="row between"><span class="kpi-lab">${icon('shoe')} Suivi GPS</span><span class="mono" id="gps-dist">${GPS.active?(GPS.meters/1000).toFixed(2)+' km':'—'}</span></div>
     <div class="row" style="gap:6px;margin-top:10px">
@@ -708,7 +801,7 @@ function gpsHTML(){
     <div class="tiny muted" style="margin-top:8px">${GPS.active?'Enregistrement en cours…':'Localisation uniquement pendant la séance, jamais envoyée.'}</div>
   </div>`;
 }
-function gpsStart(){
+globalThis.gpsStart=function gpsStart(){
   if(!navigator.geolocation){toast('GPS indisponible sur cet appareil');return}
   if(GPS.watch)navigator.geolocation.clearWatch(GPS.watch);
   GPS.active=true;GPS.start=GPS.start||Date.now();
@@ -720,7 +813,7 @@ function gpsStart(){
   },()=>toast('Position indisponible'),{enableHighAccuracy:true,maximumAge:2000,timeout:10000});
   render();toast('Suivi GPS démarré');
 }
-function gpsStop(){
+globalThis.gpsStop=function gpsStop(){
   if(GPS.watch)navigator.geolocation.clearWatch(GPS.watch);
   GPS.watch=null;
   if(!GPS.active)return;

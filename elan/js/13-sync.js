@@ -4,26 +4,26 @@
    Échange manuel des codes SDP : l'hôte crée une offre, l'invité
    renvoie une réponse. Les données passent en DTLS de pair à pair.
    ============================================================ */
-let SYNC_PC=null,SYNC_DC=null,SYNC_BUF='';
-const b64u=s=>btoa(unescape(encodeURIComponent(s))).replace(/=/g,'').replace(/\+/g,'-').replace(/\//g,'_');
-const unb64u=s=>decodeURIComponent(escape(atob(String(s).trim().replace(/-/g,'+').replace(/_/g,'/'))));
-function syncWaitIce(pc){
+globalThis.SYNC_PC=null;globalThis.SYNC_DC=null;globalThis.SYNC_BUF='';
+globalThis.b64u=s=>btoa(unescape(encodeURIComponent(s))).replace(/=/g,'').replace(/\+/g,'-').replace(/\//g,'_');
+globalThis.unb64u=s=>decodeURIComponent(escape(atob(String(s).trim().replace(/-/g,'+').replace(/_/g,'/'))));
+globalThis.syncWaitIce=function syncWaitIce(pc){
   return new Promise(res=>{
     if(pc.iceGatheringState==='complete')return res();
     const t=setTimeout(res,8000);
     pc.onicegatheringstatechange=()=>{if(pc.iceGatheringState==='complete'){clearTimeout(t);res()}};
   });
 }
-function syncPC(){
+globalThis.syncPC=function syncPC(){
   const pc=new RTCPeerConnection({iceServers:[]});
   pc.onicecandidate=()=>{};
   return pc;
 }
-function syncWire(dc){
+globalThis.syncWire=function syncWire(dc){
   dc.onmessage=e=>syncReceive(e.data);
   dc.onopen=()=>toast('Pair connecté — tu peux envoyer tes données');
 }
-async function syncHost(){
+globalThis.syncHost=async function syncHost(){
   if(!('RTCPeerConnection' in window)){toast('WebRTC indisponible');return}
   try{
     SYNC_PC=syncPC();SYNC_DC=SYNC_PC.createDataChannel('elan',{ordered:true});syncWire(SYNC_DC);
@@ -32,14 +32,14 @@ async function syncHost(){
     syncSheet('Hôte',code,true);
   }catch(e){toast('Erreur P2P : '+e.message)}
 }
-function syncJoinSheet(){
+globalThis.syncJoinSheet=function syncJoinSheet(){
   openSheet('Sync P2P — Rejoindre',`
     <div class="hint">Colle le code reçu de l'appareil hôte. Aucun serveur, aucun compte.</div>
     <label class="f">Code de l'hôte</label>
     <textarea class="f" id="sync-offer" style="min-height:90px;font-size:10px"></textarea>
     <button class="btn pri block" style="margin-top:10px" data-act="sync-join">Générer ma réponse</button>`);
 }
-async function syncJoin(){
+globalThis.syncJoin=async function syncJoin(){
   const code=val('#sync-offer').trim();if(!code){toast('Colle un code');return}
   try{
     SYNC_PC=syncPC();
@@ -50,7 +50,7 @@ async function syncJoin(){
     syncSheet('Invité',acode,false);
   }catch(e){toast('Code invalide : '+e.message)}
 }
-function syncSheet(role,code,isHost){
+globalThis.syncSheet=function syncSheet(role,code,isHost){
   openSheet('Sync P2P — '+role,`
     <div class="hint">Échange ce code avec l'autre appareil. Les données ne passent que par WebRTC.</div>
     <label class="f">Code à envoyer</label>
@@ -63,19 +63,19 @@ function syncSheet(role,code,isHost){
     :`<button class="btn pri block" style="margin-top:8px" data-act="sync-ready">Connexion établie</button>`}
     <button class="btn block" style="margin-top:8px" data-act="sync-send">Envoyer mes données</button>`);
 }
-async function syncFinish(){
+globalThis.syncFinish=async function syncFinish(){
   const code=val('#sync-answer').trim();if(!code){toast('Colle la réponse');return}
   try{await SYNC_PC.setRemoteDescription(JSON.parse(unb64u(code)));closeSheet();toast('Connexion P2P établie')}
   catch(e){toast('Réponse invalide : '+e.message)}
 }
-function syncSend(){
+globalThis.syncSend=function syncSend(){
   if(!SYNC_DC||SYNC_DC.readyState!=='open'){toast('Pas de connexion P2P active');return}
   const payload=JSON.stringify({v:1,data:D,from:ymd()}),size=8000;
   for(let i=0;i<payload.length;i+=size)SYNC_DC.send(JSON.stringify({b:payload.slice(i,i+size)}));
   SYNC_DC.send(JSON.stringify({end:true,len:payload.length}));
   toast('Données envoyées ('+Math.ceil(payload.length/1024)+' Ko)');
 }
-function syncReceive(raw){
+globalThis.syncReceive=function syncReceive(raw){
   const m=safeParse(raw,null);if(!m)return;
   if(m.end){
     const obj=safeParse(SYNC_BUF,null);
@@ -86,7 +86,7 @@ function syncReceive(raw){
     _countSeen={};_badgeKey='';D=clean;save();closeSheet();navigate(VIEW);toast('Synchronisation terminée');
   }else SYNC_BUF+=m.b||'';
 }
-function syncSheetButton(){
+globalThis.syncSheetButton=function syncSheetButton(){
   return `<div class="card"><b class="small">Sync P2P (gratuite)</b>
     <div class="tiny muted" style="margin:8px 0">Aucun serveur : deux appareils, un code échangé, données chiffrées de pair à pair.</div>
     <div class="row" style="gap:6px">

@@ -2,21 +2,21 @@
 /* =========================================================
    ÉLAN — muscu • cardio • streak — v4 (reconstruction)
    ========================================================= */
-const $= (s,r=document)=>r.querySelector(s);
-const $$= (s,r=document)=>[...r.querySelectorAll(s)];
-const uid=()=>Math.random().toString(36).slice(2,10);
-const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+globalThis.$=(s,r=document)=>r.querySelector(s);
+globalThis.$$=(s,r=document)=>[...r.querySelectorAll(s)];
+globalThis.uid=()=>Math.random().toString(36).slice(2,10);
+globalThis.clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 /* accepte « 22,5 » comme 22.5 (clavier français) */
-const num=v=>{const x=typeof v==='number'?v:parseFloat(String(v??'').replace(/,/g,'.').replace(/\s/g,''));return Number.isFinite(x)?x:0};
-const fmtNum=v=>{const n=num(v);return Number.isInteger(n)?String(n):String(Math.round(n*100)/100).replace('.',',')};
+globalThis.num=v=>{const x=typeof v==='number'?v:parseFloat(String(v??'').replace(/,/g,'.').replace(/\s/g,''));return Number.isFinite(x)?x:0};
+globalThis.fmtNum=v=>{const n=num(v);return Number.isInteger(n)?String(n):String(Math.round(n*100)/100).replace('.',',')};
 /* une série : nombre strictement positif, borné, au plus 2 décimales, chaîne propre */
-const setVal=v=>{const n=num(v);return Number.isFinite(n)&&n>0?String(Math.round(Math.min(n,100000)*100)/100):''};
-function ymd(d=new Date()){const z=new Date(d.getTime()-d.getTimezoneOffset()*60000);return z.toISOString().slice(0,10)}
-function dayAdd(s,n){const d=new Date(s+'T12:00:00');d.setDate(d.getDate()+n);return ymd(d)}
-function fmtDate(s,o={}){return new Date(s+'T12:00:00').toLocaleDateString('fr-FR',o)}
-function fmtMin(m){m=Math.round(m||0);return m>=60?Math.floor(m/60)+'h'+String(m%60).padStart(2,'0'):m+' min'}
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function toast(msg,field){
+globalThis.setVal=v=>{const n=num(v);return Number.isFinite(n)&&n>0?String(Math.round(Math.min(n,100000)*100)/100):''};
+globalThis.ymd=function ymd(d=new Date()){const z=new Date(d.getTime()-d.getTimezoneOffset()*60000);return z.toISOString().slice(0,10)}
+globalThis.dayAdd=function dayAdd(s,n){const d=new Date(s+'T12:00:00');d.setDate(d.getDate()+n);return ymd(d)}
+globalThis.fmtDate=function fmtDate(s,o={}){return new Date(s+'T12:00:00').toLocaleDateString('fr-FR',o)}
+globalThis.fmtMin=function fmtMin(m){m=Math.round(m||0);return m>=60?Math.floor(m/60)+'h'+String(m%60).padStart(2,'0'):m+' min'}
+globalThis.esc=function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+globalThis.toast=function toast(msg,field){
   const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2200);
   if(field&&field.setAttribute){
     field.setAttribute('aria-invalid','true');
@@ -26,12 +26,12 @@ function toast(msg,field){
     clearTimeout(field._et);field._et=setTimeout(()=>{e?.remove();field.removeAttribute('aria-invalid')},5000);
   }
 }
-function confirm2(msg){return window.confirm(msg)}
+globalThis.confirm2=function confirm2(msg){return window.confirm(msg)}
 /* Pas de confettis : la validation reste silencieuse. */
-function burst(){}
+globalThis.burst=function burst(){}
 
 /* ============ ATHLETE OS — icônes & indicateurs ============ */
-const ICONS={
+globalThis.ICONS={
   cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M9 15.5l2 2 4-4"/>',
   mus:'<path d="M6.5 6.5v11M3 9v6M17.5 6.5v11M21 9v6M6.5 12h11"/>',
   plus:'<path d="M12 5v14M5 12h14"/>',
@@ -60,22 +60,22 @@ const ICONS={
   shoe:'<path d="M3 16c0-2 3-3 4-6l3 2 4-1 3 4 4 1v3H3z"/>',
   scale:'<path d="M4 20h16M12 4v16M6 8h12l2 5H4z"/>'
 };
-function icon(n,cls=''){return `<svg class="ic-svg ${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]||ICONS.info}</svg>`}
-function sparkline(vals){
+globalThis.icon=function icon(n,cls=''){return `<svg class="ic-svg ${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]||ICONS.info}</svg>`}
+globalThis.sparkline=function sparkline(vals){
   const a=(vals||[]).map(num);if(!a.length)return '';
   const max=Math.max(...a,1);
   return `<div class="spark" role="img" aria-label="Minutes par jour sur 7 jours">${a.map(v=>`<i style="height:${Math.max(5,Math.round(v/max*100))}%" title="${fmtNum(v)}"></i>`).join('')}</div>`;
 }
-function progressRing(pct,label){
+globalThis.progressRing=function progressRing(pct,label){
   const r=30,c=2*Math.PI*r,off=c*(1-clamp(pct,0,100)/100);
   return `<div class="ring-box" role="img" aria-label="${Math.round(pct)} % — ${esc(label||'objectif')}">
     <svg viewBox="0 0 76 76"><circle cx="38" cy="38" r="${r}" fill="none" stroke="var(--card3)" stroke-width="7"/><circle cx="38" cy="38" r="${r}" fill="none" stroke="var(--ac)" stroke-width="7" stroke-linecap="round" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}"/></svg>
     <span class="ring-txt mono">${esc(label??Math.round(pct)+'%')}</span></div>`;
 }
-let _countSeen={};
-const _countRaf={};
-const REDUCE=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
-function animateCounts(){
+globalThis._countSeen={};
+globalThis._countRaf={};
+globalThis.REDUCE=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+globalThis.animateCounts=function animateCounts(){
   const reduce=REDUCE();
   $$('[data-count]').forEach(el=>{
     const key=el.dataset.countKey||el.dataset.count,v=num(el.dataset.count);
@@ -95,7 +95,7 @@ function animateCounts(){
 }
 
 /* ============ CATALOGUES ============ */
-const CARDIO=[
+globalThis.CARDIO=[
   {id:'course',nom:'Course à pied',ic:'',dist:true,km:true},
   {id:'velo',nom:'Vélo',ic:'',dist:true,km:true},
   {id:'corde',nom:'Corde à sauter',ic:'',dist:false,km:false},
@@ -105,8 +105,8 @@ const CARDIO=[
 ];
 /* Bibliothèque complète : noms de machines, un seul exercice par variante, aucun doublon.
    Les ids historiques sont conservés pour ne pas casser les programmes enregistrés. */
-const EX_GROUPS=['Pectoraux','Dos','Épaules','Biceps','Triceps','Jambes','Abdominaux','Cardio','Général'];
-const MUSCU_EXOS=[
+globalThis.EX_GROUPS=['Pectoraux','Dos','Épaules','Biceps','Triceps','Jambes','Abdominaux','Cardio','Général'];
+globalThis.MUSCU_EXOS=[
   /* Pectoraux */
   {id:'dev-couch',nom:'Développé couché (barre)',grp:'Pectoraux',cat:'exos'},
   {id:'dev-couch-halt',nom:'Développé couché (haltères)',grp:'Pectoraux',cat:'exos'},
@@ -208,13 +208,13 @@ const MUSCU_EXOS=[
   {id:'ep-roul',nom:'Foam roller',grp:'Général',cat:'warm'},
   {id:'etirement',nom:'Étirements globals',grp:'Général',cat:'stretch'}
 ];
-const DEF_PROGRAMS=[
+globalThis.DEF_PROGRAMS=[
   {id:'push',nom:'Push',ic:'',exos:['dev-couch','dev-incline','dev-mil','lat-lateral','dips','poulie-triceps']},
   {id:'pull',nom:'Pull',ic:'',exos:['tirage-lat','row-barre','row-halteres','row-face','curl-biceps','deadlift']},
   {id:'legs',nom:'Legs',ic:'',exos:['squat','leg-press','fentes','curl-ischio','mollets','ab-crunch']},
   {id:'full',nom:'Full body',ic:'',exos:['squat','dev-couch','tirage-lat','dev-mil','curl-biceps','planche']}
 ];
-const DEFIS=[
+globalThis.DEFIS=[
   {id:'d1',t:'Fais 20 pompes',ic:'',d:'2 séries de 10, poitrine et triceps.'},
   {id:'d2',t:'Planche 60 secondes',ic:'',d:'Gainé, dos droit, coudes sous les épaules.'},
   {id:'d3',t:'30 squats',ic:'',d:'Descends à angle droit, genoux dans l’axe des pieds.'},
@@ -240,23 +240,23 @@ const DEFIS=[
   {id:'d23',t:'Squat jump × 12',ic:'',d:'Squat puis saut, atterris souplement.'},
   {id:'d24',t:'Planche 2 minutes',ic:'',d:'Version longue : respire sans bouger.'}
 ];
-const RANGS=[
+globalThis.RANGS=[
   {n:'Éphèbe',min:0},{n:'Guerrier',min:5},{n:'Héros',min:10},{n:'Demi-dieu',min:20}
 ];
 /* ============ BADGES DESSINÉS (or & laurier) ============ */
-const BADGE_ART={
+globalThis.BADGE_ART={
   n:'<circle cx="16" cy="17" r="7.5"/><path d="M8.5 8.5C5 12 4 18 6 24M23.5 8.5C27 12 28 18 26 24"/><path d="M9 11l-2-2M23 11l2-2M7 17H4M25 17h3M8 23l-2 2M24 23l2 2"/>',
   s:'<path d="M16 3c4.5 5.5 7.5 9 7.5 14a7.5 7.5 0 1 1-15 0c0-3.5 2-6 3.5-8 0 3 1.5 4.5 2.5 4.5C16 10.5 16 7 16 3z" fill="currentColor" stroke="none"/>',
   v:'<path d="M3 12h3v8H3zM6 14h4v4H6zM22 14h4v4h-4zM26 12h3v8h-3zM10 15h12v2H10z" fill="currentColor" stroke="none"/>',
   r:'<path d="M5 10l4.5 4L16 6l6.5 8L27 10l-2.5 15h-17z" fill="currentColor" stroke="none"/><path d="M9 22h14"/>',
   g:'<rect x="5" y="7" width="22" height="18" rx="3"/><path d="M9 12h14M10 18l3 3 6-6"/>'
 };
-function badgeArt(kind,level){
+globalThis.badgeArt=function badgeArt(kind,level){
   return `<svg class="bart" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${BADGE_ART[kind]}<text x="27" y="29" font-size="9" font-weight="900" fill="currentColor" stroke="none" text-anchor="end">${level}</text></svg>`;
 }
 
 /* ============ BOUTIQUE — COSMÉTIQUES ============ */
-const SHOP=[
+globalThis.SHOP=[
   {id:'flame-gold',cat:'flame',nom:'Flamme dorée',ic:'',img:'assets/cos-flame-gold.jpg',price:8,desc:'Or olympien étincelant'},
   {id:'flame-ice',cat:'flame',nom:'Flamme glacée',ic:'',img:'assets/cos-flame-ice.jpg',price:10,desc:'Bleu polaire'},
   {id:'flame-rainbow',cat:'flame',nom:'Flamme arc-en-ciel',ic:'',img:'assets/cos-flame-rainbow.jpg',price:15,desc:'Toutes les couleurs'},
@@ -270,8 +270,8 @@ const SHOP=[
   {id:'banner-temple',cat:'banner',nom:'Bannière Temple',ic:'',img:'assets/cos-banner-temple.jpg',price:15,desc:'Marbre et or'},
   {id:'banner-neon',cat:'banner',nom:'Bannière Néon',ic:'',img:'assets/cos-banner-neon.jpg',price:18,desc:'Lumière électrique'}
 ];
-const SHOP_CATS=[['flame','Flammes'],['title','Titres'],['frame','Cadres'],['banner','Bannières']];
-const THEMES=[
+globalThis.SHOP_CATS=[['flame','Flammes'],['title','Titres'],['frame','Cadres'],['banner','Bannières']];
+globalThis.THEMES=[
   {n:'Obsidienne · lime',d:{bg:'#0b0d10',ac:'#c8ff3d'},l:{bg:'#f7f8f4',ac:'#4f6b00'}},
   {n:'Ardoise · bleu',d:{bg:'#0d1116',ac:'#79a8ff'},l:{bg:'#f4f6f9',ac:'#3b62b8'}},
   {n:'Anthracite · vert',d:{bg:'#0d1210',ac:'#66d9a0'},l:{bg:'#f3f7f4',ac:'#277a52'}},
@@ -279,19 +279,19 @@ const THEMES=[
   {n:'Nuit · violet',d:{bg:'#101018',ac:'#b39bff'},l:{bg:'#f6f4fb',ac:'#6a4fc0'}},
   {n:'Sable · rouille',d:{bg:'#13110e',ac:'#e0a26a'},l:{bg:'#f8f4ee',ac:'#9a5c2e'}}
 ];
-const SHOP_IDS=new Set(SHOP.map(x=>x.id));
-function shopItem(id){return SHOP.find(x=>x.id===id)}
-function equipped(cat){return D?.cosmetics?.equipped?.[cat]||''}
-function flameHTML(){
+globalThis.SHOP_IDS=new Set(SHOP.map(x=>x.id));
+globalThis.shopItem=function shopItem(id){return SHOP.find(x=>x.id===id)}
+globalThis.equipped=function equipped(cat){return D?.cosmetics?.equipped?.[cat]||''}
+globalThis.flameHTML=function flameHTML(){
   const s=equipped('flame');
   const filter=s==='flame-ice'?'hue-rotate(140deg)':s==='flame-rainbow'?'hue-rotate(70deg)':'';
   return `<span class="flame" style="${filter?`filter:${filter}`:''}" role="img" aria-label="Série en cours">🔥</span>`;
 }
-function titleHTML(){const it=equipped('title')&&shopItem(equipped('title'));return it?`<span class="ttag">${esc(it.nom)}</span>`:''}
-function avatarOptions(){
+globalThis.titleHTML=function titleHTML(){const it=equipped('title')&&shopItem(equipped('title'));return it?`<span class="ttag">${esc(it.nom)}</span>`:''}
+globalThis.avatarOptions=function avatarOptions(){
   return (D.profile?.photos||[]).map((src,i)=>({src,label:`Ma photo ${i+1}`,own:i}));
 }
-function avatarHTML(size){
+globalThis.avatarHTML=function avatarHTML(size){
   const f=equipped('frame'),ph=D.profile?.photo;
   return `<div class="avatar ${f||''} ${size==='lg'?'lg':''}" role="img" aria-label="Photo de profil">
     ${ph?`<img src="${esc(ph)}" alt="" width="60" height="60">`:`<svg viewBox="0 0 24 24" width="64%" height="64%" aria-hidden="true">

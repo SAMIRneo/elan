@@ -1,5 +1,5 @@
 'use strict';
-function enhanceA11y(){
+globalThis.enhanceA11y=function enhanceA11y(){
   $$('input,select,textarea').forEach(el=>{
     if(el.getAttribute('aria-label')||el.getAttribute('aria-labelledby'))return;
     const lab=el.previousElementSibling;
@@ -14,9 +14,9 @@ function enhanceA11y(){
   $$('[data-act^="avis"],[data-act="wavis"],[data-act="cavis"]').forEach(b=>b.setAttribute('aria-label',`Note ${b.dataset.v} étoiles`));
   $$('[data-act="setavatar"]').forEach(b=>b.setAttribute('aria-label',b.dataset.label||'Avatar'));
 }
-let _shellKey='';
-const focusSig=el=>el&&el.dataset?[el.tagName,el.dataset.act||'',el.dataset.v||'',el.dataset.go||''].join('|'):'';
-function render(){
+globalThis._shellKey='';
+globalThis.focusSig=el=>el&&el.dataset?[el.tagName,el.dataset.act||'',el.dataset.v||'',el.dataset.go||''].join('|'):'';
+globalThis.render=function render(){
   const fn=VIEWS[VIEW]||VIEWS.today,y=window.scrollY;
   const key=[D?.gems,D?.profile?.photo,equipped('banner'),equipped('frame'),D?.settings?.theme,JSON.stringify(D?.settings?.pal),VIEW,ACCTS.length,D?.profile?.prenom].join('|');
   const view=$('#view'),same=key===_shellKey,sig=focusSig(document.activeElement);
@@ -30,12 +30,12 @@ function render(){
     const cand=$$('button,input,select,textarea').find(x=>focusSig(x)===sig);
     cand?.focus({preventScroll:true});
   }
-  applyTheme();enhanceA11y();updateCoach();animateCounts();
+  applyTheme();enhanceA11y();updateCoach();animateCounts();applyI18n($('#app'));applyI18n($('#app'));
   // on garde la position de scroll pour les simples actions (étoiles, onglets, défis…)
   const max=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
   if(y>0&&max>0)window.scrollTo({top:Math.min(y,max),behavior:'instant'});
 }
-function navigate(v){
+globalThis.navigate=function navigate(v){
   VIEW=v;render();
   const h=$('#view h1');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}
   window.scrollTo({top:0,behavior:'instant'});

@@ -1,13 +1,13 @@
 'use strict';
 /* ---------- Menus / modales ---------- */
-function moreSheet(){
+globalThis.moreSheet=function moreSheet(){
   const extra=[['exos','Exercices'],['shop','Boutique'],['nutrition','Nutrition'],['defis','Défis'],['pantheon','Badges']];
   if(D.profile.sexe==='femme')extra.push(['cycle','Cycle']);
   extra.push(['profil','Profil'],['compte','Changer de compte']);
   openSheet('Menu',`<div class="row between" style="margin-bottom:12px"><span class="small muted">Solde</span><span class="gempill">💎 ${D.gems||0}</span></div>
     <div class="grid2">${extra.map(([id,l])=>`<button class="btn" style="justify-content:flex-start" ${id==='compte'?'data-act="compte"':`data-go="${id}"`}>${l}</button>`).join('')}</div>`);
 }
-function colorsSheet(){
+globalThis.colorsSheet=function colorsSheet(){
   const sh=$('#sheet'),ret=sh?.classList.contains('open')?sh.dataset.return:null;
   const dark=D.settings.theme==='dark',p=D.settings.pal[dark?'dark':'light'];
   const themes=THEMES.map((t,i)=>{
@@ -29,7 +29,7 @@ function colorsSheet(){
     <p class="tiny muted" style="margin-top:10px">Les couleurs sont sauvegardées automatiquement, séparément pour chaque mode.</p>`);
   if(ret)$('#sheet').dataset.return=ret;
 }
-function setPal(k,v){
+globalThis.setPal=function setPal(k,v){
   if(!/^#[0-9a-f]{6}$/i.test(v))return;
   const mode=D.settings.theme==='dark'?'dark':'light';
   if(k==='ac'){
@@ -40,14 +40,14 @@ function setPal(k,v){
   const pre=$('#prev-'+k),c=k==='ac'?themeColor(v,mode==='dark').c:v;
   if(pre){pre.style.background=c;pre.style.color=luminance(c)<.18?'#fff':'#000'}
 }
-function accountSheet(){
+globalThis.accountSheet=function accountSheet(){
   openSheet('Comptes',`<div>${ACCTS.map(a=>`<div class="list-row"><div class="grow"><b>${esc(a.nom)}</b>${a.id===CUR?'<div class="tiny ac">actif</div>':''}</div>
     <button class="btn sm" data-act="useacct" data-id="${esc(a.id)}">${a.id===CUR?'Actif':'Ouvrir'}</button>
     ${ACCTS.length>1?`<button class="btn sm gh" data-act="delacct" data-id="${esc(a.id)}" aria-label="Supprimer ${esc(a.nom)}">×</button>`:''}</div>`).join('')}</div>
     <button class="btn pri block" style="margin-top:8px" data-act="newacct">＋ Nouveau compte</button>
     <button class="btn block" style="margin-top:8px" data-act="hevy">Importer depuis Hevy</button>`);
 }
-function onboarding(){
+globalThis.onboarding=function onboarding(){
   return `<div class="wrap" style="padding-top:48px">
     <div class="center"><div class="logo" style="justify-content:center;font-size:32px">élan<span class="dotac"></span></div>
       <p class="sub" style="margin-top:8px">Musculation, cardio, régularité.</p></div>
@@ -65,7 +65,7 @@ function onboarding(){
   </div>`;
 }
 /* ============ MODALES ============ */
-function openSheet(title,html){
+globalThis.openSheet=function openSheet(title,html){
   const sh=$('#sheet'),prev=document.activeElement;
   if(sh._trap)document.removeEventListener('keydown',sh._trap);
   sh.innerHTML=`<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title"><div class="grab"></div><div class="sh-head"><h2 id="sheet-title">${esc(title)}</h2><button class="icobtn" data-act="close" aria-label="Fermer">✕</button></div>${html}</div>`;
@@ -83,10 +83,10 @@ function openSheet(title,html){
     else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
   };
   document.addEventListener('keydown',sh._trap);
-  enhanceA11y();
+  enhanceA11y();applyI18n(sh);
   requestAnimationFrame(()=>sh.querySelector('button,input,select,textarea')?.focus());
 }
-function closeSheet(){
+globalThis.closeSheet=function closeSheet(){
   const sh=$('#sheet'),was=sh.classList.contains('open'),ret=sh._returnEl||document.getElementById(sh.dataset.return||'');
   if(sh._trap){document.removeEventListener('keydown',sh._trap);sh._trap=null}
   ['#app','#coach'].forEach(sel=>{const el=$(sel);if(el){el.inert=false;el.removeAttribute('aria-hidden')}});
@@ -94,8 +94,8 @@ function closeSheet(){
   setTimeout(()=>{if(!sh.classList.contains('open'))sh.innerHTML=''},200);
   if(was&&ret&&typeof ret.focus==='function')ret.focus();
 }
-function commit(){syncBadges();save();render()}
-function val(id){return $(id)?.value??''}
-const numv=id=>num(val(id));
+globalThis.commit=function commit(){syncBadges();save();render()}
+globalThis.val=function val(id){return $(id)?.value??''}
+globalThis.numv=id=>num(val(id));
 
-const _lastAct={};
+globalThis._lastAct={};

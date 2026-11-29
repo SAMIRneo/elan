@@ -33,6 +33,12 @@ L'avatar par défaut est une **silhouette vectorielle** (plus d'emoji 👤). Les
 
 Les animations CSS (flamme, cadres, titres, sweeps) restent appliquées par-dessus. Navigation basse sur 5 entrées (Jour / Muscu / ＋ / Cardio / Progrès) ; le menu ☰ donne accès aux écrans secondaires.
 
+## Internationalisation
+
+Bouton `FR / EN` dans l'en-tête. `js/14-i18n.js` traduit les libellés d'interface par correspondance exacte de nœuds texte (les données saisies par l'utilisateur ne sont jamais traduites). Le choix est persisté dans `settings.lang`. Couverture actuelle : navigation, titres d'écrans, onglets et actions principaux — les textes longs et les données restent en français.
+
+**Fiches exercices** : 101 fiches générées automatiquement (description + 3 points clés classés par type de mouvement) dans `EX_INFO` (`js/06-views.js`), avec animation sprite locale.
+
 ## Modèle 100 % gratuit (mise à jour)
 
 Aucun compte externe n'est nécessaire :
@@ -68,7 +74,9 @@ Le monolithe a été découpé en trois fichiers locaux, sans dépendance ni CDN
 
 - `index.html` — structure, CSP, liens vers les assets (~1,4 Ko) ; `elan.html` en est une copie synchro.
 - `styles.css` — toute la DA (tokens v6 + surcharge v7 + correctifs accessibilité), ~32 Ko.
-- `js/01-core.js` à `js/10-boot.js` — la logique découpée par domaine : utilitaires/icônes/catalogues, état & stockage, logique métier, compagnon, rendu, vues, feuilles, handlers, actions, démarrage (~128 Ko au total). chargés dans l'ordre comme scripts classiques (scope global partagé).
+- `js/app.js` — point d'entrée unique : `import` des 14 modules dans l'ordre.
+- `js/14-i18n.js` — bascule FR/EN (bouton dans l'en-tête), dictionnaire de libellés d'interface appliqué aux nœuds texte. Les données utilisateur ne sont pas traduites.
+- `js/01-core.js` à `js/13-sync.js` — la logique découverte par domaine : utilitaires/icônes/catalogues, état & stockage, logique métier, compagnon, rendu, vues, feuilles, handlers, actions, démarrage, licences, P2P. Ce sont de **vrais modules ES** (`type="module"`, portée propre, strict mode) : chaque module publie ses symboles sur `globalThis` pour éviter de réécrire les milliers de références — étape de transition avant des imports nominatifs complets.
 - `DESIGN.md` — design system (tokens, typographie, composants, motion, a11y).
 - `PRODUCT-BRIEF.md` — cadrage produit « challenger Hevy » (roadmap, prix, métriques).
 
@@ -90,7 +98,7 @@ Mode clair en miroir : accent assombri `#4f6b00` pour préserver le contraste (W
 2. Zéro backend, données en localStorage (`el-v1:<compte>`), comptes dans `sg-accounts`
 3. Version de données `v:5` (actuelle) — `v:4` est **migrée automatiquement une seule fois** (un ancien exo « 1 poids / 1 reps » devient 1 série) et une copie de l'ancien format est conservée dans `el-v4-backup:<compte>` avant conversion ; toute structure plus ancienne déclenche une remise à zéro
 4. Toute nouvelle couleur a sa déclinaison light **et** dark dans les tokens
-5. **Incrémenter `CACHE` dans `sw.js` à chaque modification** (actuellement `elan-v72`) — la page est network-first avec `cache:"no-store"` pour éviter les 304 masquant une nouvelle version, mais retombe sur le cache si la réponse n'est pas ok
+5. **Incrémenter `CACHE` dans `sw.js` à chaque modification** (actuellement `elan-v75`) — la page est network-first avec `cache:"no-store"` pour éviter les 304 masquant une nouvelle version, mais retombe sur le cache si la réponse n'est pas ok
 6. Cibles tactiles ≥ 44 px
 7. L'onglet Cycle n'apparaît que si `profile.sexe === "femme"`
 

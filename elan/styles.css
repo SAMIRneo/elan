@@ -402,7 +402,8 @@ input.f:focus,select.f:focus,textarea.f:focus{border-color:var(--ac);box-shadow:
 .btn.sm,.seg button,.chk{min-height:44px;min-width:44px}
 .coach-next{width:44px;height:44px}
 input.f:focus-visible,select.f:focus-visible,textarea.f:focus-visible,.ex-search:focus-visible,.set-in:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
-@media (max-width:359px){.topin{flex-wrap:wrap;gap:6px}.topbtns{width:100%;justify-content:space-between}.gempill{display:none}}
+@media (max-width:420px){.gempill{display:none}.topbtns{gap:4px}.icobtn{width:40px;height:40px}.icobtn.avatar-btn .avatar{width:36px;height:36px}}
+@media (max-width:359px){.topin{flex-wrap:wrap;gap:6px}.topbtns{width:100%;justify-content:space-between}}
 @media (max-width:1279px){.coach-msg{font-size:11px;-webkit-line-clamp:2}}
 @media (prefers-reduced-motion:reduce){.ex-fig{animation:none;background-position:calc(var(--fx0)*-36px) calc(var(--fy)*-48px)}}
 .bento .seg button{min-width:0;padding:0 5px}
