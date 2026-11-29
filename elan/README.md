@@ -103,7 +103,7 @@ python -m http.server 8000
 
 Checklist : onboarding → séance muscu (plusieurs séries kg/reps + ⭐) → séance cardio (durée + distance) → streak + jour de repos → défi + humeur → mesure d'exo → poids → Progrès (volume, heatmap, courbes) → bibliothèque (recherche, filtres, exo perso) → Nutrition → Défis → Panthéon → Profil (thèmes, couleurs, export/import, comptes) → dark/light → reload (persistance) → offline (couper le serveur, recharger).
 
-**Tests navigateur (optionnels)** : `npm i --no-save playwright` puis `node tests/e2e/run.js` (Edge installé, viewport 380 × 800). Captures et rapport dans `tests/e2e/artifacts/`. Ces tests ne font pas partie de l'application servie.
+**Tests navigateur (optionnels)** : `npm i --no-save playwright` puis `node tests/e2e/run.js` (Edge installé, viewport 380 × 800). **74 contrôles / 11 scénarios** : migration, bibliothèque, exos perso, séries, décimales, Phase 1 (progression, timer, fiche, routine avec objectif), import Hevy (avec déduplication), Phases 2-4 (rapport, périodisation, défi partagé, GPS, export/import chiffré), licence Ed25519, service worker + rechargement hors-ligne, sync P2P entre deux contextes. Captures et rapport dans `tests/e2e/artifacts/`. Le scénario licence exige `tools/license-private.txt` (clé locale, gitignorée) ; à défaut il vérifie le rejet d'une licence invalide. La clé privée ne doit jamais être commitée.
 
 ## Audit (5 reviewers, nov. 2026)
 
