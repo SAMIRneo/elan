@@ -411,6 +411,27 @@ async function deliverPaid(env, record, isNew) {
     return json({ error: 'configuration serveur' }, 503);
   }
 
+  /* Verrou d'envoi : on réserve l'e-mail avant de l'envoyer, puis on relit.
+     KV ne garantit pas une écriture conditionnelle atomique, mais cette
+     réservation + relecture couvre les webhooks concurrents dans le cas
+     courant ; le doublon séquentiel est déjà couvert par emailSent === true. */
+  const paidKey = `order:${record.sub}:paid`;
+  const claim = (await readJson(env.ORDERS, paidKey)) || record;
+  if (claim.claimId && record.claimId && claim.claimId !== record.claimId) {
+    log('info', 'duplicate', { orderId: record.sub, plan, result: 'concurrent_claim' });
+    return json({ ok: true, duplicate: true });
+  }
+  if (claim.emailSent === true || claim.emailSent === 'sending') {
+    log('info', 'duplicate', { orderId: record.sub, plan, result: 'already_sent' });
+    return json({ ok: true, duplicate: true });
+  }
+  await putJson(env.ORDERS, paidKey, { ...claim, emailSent: 'sending' });
+  const guard = await readJson(env.ORDERS, paidKey);
+  if (!guard || guard.emailSent !== 'sending') {
+    log('info', 'duplicate', { orderId: record.sub, plan, result: 'concurrent_claim' });
+    return json({ ok: true, duplicate: true });
+  }
+
   let license;
   try {
     /* iat identique à la première émission : Ed25519 étant déterministe, un
@@ -638,37 +659,9 @@ async function readSmallBody(request) {
   return { body, parsed };
 }
 
-async function manualIssue(request, env) {
-  const rate = await rateLimit(env, request, 'issue');
-  const raw = await request.text();
-  if (raw.length > MAX_SMALL_BODY) return json({ error: 'requête trop volumineuse' }, 413);
-  if (!await verifyHmac(env, raw, request.headers.get('x-shopify-hmac-sha256'))) {
-    log('warn', 'signature_invalid', { result: 'rejected' });
-    return json({ error: 'non autorisé' }, 401);
-  }
-  if (rate.blocked) {
-    log('warn', 'rate_limited', { scope: 'issue', result: 'blocked', count: rate.count });
-    return json({ error: 'trop de requêtes' }, 429);
-  }
-  let q;
-  try { q = raw ? JSON.parse(raw) : {}; } catch { return json({ error: 'JSON invalide' }, 400); }
-  if (!q || typeof q !== 'object' || Array.isArray(q)) return json({ error: 'JSON invalide' }, 400);
-  const plan = sanitizePlanId(q.plan);
-  const email = sanitizeEmail(q.email);
-  const sub = sanitizeSub(q.sub);
-  if (!plan || !email || !sub) {
-    log('info', 'ignored', { result: 'invalid_issue_payload' });
-    return json({ error: 'paramètres invalides' }, 400);
-  }
-  try {
-    const license = await issueLicense(env, { plan, email, sub, iat: isoOrNow(q.iat || nowIso()) });
-    log('info', 'license_issued', { orderId: sub, plan, result: 'manual' });
-    return json(license);
-  } catch (err) {
-    log('error', 'error', { orderId: sub, plan, result: 'issue_failed', reason: safeErrorType(err) });
-    return json({ error: 'impossible de signer la licence' }, 500);
-  }
-}
+/* Endpoint /issue supprimé : il permettait de forger une licence elite à vie
+   avec le seul secret du webhook Shopify. La réémission se fait uniquement
+   via /retry/<orderId>, qui relit la commande réellement payée dans KV. */
 
 async function retryEmail(request, env, rawOrderId) {
   const rate = await rateLimit(env, request, 'retry');
@@ -751,7 +744,7 @@ async function route(request, env) {
     return json({ ok: true, mode: 'achat-unique', version: VERSION });
   }
   if (path === '/webhook/shopify' && request.method === 'POST') return webhook(request, env);
-  if (path === '/issue' && request.method === 'POST') return manualIssue(request, env);
+  if (path === '/issue') return json({ error: 'endpoint désactivé — utilisez /retry/<orderId>' }, 410);
   const match = path.match(/^\/retry\/([^/]+)$/);
   if (match && request.method === 'POST') {
     return retryEmail(request, env, decodeURIComponent(match[1]).slice(0, 40));

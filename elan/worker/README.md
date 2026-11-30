@@ -101,10 +101,11 @@ curl.exe -X POST http://127.0.0.1:8787/retry/123456789 -H "content-type: applica
 ## Sécurité
 
 - **Aucun secret dans le code ni dans le dépôt** : `env` uniquement (`wrangler secret put` / `.dev.vars`, tous deux exclus par `.gitignore`). Les IDs de namespace KV ne sont pas des secrets.
-- HMAC SHA-256 vérifié sur **tous** les endpoints sensibles (`/webhook/shopify`, `/issue`, `/retry/:orderId`) ; signature mal formée ou absente → 401.
+- HMAC SHA-256 vérifié sur **tous** les endpoints sensibles (`/webhook/shopify`, `/retry/:orderId`) ; signature mal formée ou absente → 401. L'ancien endpoint `/issue` (qui permettait de forger une licence avec le secret du webhook) est désactivé : la réémission passe uniquement par `/retry/:orderId`, qui relit la commande réellement payée dans KV.
 - ASA : `plans.json`, emails, topics, montants, IDs et corps JSON sont validés et nettoyés ; taille des corps limitée (1 Mo / 16 Ko) ; `JSON.parse` toujours encadré ; `Content-Type: nosniff`, `Cache-Control: no-store`.
 - Journalisation structurée (`niveau`, `event`, `orderId`, `plan`, `result`) avec **liste blanche de champs** : ni e-mail complet, ni IBAN, ni donnée de carte, ni stack trace. Événements : `webhook_received`, `signature_invalid`, `ignored`, `duplicate`, `license_issued`, `license_canceled`, `email_sent`, `email_failed`, `revocation_logged`, `rate_limited`, `error`.
-- Rate limiting KV par IP (60/min) sur `/webhook/shopify`, `/issue`, `/retry` ; Shopify authentifié bypassé, binding KV absent → fail-open.
+- Rate limiting KV par IP (60/min) sur `/webhook/shopify` et `/retry` ; Shopify authentifié bypassé, binding KV absent → fail-open.
+- Idempotence : clé `order:<id>:paid`, réservation d'envoi `emailSent:'sending'` + relecture avant envoi, puis `emailSent:true`. Cloudflare KV ne garantissant pas une écriture conditionnelle atomique, un webhook concurrent très rare peut encore provoquer un doublon ; dans ce cas Shopify réessaie et le contrôle `emailSent === true` bloque le second envoi.
 - Idempotence et révocation sans jamais effacer les données locales de l'application.
 - Rotation possible via `kid = 2026-11` (à incrémenter côté Worker et côté app si la clé change).
 
