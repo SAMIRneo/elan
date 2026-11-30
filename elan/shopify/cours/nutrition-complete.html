@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Élan · Nutrition : le cours complet</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap');
+:root{--ink:#08090b;--panel:#12151b;--panel2:#0d0f13;--gold:#d9b46a;--gold2:#f6e6bd;--dim:#a9a49b;--good:#9fe08a;--warn:#ffb347;--lime:#c8ff3d}
+*{box-sizing:border-box}body{margin:0;background:var(--ink);color:#f3f1ec;font-family:'Manrope',Arial,sans-serif;line-height:1.65}
+a{color:var(--gold)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px 100px}
+header.top{padding:64px 22px 56px;background:linear-gradient(180deg,#15120f,var(--ink));border-bottom:1px solid rgba(217,180,106,.35)}
+header.top .wrap{padding-bottom:0}
+.crumb{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+h1{font-family:'Cinzel',Georgia,serif;font-size:clamp(32px,5vw,58px);line-height:1.1;margin:18px 0 12px;color:var(--gold2)}
+.sub{color:#d0cdc7;max-width:700px;font-size:17px;margin:0 0 22px}
+.meta{display:flex;gap:10px;flex-wrap:wrap}.chip{border:1px solid rgba(217,180,106,.45);padding:6px 12px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold2)}
+.chip.hot{color:var(--lime);border-color:rgba(200,255,61,.5)}
+section{padding:54px 0;border-bottom:1px solid rgba(217,180,106,.16)}
+h2{font-family:'Cinzel',Georgia,serif;font-size:clamp(25px,3.2vw,36px);color:var(--gold2);margin:0 0 6px}
+h3{font-family:'Cinzel',Georgia,serif;font-size:20px;color:#f7ecd4;margin:28px 0 10px}
+p{color:#d3d1cd}.lead{font-size:17px;color:#e5e2dc}
+.card{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid rgba(217,180,106,.28);border-radius:4px;padding:26px;margin:22px 0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center}
+.kpi{text-align:center;border-top:2px solid var(--gold)}.kpi b{font-family:'Cinzel',Georgia,serif;font-size:34px;color:var(--gold2);display:block}.kpi span{font-size:12px;color:var(--dim);text-transform:uppercase;letter-spacing:.14em}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;margin-top:14px;color:var(--dim)}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.bar{height:16px;background:#22262e;border-radius:10px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%}
+.flow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;margin:24px 0}.flow .box{border:1px solid rgba(217,180,106,.5);padding:16px 20px;text-align:center;min-width:150px;background:#101319}.flow .box b{display:block;font-family:'Cinzel',Georgia,serif;color:var(--gold2);font-size:20px}.flow .box small{color:var(--dim)}.flow .arrow{color:var(--gold);font-size:26px}
+.formula{background:#0a0c10;border:1px dashed rgba(217,180,106,.55);padding:20px;text-align:center;font-family:Georgia,serif;font-size:clamp(17px,2.5vw,24px);color:var(--gold2);margin:18px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:16px 0}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.08)}th{color:var(--gold);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.calc{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.field label{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
+input,select{width:100%;padding:12px 14px;background:#0b0d11;color:#fff;border:1px solid rgba(217,180,106,.4);border-radius:3px;font-size:15px}
+button{background:linear-gradient(135deg,#f3d99b,#c9963c);color:#1a1206;border:0;padding:14px 24px;font-weight:700;cursor:pointer;border-radius:3px}
+.results{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}.result{text-align:center;padding:18px 10px;background:#0b0d11;border-top:2px solid var(--gold)}.result b{font-family:'Cinzel',Georgia,serif;font-size:27px;color:var(--gold2);display:block}.result small{color:var(--dim);font-size:11px;text-transform:uppercase;letter-spacing:.1em}
+.tip{border-left:3px solid var(--gold);padding:12px 18px;background:rgba(217,180,106,.07);margin:18px 0}.warn{border-left-color:var(--warn);background:rgba(255,179,71,.07)}
+ol.steps{padding-left:22px}ol.steps li{padding:8px 0;color:#d3d1cd}
+details{background:#0e1116;border:1px solid rgba(217,180,106,.25);padding:14px 18px;margin:12px 0;border-radius:3px}summary{cursor:pointer;color:var(--gold2);font-weight:600}details p{margin:10px 0 0;font-size:14px}
+.sources li{margin:8px 0;font-size:13px;color:#bfbcb6}
+footer{padding:36px 22px;color:var(--dim);font-size:12px;text-align:center;border-top:1px solid rgba(217,180,106,.2)}
+@media(max-width:780px){.grid,.grid2,.results,.calc{grid-template-columns:1fr}.flow .arrow{transform:rotate(90deg)}}
+/* --- cours complet : blocs éditoriaux --- */
+.sommaire{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:22px}
+.sommaire a{display:flex;gap:14px;align-items:baseline;padding:12px 16px;background:#0e1116;border:1px solid rgba(217,180,106,.25);border-radius:3px;text-decoration:none;color:#e5e2dc;font-size:14px}
+.sommaire a b{color:var(--gold);font-family:'Cinzel',Georgia,serif;flex:none}
+.sommaire a:hover,.sommaire a:focus-visible{border-color:var(--lime);background:rgba(200,255,61,.05);outline:none}
+.cta{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;background:linear-gradient(120deg,rgba(217,180,106,.14),rgba(200,255,61,.05));border:1px solid rgba(217,180,106,.5);border-radius:4px;padding:26px 28px;margin:30px 0 0}
+.cta h3{margin:0 0 6px;font-size:22px}.cta p{margin:0;max-width:560px;font-size:14px;color:#d0cdc7}
+.cta a.btn{flex:none;text-decoration:none;background:linear-gradient(135deg,#f3d99b,#c9963c);color:#1a1206;border-radius:3px;padding:14px 22px;font-weight:700;font-size:14px}
+.check{list-style:none;padding:0;margin:14px 0}.check li{position:relative;padding:9px 0 9px 32px;border-bottom:1px solid rgba(255,255,255,.06);font-size:14px;color:#d3d1cd}
+.check li:before{content:'✓';position:absolute;left:0;color:var(--lime);font-weight:700}
+.chart{width:100%;height:auto;display:block}.note{font-size:12px;color:var(--dim)}
+@media(max-width:780px){.sommaire{grid-template-columns:1fr}.cta{align-items:flex-start}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="crumb">Académie · Parcours Progression · Cours complet · 8 chapitres</div>
+  <h1>Nutrition : le cours complet</h1>
+  <p class="sub">Poser ses bases sans régime miracle : calculer ses besoins, lire une étiquette, composer une assiette, répartir ses macros et planifier une semaine avec des repères vérifiables.</p>
+  <div class="meta"><span class="chip hot">Forfait Progression · achat unique</span><span class="chip">~45 min</span><span class="chip">8 chapitres</span><span class="chip">Texte + 2 outils</span></div>
+</div></header>
+
+<div class="wrap">
+
+<div class="cta">
+  <div><h3>Un cours unique pour arrêter de deviner</h3><p>Huit chapitres lus dans l'ordre ou au fil de tes questions, avec deux outils que tu gardes sur ton appareil. Aucun résultat promis : des méthodes d'estimation et d'observation, à adapter à ta situation.</p></div>
+  <a class="btn" href="https://elan-fr.myshopify.com/products/elan-progression-achat-unique" target="_blank" rel="noopener">Accéder au cours Progression</a>
+</div>
+
+<section id="sommaire">
+  <h2>Sommaire</h2>
+  <p class="lead">Commence par le chapitre 1 si tu veux un fil conducteur. Sinon, saute directement à ta question du moment.</p>
+  <nav class="sommaire" aria-label="Sommaire du cours">
+    <a href="#ch1"><b>01</b><span>Besoins énergétiques et métabolisme de base</span></a>
+    <a href="#ch2"><b>02</b><span>Lire une étiquette sans se tromper</span></a>
+    <a href="#ch3"><b>03</b><span>Composer une assiette équilibrée</span></a>
+    <a href="#ch4"><b>04</b><span>Protéines : rôle, quantités, sources</span></a>
+    <a href="#ch5"><b>05</b><span>Glucides et entraînement</span></a>
+    <a href="#ch6"><b>06</b><span>Lipides et hormones</span></a>
+    <a href="#ch7"><b>07</b><span>Hydratation et électrolytes</span></a>
+    <a href="#ch8"><b>08</b><span>Planifier ses repas sur une semaine</span></a>
+  </nav>
+</section>
+
+<section id="objectifs">
+  <h2>Ce que tu sauras faire</h2>
+  <p class="lead">Des compétences concrètes, pas des souvenirs de cours.</p>
+  <div class="grid">
+    <div class="card kpi"><b>01</b><span>Estimer une dépense et ses limites</span></div>
+    <div class="card kpi"><b>02</b><span>Décoder une étiquette et une portion</span></div>
+    <div class="card kpi"><b>03</b><span>Composer une assiette et répartir ses macros</span></div>
+    <div class="card kpi"><b>04</b><span>Observer 7 jours avant d'ajuster</span></div>
+  </div>
+</section>
+
+<section id="ch1">
+  <h2>1. Besoins énergétiques : la base de tout</h2>
+  <p class="lead">Avant de compter quoi que ce soit, comprends ce que ton corps dépense — et pourquoi un estimateur n'est qu'un point de départ.</p>
+  <p>Comme une ville, ton corps consomme en permanence pour rester en fonctionnement : respiration, circulation, température, cellules, cerveau. Cette dépense minimale s'appelle le <strong>métabolisme de base</strong> (MB). Chez l'humain, elle représente environ <strong>70 %</strong> de la dépense totale quotidienne. L'activité physique ajoute environ <strong>20 %</strong>, et la digestion des aliments (thermogenèse) environ <strong>10 %</strong>.</p>
+  <div class="card">
+    <svg class="chart" viewBox="0 0 900 120" role="img" aria-label="Répartition de la dépense énergétique quotidienne : 70 pour cent métabolisme de base, 20 pour cent activité, 10 pour cent digestion" style="width:100%;height:auto">
+      <rect x="0" y="20" width="630" height="60" rx="6" fill="#d9b46a"/><rect x="636" y="20" width="180" height="60" rx="6" fill="#c8ff3d"/><rect x="822" y="20" width="78" height="60" rx="6" fill="#7fb3ff"/>
+      <text x="315" y="58" text-anchor="middle" font-family="Cinzel,Georgia,serif" font-size="22" fill="#1a1206">70 % · Métabolisme de base</text>
+      <text x="726" y="58" text-anchor="middle" font-family="Manrope,Arial" font-size="15" fill="#0b0d10">20 %</text>
+      <text x="861" y="58" text-anchor="middle" font-family="Manrope,Arial" font-size="13" fill="#0b0d10">10 %</text>
+      <text x="0" y="108" fill="#a9a49b" font-size="12">Activité = ce que tu contrôles le plus · Digestion = ce que tu manges · MB = ce qui tourne même au repos</text>
+    </svg>
+    <div class="legend"><span><i class="dot" style="background:#d9b46a"></i>Métabolisme de base</span><span><i class="dot" style="background:#c8ff3d"></i>Activité physique</span><span><i class="dot" style="background:#7fb3ff"></i>Thermogenèse</span></div>
+  </div>
+  <h3>Où part cette énergie au repos ?</h3>
+  <p>Le foie et le cerveau consomment à eux seuls près de la moitié du métabolisme de base. Le muscle squelettique, souvent mis en avant, ne représente « que » 18 % — mais il est le principal levier que tu peux modifier.</p>
+  <div class="card">
+    <div class="bar"><i style="width:27%;background:#d9b46a"></i></div><p style="margin:0 0 10px;font-size:13px">Foie · 27 %</p>
+    <div class="bar"><i style="width:19%;background:#f6e6bd"></i></div><p style="margin:0 0 10px;font-size:13px">Cerveau · 19 %</p>
+    <div class="bar"><i style="width:18%;background:#c8ff3d"></i></div><p style="margin:0 0 10px;font-size:13px">Muscle squelettique · 18 %</p>
+    <div class="bar"><i style="width:10%;background:#7fb3ff"></i></div><p style="margin:0 0 10px;font-size:13px">Reins · 10 %</p>
+    <div class="bar"><i style="width:7%;background:#ffb347"></i></div><p style="margin:0 0 10px;font-size:13px">Cœur · 7 %</p>
+    <div class="bar"><i style="width:19%;background:#555b66"></i></div><p style="margin:0;font-size:13px">Autres organes · 19 %</p>
+  </div>
+  <div class="tip"><strong>À retenir :</strong> « brûler des calories » pendant la séance, c'est une part réelle mais minoritaire. Le vrai budget se joue surtout sur la régularité et sur ce que tu manges en moyenne sur plusieurs jours.</div>
+  <h3>De la formule à la décision</h3>
+  <div class="flow">
+    <div class="box"><b>MB</b><small>au repos, estimé</small></div><span class="arrow">× →</span>
+    <div class="box"><b>PAL</b><small>niveau d'activité</small></div><span class="arrow">= →</span>
+    <div class="box"><b>TDEE</b><small>dépense / jour</small></div>
+  </div>
+  <p>On part du métabolisme de base, on le multiplie par un facteur d'activité (PAL) pour obtenir la dépense totale (TDEE), puis on compare avec l'apport.</p>
+  <div class="formula">MB = (10 × poids en kg) + (6,25 × taille en cm) − (5 × âge) + s<br><small style="font-family:Manrope,Arial;font-size:14px;color:#a9a49b">s = +5 pour un homme · −161 pour une femme</small></div>
+  <p>La formule de <strong>Mifflin–St Jeor</strong> (1990) est l'équation la plus utilisée aujourd'hui : une revue systématique la juge environ 5 % plus précise que la formule de Harris–Benedict révisée.</p>
+  <div class="card"><h3 style="margin-top:0">Exemple conduit pas à pas</h3>
+    <p>Femme, 55 ans, 59 kg, 168 cm : 10 × 59 = <strong>590</strong> · 6,25 × 168 = <strong>1050</strong> · 5 × 55 = <strong>275</strong>.</p>
+    <p>590 + 1050 − 275 − 161 = <strong>1 204 kcal/jour</strong> de métabolisme de base. Avec un niveau sédentaire (PAL 1,4), la dépense totale tourne autour de 1 686 kcal/jour. C'est une estimation, pas une vérité.</p>
+  </div>
+  <h3>Niveaux d'activité (PAL)</h3>
+  <table><thead><tr><th>Profil</th><th>Exemple</th><th>Facteur</th></tr></thead><tbody>
+    <tr><td>Sédentaire</td><td>Travail de bureau, peu ou pas d'exercice</td><td>1,40 – 1,69</td></tr>
+    <tr><td>Modérément actif</td><td>Travail physique ou 1 h de course par jour</td><td>1,70 – 1,99</td></tr>
+    <tr><td>Très actif</td><td>2 h de natation par jour, travail physique</td><td>2,00 – 2,40</td></tr>
+    <tr><td>Extrêmement actif</td><td>Cycliste de compétition</td><td>&gt; 2,40</td></tr>
+  </tbody></table>
+  <p class="note">Sources du chapitre : FAO/WHO/UNU (2004), Mifflin et al. (1990, PMID 2305711), Frankenfield et al. (2005, PMID 15883556).</p>
+  <h3>Outil 1 — estime tes besoins</h3>
+  <p>Essaie avec tes chiffres. Le but n'est pas d'obtenir un nombre parfait, mais d'avoir un <strong>point de départ</strong> à observer pendant 2 à 3 semaines.</p>
+  <div class="card">
+    <div class="calc">
+      <div class="field"><label>Sexe (pour la formule)</label><select id="sexe"><option value="f">Femme (−161)</option><option value="m">Homme (+5)</option></select></div>
+      <div class="field"><label>Âge</label><input id="age" type="number" value="29" min="15" max="100"></div>
+      <div class="field"><label>Poids (kg)</label><input id="poids" type="number" step="0.1" value="70" min="30" max="250"></div>
+      <div class="field"><label>Taille (cm)</label><input id="taille" type="number" value="175" min="130" max="220"></div>
+    </div>
+    <div class="field" style="margin-top:14px"><label>Niveau d'activité</label>
+      <select id="pal">
+        <option value="1.45">Sédentaire · 1,45</option>
+        <option value="1.6">Peu actif · 1,60</option>
+        <option value="1.85" selected>Modérément actif · 1,85</option>
+        <option value="2.1">Très actif · 2,10</option>
+      </select>
+    </div>
+    <div style="margin-top:20px"><button onclick="calculer()">Calculer mes besoins</button></div>
+    <div class="results">
+      <div class="result"><b id="r-mb">—</b><small>Métabolisme de base</small></div>
+      <div class="result"><b id="r-tdee">—</b><small>Dépense totale / jour</small></div>
+      <div class="result"><b id="r-cible">—</b><small>Objectif déficit doux</small></div>
+    </div>
+    <p id="detail" class="note" style="margin-top:16px"></p>
+  </div>
+  <div class="tip warn"><strong>Important :</strong> estimation générale, pas un avis médical. Si tu as une pathologie, une grossesse, un antécédent de trouble alimentaire ou un traitement, demande conseil à un professionnel de santé.</div>
+</section>
+
+<section id="ch2">
+  <h2>2. Lire une étiquette sans se tromper</h2>
+  <p class="lead">Une étiquette ne dit pas « c'est bon » ou « c'est mauvais ». Elle donne des quantités : à toi de les remettre dans ton ensemble.</p>
+  <h3>Le cadre européen en 5 repères</h3>
+  <ol class="steps">
+    <li><strong>L'énergie</strong> est indiquée en kJ et en kcal, généralement <em>pour 100 g ou 100 ml</em>.</li>
+    <li>Le <strong>% d'apport de référence</strong> (RI %) est calculé sur une base de 8 400 kJ / 2 000 kcal pour un adulte moyen — pas sur tes besoins personnels.</li>
+    <li>Les <strong>macronutriments</strong> sont listés : matières grasses (dont saturés), glucides (dont sucres), fibres, protéines, sel.</li>
+    <li>Les <strong>ingrédients</strong> sont classés par poids décroissant : le premier est celui qui pèse le plus.</li>
+    <li>Les <strong>allergènes</strong> sont mis en évidence ; la mention « peut contenir » concerne les contaminations croisées.</li>
+  </ol>
+  <div class="flow">
+    <div class="box"><b>Quantité</b><small>100 g ou portion ?</small></div><span class="arrow">→</span>
+    <div class="box"><b>Énergie</b><small>kJ / kcal</small></div><span class="arrow">→</span>
+    <div class="box"><b>Composition</b><small>protéines, fibres, sucres</small></div><span class="arrow">→</span>
+    <div class="box"><b>Ingrédients</b><small>ordre par poids</small></div>
+  </div>
+  <h3>Exemple chiffré : une étiquette de céréales</h3>
+  <table><thead><tr><th>Valeur pour 100 g</th><th>Quantité</th><th>RI % (adulte)</th><th>Comment la lire</th></tr></thead><tbody>
+    <tr><td>Énergie</td><td>1 650 kJ / 390 kcal</td><td>20 %</td><td>390 kcal sur une base de 2 000</td></tr>
+    <tr><td>Matières grasses (dont saturés)</td><td>5 g (1 g)</td><td>7 %</td><td>5 g sur une base de 70 g</td></tr>
+    <tr><td>Glucides (dont sucres)</td><td>70 g (20 g)</td><td>25 %</td><td>Le sucre total est inclus dans les glucides</td></tr>
+    <tr><td>Fibres</td><td>6 g</td><td>—</td><td>Pas de RI officiel, mais un repère utile</td></tr>
+    <tr><td>Protéines</td><td>9 g</td><td>18 %</td><td>Base de 50 g</td></tr>
+    <tr><td>Sel</td><td>0,4 g</td><td>7 %</td><td>Base de 6 g</td></tr>
+  </tbody></table>
+  <h3>Le piège de la portion</h3>
+  <p>La même étiquette peut afficher « 117 kcal par portion de 30 g » et « 390 kcal pour 100 g ». Un bol de 80 g, c'est <strong>312 kcal</strong> — sans compter le lait. Le chiffre n'est pas faux : il faut juste savoir à quelle quantité il s'applique.</p>
+  <div class="card"><h3 style="margin-top:0">Exercice express</h3>
+    <p>Un produit affiche 210 kcal pour 100 g et une portion de 45 g. Combien de kcal dans une portion ? 210 × 0,45 = <strong>94,5 kcal</strong>. Si tu en prends deux portions : <strong>189 kcal</strong>.</p>
+  </div>
+  <div class="tip"><strong>Règle utile :</strong> compare toujours des produits <em>pour 100 g</em>, puis ramène au nombre de grammes que tu manges réellement. Le RI % est un repère de population, pas ton objectif.</div>
+  <p class="note">Sources : Règlement (UE) n° 1169/2011 sur l'étiquetage des denrées alimentaires ; <a href="https://en.wikipedia.org/wiki/Nutrition_facts_label" target="_blank" rel="noopener">Nutrition facts label — Wikipedia</a>.</p>
+</section>
+
+<section id="ch3">
+  <h2>3. Composer une assiette équilibrée</h2>
+  <p class="lead">Quand on ne veut pas peser chaque aliment, la répartition visuelle de l'assiette est un repère simple et robuste.</p>
+  <div class="card">
+    <svg class="chart" viewBox="0 0 900 300" role="img" aria-label="Schéma d'une assiette : la moitié de légumes et fruits, un quart de féculents et un quart de protéines" style="width:100%;height:auto">
+      <defs><clipPath id="assiette"><circle cx="150" cy="150" r="120"/></clipPath></defs>
+      <g clip-path="url(#assiette)">
+        <rect x="25" y="25" width="125" height="250" fill="#9fe08a"/>
+        <rect x="150" y="25" width="125" height="125" fill="#d9b46a"/>
+        <rect x="150" y="150" width="125" height="125" fill="#7fb3ff"/>
+      </g>
+      <circle cx="150" cy="150" r="120" fill="none" stroke="#f6e6bd" stroke-width="4"/>
+      <line x1="350" y1="88" x2="270" y2="88" stroke="#9fe08a" stroke-width="3"/>
+      <line x1="350" y1="148" x2="270" y2="148" stroke="#d9b46a" stroke-width="3"/>
+      <line x1="350" y1="208" x2="270" y2="208" stroke="#7fb3ff" stroke-width="3"/>
+      <text x="360" y="95" font-family="Cinzel,Georgia,serif" font-size="19" fill="#f6e6bd">½ · Légumes et fruits</text>
+      <text x="360" y="155" font-family="Cinzel,Georgia,serif" font-size="19" fill="#f6e6bd">¼ · Féculents</text>
+      <text x="360" y="215" font-family="Cinzel,Georgia,serif" font-size="19" fill="#f6e6bd">¼ · Protéines</text>
+      <text x="360" y="270" font-family="Manrope,Arial" font-size="14" fill="#a9a49b">+ une petite quantité de matière grasse, et de l'eau</text>
+    </svg>
+    <div class="legend"><span><i class="dot" style="background:#9fe08a"></i>Volume et fibres</span><span><i class="dot" style="background:#d9b46a"></i>Énergie et glucides</span><span><i class="dot" style="background:#7fb3ff"></i>Protéines et satiété</span></div>
+  </div>
+  <p>Ces proportions sont un <strong>repère visuel</strong>, pas une règle médicale. Elle fonctionne surtout parce qu'elle donne du volume aux aliments les moins denses en énergie, tout en gardant une source de protéines et une source de glucides.</p>
+  <h3>Repères de portion (adulte actif)</h3>
+  <table><thead><tr><th>Compartiment</th><th>Repère indicatif</th><th>Exemples</th></tr></thead><tbody>
+    <tr><td>Légumes et fruits</td><td>200 à 300 g par repas</td><td>Salade, courgettes, pomme, baies</td></tr>
+    <tr><td>Féculents</td><td>100 à 150 g cuit (ou 60 à 80 g cru)</td><td>Riz, pâtes, pomme de terre, quinoa</td></tr>
+    <tr><td>Protéines</td><td>100 à 150 g d'aliment-source</td><td>Poisson, poulet, tofu, légumineuses</td></tr>
+    <tr><td>Matières grasses</td><td>1 à 2 c. à soupe</td><td>Huile d'olive, graines, avocat</td></tr>
+  </tbody></table>
+  <div class="tip"><strong>À retenir :</strong> une assiette « équilibrée » n'est pas une assiette parfaite. C'est une assiette qui, en moyenne sur plusieurs repas, couvre les quatre compartiments.</div>
+  <p class="note">Sources : <a href="https://en.wikipedia.org/wiki/MyPlate" target="_blank" rel="noopener">MyPlate — Wikipedia</a> ; <a href="https://www.who.int/news-room/fact-sheets/detail/healthy-diet" target="_blank" rel="noopener">WHO — Healthy diet</a> ; <a href="https://en.wikipedia.org/wiki/Mediterranean_diet" target="_blank" rel="noopener">Mediterranean diet — Wikipedia</a>.</p>
+</section>
+
+<section id="ch4">
+  <h2>4. Protéines : rôle, quantités, sources</h2>
+  <p class="lead">Les protéines servent à construire et réparer des tissus, pas seulement à « prendre du muscle ».</p>
+  <div class="grid">
+    <div class="card kpi"><b>4</b><span>kcal par gramme</span></div>
+    <div class="card kpi"><b>9</b><span>acides aminés essentiels</span></div>
+    <div class="card kpi"><b>0,8</b><span>g/kg · repère adulte</span></div>
+  </div>
+  <p>Un apport de référence couramment cité pour l'adulte est d'environ <strong>0,8 g/kg de poids corporel par jour</strong>. Chez les personnes actives, la littérature sportive avance fréquemment une fourchette de <strong>1,2 à 1,6 g/kg/jour</strong> — une plage générale, pas une prescription individuelle.</p>
+  <div class="card"><h3 style="margin-top:0">Exemple chiffré</h3>
+    <p>À 70 kg : 0,8 g/kg = <strong>56 g/jour</strong> (repère de base). À 1,4 g/kg = <strong>98 g/jour</strong> (repère chez une personne active).</p>
+    <p>Réparti en 4 prises, cela fait environ 25 g par prise : 2 œufs (~12 g) + un yaourt (~10 g) au petit-déjeuner, 120 g de poulet (~28 g) le midi, etc. La répartition compte autant que le total.</p>
+  </div>
+  <h3>Sources courantes (valeurs approximatives)</h3>
+  <table><thead><tr><th>Aliment</th><th>Portion</th><th>Protéines</th></tr></thead><tbody>
+    <tr><td>Poulet cuit</td><td>100 g</td><td>~ 28 g</td></tr>
+    <tr><td>Poisson cuit</td><td>100 g</td><td>~ 20 g</td></tr>
+    <tr><td>Œufs</td><td>2 œufs</td><td>~ 12 g</td></tr>
+    <tr><td>Tofu nature</td><td>100 g</td><td>~ 12 à 17 g</td></tr>
+    <tr><td>Légumineuses cuites</td><td>100 g</td><td>~ 8 à 9 g</td></tr>
+    <tr><td>Yaourt grec nature</td><td>150 g</td><td>~ 15 g</td></tr>
+  </tbody></table>
+  <p class="note">Les valeurs varient selon les marques et la cuisson : la source la plus fiable reste l'étiquette du produit que tu achètes.</p>
+  <div class="tip warn"><strong>Important :</strong> en cas de maladie rénale, de grossesse ou de traitement particulier, ne te fixe pas de cible protéique sans l'avis d'un professionnel de santé.</div>
+  <p class="note">Sources : <a href="https://en.wikipedia.org/wiki/Protein_(nutrient)" target="_blank" rel="noopener">Protein (nutrient) — Wikipedia</a> ; Moore et al. (2011), <a href="https://pubmed.ncbi.nlm.nih.gov/22150425/" target="_blank" rel="noopener">PMID 22150425</a>.</p>
+</section>
+
+<section id="ch5">
+  <h2>5. Glucides et entraînement</h2>
+  <p class="lead">Les glucides ne sont pas l'ennemi : ce sont le carburant préférable des efforts intenses et une source de fibres.</p>
+  <p>Ils apportent <strong>4 kcal/g</strong> et se stockent sous forme de glycogène dans le foie et les muscles. Le glycogène musculaire sert pendant l'effort ; le glycogène hépatique aide à maintenir la glycémie entre les repas.</p>
+  <div class="flow">
+    <div class="box"><b>Repas</b><small>glucides complexes</small></div><span class="arrow">→</span>
+    <div class="box"><b>Digestion</b><small>glucose sanguin</small></div><span class="arrow">→</span>
+    <div class="box"><b>Glycogène</b><small>foie + muscles</small></div><span class="arrow">→</span>
+    <div class="box"><b>Effort</b><small>intensité croissante</small></div>
+  </div>
+  <h3>Fibres et qualité des glucides</h3>
+  <p>Les fibres sont des glucides que l'on ne digère pas complètement : elles participent au volume des repas et à la satiété. Un repère généralement recommandé chez l'adulte est d'environ <strong>25 g par jour</strong>, à augmenter progressivement pour éviter l'inconfort digestif.</p>
+  <p>L'<strong>index glycémique</strong> (IG) décrit la vitesse à laquelle un aliment augmente la glycémie. Ce n'est pas une note sur la « qualité » d'un aliment : un même aliment peut avoir un IG différent selon sa cuisson, sa maturité et ce que tu manges avec.</p>
+  <h3>Repères autour de l'entraînement d'endurance</h3>
+  <table><thead><tr><th>Moment</th><th>Repère indicatif</th><th>Remarque</th></tr></thead><tbody>
+    <tr><td>Avant une séance longue</td><td>1 à 2 g/kg de glucides, 1 à 3 h avant</td><td>À jeun de préférence, selon ta tolérance</td></tr>
+    <tr><td>Pendant un effort &gt; 90 min</td><td>30 à 60 g/h</td><td>Eau et électrolytes également</td></tr>
+    <tr><td>Après une séance longue</td><td>1 à 1,2 g/kg</td><td>Repas complet : glucides + protéines</td></tr>
+    <tr><td>Au quotidien</td><td>~ 25 g de fibres</td><td>Légumes, légumineuses, céréales complètes</td></tr>
+  </tbody></table>
+  <div class="tip"><strong>Traduction :</strong> pour une séance de 60 min à intensité modérée, un repas habituel contenant des féculents suffit généralement. Les stratégies chiffrées ci-dessus concernent surtout les efforts prolongés.</div>
+  <p class="note">Sources : <a href="https://en.wikipedia.org/wiki/Glycogen" target="_blank" rel="noopener">Glycogen — Wikipedia</a> ; <a href="https://en.wikipedia.org/wiki/Glycemic_index" target="_blank" rel="noopener">Glycemic index — Wikipedia</a> ; <a href="https://en.wikipedia.org/wiki/Dietary_fiber" target="_blank" rel="noopener">Dietary fiber — Wikipedia</a> ; <a href="https://www.who.int/news-room/fact-sheets/detail/healthy-diet" target="_blank" rel="noopener">WHO — Healthy diet</a>.</p>
+</section>
+
+<section id="ch6">
+  <h2>6. Lipides et hormones</h2>
+  <p class="lead">Les lipides ne sont pas seulement de l'énergie : ils entrent dans les membranes cellulaires, l'absorption de certaines vitamines et la synthèse de molécules stéroïdiennes.</p>
+  <div class="grid">
+    <div class="card kpi"><b>9</b><span>kcal par gramme</span></div>
+    <div class="card kpi"><b>2</b><span>acides gras essentiels</span></div>
+    <div class="card kpi"><b>&lt;10%</b><span>de l'énergie · saturés</span></div>
+  </div>
+  <p>Les acides gras dits <strong>essentiels</strong> — linoléique (oméga-6) et alpha-linolénique (oméga-3) — ne peuvent pas être synthétisés par l'organisme : ils doivent venir de l'alimentation. Les lipides participent aussi à l'absorption des vitamines A, D, E et K.</p>
+  <div class="card"><h3 style="margin-top:0">Exemple chiffré : la limite des saturés</h3>
+    <p>Sur une base de 2 000 kcal/jour, 10 % de l'énergie = 200 kcal. Comme 1 g de lipide apporte 9 kcal, cela correspond à environ <strong>22 g de graisses saturées par jour</strong>. C'est un repère de population, pas une cible personnelle.</p>
+  </div>
+  <h3>Types de graisses : lecture rapide</h3>
+  <div class="bar"><i style="width:50%;background:#9fe08a"></i></div><p style="margin:0 0 10px;font-size:13px">Insaturées (mono et poly) · à privilégier dans l'ensemble de l'alimentation</p>
+  <div class="bar"><i style="width:22%;background:#d9b46a"></i></div><p style="margin:0 0 10px;font-size:13px">Saturées · à limiter selon les repères de santé publique</p>
+  <div class="bar"><i style="width:6%;background:#ffb347"></i></div><p style="margin:0;font-size:13px">Trans (industrielles) · à éviter autant que possible</p>
+  <p class="note">Les proportions ci-dessus illustrent l'ordre de grandeur des recommandations, pas une répartition exacte à recopier.</p>
+  <div class="tip"><strong>Concrètement :</strong> huile d'olive, noix, graines et poissons gras d'un côté ; charcuterie, beurre et produits de boulangerie industrielle de l'autre. Le tout se joue sur l'habitude, pas sur un aliment isolé.</div>
+  <p class="note">Sources : <a href="https://en.wikipedia.org/wiki/Essential_fatty_acid" target="_blank" rel="noopener">Essential fatty acid — Wikipedia</a> ; <a href="https://www.who.int/news-room/fact-sheets/detail/healthy-diet" target="_blank" rel="noopener">WHO — Healthy diet</a>.</p>
+</section>
+
+<section id="ch7">
+  <h2>7. Hydratation et électrolytes</h2>
+  <p class="lead">L'eau n'apporte pas d'énergie, mais elle est indispensable au transport, à la régulation thermique et au fonctionnement cellulaire.</p>
+  <div class="flow">
+    <div class="box"><b>Entrées</b><small>boissons + aliments</small></div><span class="arrow">→</span>
+    <div class="box"><b>Besoin</b><small>variable selon journée</small></div><span class="arrow">→</span>
+    <div class="box"><b>Sorties</b><small>urine, sueur, respiration</small></div>
+  </div>
+  <p>Les apports totaux en eau (boissons + aliments) se situent couramment autour de <strong>2 à 2,5 litres par jour</strong> chez l'adulte, avec de grandes variations selon la température, l'activité et l'alimentation. Environ 20 à 30 % de cet apport vient des aliments, notamment des fruits et légumes.</p>
+  <h3>Les électrolytes en bref</h3>
+  <p>Sodium, potassium, magnésium et calcium participent à l'équilibre hydrique, à la transmission nerveuse et à la contraction musculaire. La sueur en contient, mais les besoins individuels varient énormément : il n'existe pas de recette universelle de boisson « sportive ».</p>
+  <table><thead><tr><th>Signal</th><th>Interprétation prudente</th><th>Réflexe simple</th></tr></thead><tbody>
+    <tr><td>Soif, bouche sèche, urine foncée</td><td>Peut indiquer un apport insuffisant</td><td>Boire de l'eau, regarder la tendance sur la journée</td></tr>
+    <tr><td>Séance longue, forte chaleur</td><td>Pertes de sueur plus élevées</td><td>Boire régulièrement, adapter au ressenti</td></tr>
+    <tr><td>Nausées, maux de tête, confusion après avoir beaucoup bu</td><td>Peut évoquer une hyponatrémie</td><td>Arrêter de boire excessivement et consulter</td></tr>
+  </tbody></table>
+  <div class="tip warn"><strong>Important :</strong> la couleur des urines et la soif sont des repères grossiers, pas des diagnostics. Les besoins en liquides peuvent changer en cas de pathologie, de médicaments, de grossesse ou de forte chaleur : demande conseil à un professionnel de santé si tu as un doute.</div>
+  <p class="note">Sources : <a href="https://en.wikipedia.org/wiki/Dehydration" target="_blank" rel="noopener">Dehydration — Wikipedia</a> ; <a href="https://en.wikipedia.org/wiki/Electrolyte" target="_blank" rel="noopener">Electrolyte — Wikipedia</a> ; <a href="https://en.wikipedia.org/wiki/Water_intoxication" target="_blank" rel="noopener">Water intoxication — Wikipedia</a>.</p>
+</section>
+
+<section id="ch8">
+  <h2>8. Planifier ses repas sur une semaine</h2>
+  <p class="lead">Planifier ne veut pas dire manger la même chose sept jours de suite. Cela veut dire réduire le nombre de décisions à prendre quand tu as faim.</p>
+  <ol class="steps">
+    <li><strong>Fixe un total indicatif</strong> à partir de l'outil du chapitre 1, puis observe-le deux semaines.</li>
+    <li><strong>Place tes protéines en premier</strong> : une source à chaque repas, répartie plutôt que concentrée.</li>
+    <li><strong>Compose autour de l'assiette</strong> du chapitre 3 : légumes, féculents, protéines, matière grasse.</li>
+    <li><strong>Prépare deux bases</strong> en avance : une céréale cuite et une source de protéines.</li>
+    <li><strong>Garde une marge</strong> : une à deux sorties ou repas imprévus par semaine font partie d'un plan tenable.</li>
+    <li><strong>Observe avant d'ajuster</strong> : moyenne d'apport et de poids sur 7 jours, puis change une seule variable.</li>
+  </ol>
+  <h3>Outil 2 — répartition indicative des macros</h3>
+  <p>À partir d'un total et d'une cible protéique, cet outil propose une répartition en glucides et lipides. C'est un <strong>exemple arithmétique</strong>, pas une prescription.</p>
+  <div class="card">
+    <div class="calc">
+      <div class="field"><label>Apport quotidien (kcal)</label><input id="kcal" type="number" value="2000" min="1000" max="5000" step="50"></div>
+      <div class="field"><label>Protéines (g / jour)</label><input id="pro" type="number" value="100" min="20" max="300"></div>
+    </div>
+    <div style="margin-top:20px"><button onclick="macros()">Voir une répartition</button></div>
+    <div class="results">
+      <div class="result"><b id="m-pro">—</b><small>Protéines</small></div>
+      <div class="result"><b id="m-glu">—</b><small>Glucides</small></div>
+      <div class="result"><b id="m-lip">—</b><small>Lipides</small></div>
+    </div>
+    <p id="m-detail" class="note" style="margin-top:16px"></p>
+  </div>
+  <div class="tip"><strong>Check-list de planification :</strong> j'ai une cible approximative · j'ai une source de protéines par repas · j'ai des légumes à portée de main · j'ai prévu une marge · je sais quoi observer sur 7 jours.</div>
+</section>
+
+<section id="checklist">
+  <h2>Check-list finale du cours</h2>
+  <p class="lead">Coche mentalement chaque ligne. Si une case reste vide, retourne au chapitre correspondant.</p>
+  <ul class="check">
+    <li>Je sais expliquer la répartition 70 / 20 / 10 et ce que mesure le PAL.</li>
+    <li>Je peux calculer un MB avec Mifflin–St Jeor et dire pourquoi le résultat est approximatif.</li>
+    <li>Je lis une étiquette en distinguant « pour 100 g » et « par portion ».</li>
+    <li>Je compose une assiette avec les quatre compartiments.</li>
+    <li>Je connais un repère protéique et plusieurs sources alimentaires.</li>
+    <li>Je sais pourquoi les glucides comptent autour de l'entraînement.</li>
+    <li>Je distingue acides gras essentiels, saturés et trans.</li>
+    <li>Je sais repérer un signe de déshydratation ou d'apport excessif, et quand consulter.</li>
+    <li>Je peux planifier une semaine avec une marge et observer sur 7 jours.</li>
+  </ul>
+</section>
+
+<section id="quiz">
+  <h2>Quiz — vérifie que tu as compris</h2>
+  <p class="lead">Ouvre chaque réponse après avoir formulé la tienne.</p>
+  <details><summary>1. Quelle part du budget énergétique vient du métabolisme de base ?</summary><p>Environ 70 %. L'activité physique représente ~20 % et la digestion ~10 % chez l'humain adulte.</p></details>
+  <details><summary>2. Une étiquette affiche 390 kcal pour 100 g et une portion de 30 g. Combien de kcal dans deux portions ?</summary><p>390 × 0,30 = 117 kcal par portion ; deux portions = 234 kcal. Le RI % affiché, lui, est calculé sur 2 000 kcal, pas sur tes besoins.</p></details>
+  <details><summary>3. Pourquoi répartir les protéines sur plusieurs repas plutôt que tout au même ?</summary><p>Parce que la répartition donne plusieurs occasions d'atteindre une quantité utile par prise ; c'est une habitude pratique, avec un total quotidien cohérent.</p></details>
+  <details><summary>4. Quel est le meilleur réflexe face à une semaine qui ne correspond pas à tes attentes ?</summary><p>Regarder la moyenne sur 7 jours, vérifier la portion et l'activité réelles, puis n'ajuster qu'une seule variable avant de conclure.</p></details>
+</section>
+
+<section id="sources">
+  <h2>Sources</h2>
+  <ul class="sources">
+    <li><a href="https://www.fao.org/docrep/007/y5686e/y5686e04.htm" target="_blank" rel="noopener">FAO / WHO / UNU — Human energy requirements, principes et définitions (2004)</a></li>
+    <li><a href="https://www.fao.org/docrep/007/y5686e/y5686e07.htm" target="_blank" rel="noopener">FAO / WHO / UNU — besoins énergétiques de l'adulte (2004)</a></li>
+    <li><a href="https://pubmed.ncbi.nlm.nih.gov/2305711/" target="_blank" rel="noopener">Mifflin et al. (1990) — A new predictive equation for resting energy expenditure, PMID 2305711</a></li>
+    <li><a href="https://pubmed.ncbi.nlm.nih.gov/15883556/" target="_blank" rel="noopener">Frankenfield et al. (2005) — comparaison des équations de MB, PMID 15883556</a></li>
+    <li><a href="https://pubmed.ncbi.nlm.nih.gov/16280423/" target="_blank" rel="noopener">Johnstone et al. (2005) — variabilité du MB et masse sans graisse, PMID 16280423</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/Basal_metabolic_rate" target="_blank" rel="noopener">Basal metabolic rate — répartition 70/20/10, organes, formules et variabilité</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/Physical_activity_level" target="_blank" rel="noopener">Physical activity level — définition et niveaux indicatifs du PAL</a></li>
+    <li><a href="https://eur-lex.europa.eu/eli/reg/2011/1169/oj" target="_blank" rel="noopener">Règlement (UE) n° 1169/2011 — étiquetage et apports de référence</a></li>
+    <li><a href="https://www.who.int/news-room/fact-sheets/detail/healthy-diet" target="_blank" rel="noopener">Organisation mondiale de la Santé — Healthy diet</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/MyPlate" target="_blank" rel="noopener">MyPlate — repère visuel de répartition de l'assiette</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/Protein_(nutrient)" target="_blank" rel="noopener">Protein (nutrient) — acides aminés essentiels et apports de référence</a></li>
+    <li><a href="https://pubmed.ncbi.nlm.nih.gov/22150425/" target="_blank" rel="noopener">Moore et al. (2011) — protéines chez l'athlète, PMID 22150425</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/Glycogen" target="_blank" rel="noopener">Glycogen — stockage et utilisation du glycogène</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/Dietary_fiber" target="_blank" rel="noopener">Dietary fiber — fibres et repères d'apport</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/Essential_fatty_acid" target="_blank" rel="noopener">Essential fatty acid — acides gras essentiels</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/Dehydration" target="_blank" rel="noopener">Dehydration — signes et mécanismes</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/Water_intoxication" target="_blank" rel="noopener">Water intoxication — risques liés à un apport excessif</a></li>
+  </ul>
+  <div class="tip warn"><strong>Disclaimer médical :</strong> ce cours est un contenu pédagogique général. Il ne remplace ni un diagnostic, ni un avis médical ou diététique, ni un plan de traitement. Les chiffres présentés sont des estimations ou des repères de population. Si tu as une pathologie, une grossesse, un antécédent de trouble du comportement alimentaire ou un traitement en cours, adresse-toi à un professionnel de santé qualifié.</div>
+  <div class="cta">
+    <div><h3>Pour aller plus loin sans promesse de résultat</h3><p>Le forfait Transformation propose un autre cours, centré sur la lecture de ses propres variations et l'ajustement progressif. Achat unique, sans abonnement.</p></div>
+    <a class="btn" href="https://elan-fr.myshopify.com/products/elan-transformation-achat-unique" target="_blank" rel="noopener">Découvrir le forfait Transformation</a>
+  </div>
+</section>
+
+</div>
+<nav class="backnav" style="max-width:960px;margin:22px auto 0;padding:0 22px;font-size:12px;color:#a9a49b"><a href="index.html" style="color:#d9b46a">← Catalogue des cours</a> · <a href="../../landing/index.html" style="color:#d9b46a">Présentation Élan</a></nav>
+<footer>élan · académie — cours complet sur 8 chapitres · la méthode qui reste sur ton appareil</footer>
+<script>
+function calculer(){
+  const sexe=document.getElementById('sexe').value;
+  const age=+document.getElementById('age').value;
+  const poids=+document.getElementById('poids').value;
+  const taille=+document.getElementById('taille').value;
+  const pal=+document.getElementById('pal').value;
+  if(!age||!poids||!taille){document.getElementById('detail').textContent='Renseigne âge, poids et taille.';return;}
+  const s=sexe==='m'?5:-161;
+  const mb=Math.round(10*poids+6.25*taille-5*age+s);
+  const tdee=Math.round(mb*pal);
+  const cible=Math.round(tdee-300);
+  document.getElementById('r-mb').textContent=mb+' kcal';
+  document.getElementById('r-tdee').textContent=tdee+' kcal';
+  document.getElementById('r-cible').textContent=cible+' kcal';
+  document.getElementById('detail').textContent='Détail : ('+poids+' × 10) + ('+taille+' × 6,25) − ('+age+' × 5) '+(sexe==='m'?'+ 5':'− 161')+' = '+mb+' kcal. TDEE = '+mb+' × '+pal+' = '+tdee+' kcal. Déficit doux = TDEE − 300.';
+}
+function macros(){
+  const kcal=+document.getElementById('kcal').value;
+  const pro=+document.getElementById('pro').value;
+  if(!kcal||!pro||pro*4>=kcal){document.getElementById('m-detail').textContent='Vérifie les valeurs : les protéines ne peuvent pas occuper tout l\'apport.';return;}
+  const proKcal=pro*4;
+  const reste=kcal-proKcal;
+  const glu=Math.round(reste*0.45/4);
+  const lip=Math.round(reste*0.55/9);
+  document.getElementById('m-pro').textContent=pro+' g';
+  document.getElementById('m-glu').textContent=glu+' g';
+  document.getElementById('m-lip').textContent=lip+' g';
+  document.getElementById('m-detail').textContent=pro*4+' kcal de protéines + '+glu*4+' kcal de glucides + '+lip*9+' kcal de lipides ≈ '+kcal+' kcal. Répartition illustrative : 45 % du reste en glucides, 55 % en lipides.';
+}
+calculer();
+macros();
+</script>
+</body>
+</html>

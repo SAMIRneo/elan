@@ -10,6 +10,10 @@ globalThis.I18N={
     /* en-têtes */
     'Musculation':'Strength','Exercices':'Exercises','Nutrition':'Nutrition','Défis':'Challenges',
     'Badges':'Badges','Boutique':'Shop','Profil':'Profile','Cycle':'Cycle','Réglages':'Settings',
+    'Académie':'Academy','Cours':'Courses','Leçon':'Lesson','Terminer la leçon':'Finish lesson',
+    'Continuer le cours':'Continue course','Prochain cours':'Next course','Verrouillée':'Locked',
+    'Importer un pack':'Import pack','Pack inclus':'Included pack','Pack importé':'Imported pack',
+    'Leçon terminée':'Lesson completed','Toutes les leçons accessibles sont terminées.':'All available lessons are done.',
     'Bibliothèque et exercices personnalisés.':'Library and custom exercises.',
     'Repères simples.':'Simple reference values.','Un objectif par jour, sans équipement.':'One goal a day, no equipment.',
     'Musculation et cardio.':'Strength and cardio.','Régularité et records.':'Consistency and records.',

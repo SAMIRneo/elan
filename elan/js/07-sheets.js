@@ -1,7 +1,7 @@
 'use strict';
 /* ---------- Menus / modales ---------- */
 globalThis.moreSheet=function moreSheet(){
-  const extra=[['exos','Exercices'],['shop','Boutique'],['nutrition','Nutrition'],['defis','Défis'],['pantheon','Badges']];
+  const extra=[['exos','Exercices'],['academy','Académie'],['shop','Boutique'],['nutrition','Nutrition'],['defis','Défis'],['pantheon','Badges']];
   if(D.profile.sexe==='femme')extra.push(['cycle','Cycle']);
   extra.push(['profil','Profil'],['compte','Changer de compte']);
   openSheet('Menu',`<div class="row between" style="margin-bottom:12px"><span class="small muted">Solde</span><span class="gempill">💎 ${D.gems||0}</span></div>

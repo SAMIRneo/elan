@@ -290,7 +290,8 @@ globalThis.encImport=async function encImport(file,pass){
     if(!clean){toast('Données incompatibles');return}
     if(!confirm2('Remplacer toutes tes données par ce fichier chiffré ?'))return;
     if(!safeSet('el-import-backup:'+CUR,D)){toast('Sauvegarde impossible');return}
-    _countSeen={};_badgeKey='';D=clean;save();closeSheet();navigate(VIEW);toast('Import chiffré validé');
+    clean.settings.license=null; /* l'entitlement n'est jamais transférable par import */
+    _countSeen={};_badgeKey='';D=clean;save();closeSheet();navigate(VIEW);toast('Import chiffré validé · licence à réactiver');
   }catch{toast('Phrase secrète incorrecte')}
 }
 globalThis.openPassSheet=function openPassSheet(mode){

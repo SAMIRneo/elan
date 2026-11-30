@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Élan · Cardio : commencer sans se compliquer</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap');
+:root{--ink:#08090b;--panel:#12151b;--panel2:#0d0f13;--gold:#d9b46a;--gold2:#f6e6bd;--dim:#a9a49b;--good:#9fe08a;--warn:#ffb347;--lime:#c8ff3d}
+*{box-sizing:border-box}body{margin:0;background:var(--ink);color:#f3f1ec;font-family:'Manrope',Arial,sans-serif;line-height:1.65}
+a{color:var(--gold)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px 100px}
+header.top{padding:64px 22px 56px;background:linear-gradient(180deg,#15120f,var(--ink));border-bottom:1px solid rgba(217,180,106,.35)}
+header.top .wrap{padding-bottom:0}
+.crumb{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+h1{font-family:'Cinzel',Georgia,serif;font-size:clamp(32px,5vw,58px);line-height:1.1;margin:18px 0 12px;color:var(--gold2)}
+.sub{color:#d0cdc7;max-width:700px;font-size:17px;margin:0 0 22px}
+.meta{display:flex;gap:10px;flex-wrap:wrap}.chip{border:1px solid rgba(217,180,106,.45);padding:6px 12px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold2)}
+.chip.lime{border-color:rgba(200,255,61,.5);color:var(--lime)}
+section{padding:54px 0;border-bottom:1px solid rgba(217,180,106,.16)}
+h2{font-family:'Cinzel',Georgia,serif;font-size:clamp(25px,3.2vw,36px);color:var(--gold2);margin:0 0 6px}
+h3{font-family:'Cinzel',Georgia,serif;font-size:20px;color:#f7ecd4;margin:28px 0 10px}
+p{color:#d3d1cd}.lead{font-size:17px;color:#e5e2dc}
+.card{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid rgba(217,180,106,.28);border-radius:4px;padding:26px;margin:22px 0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center}
+.kpi{text-align:center;border-top:2px solid var(--gold)}.kpi b{font-family:'Cinzel',Georgia,serif;font-size:34px;color:var(--gold2);display:block}.kpi span{font-size:12px;color:var(--dim);text-transform:uppercase;letter-spacing:.14em}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;margin-top:14px;color:var(--dim)}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.bar{height:16px;background:#22262e;border-radius:10px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%}
+.flow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;margin:24px 0}.flow .box{border:1px solid rgba(217,180,106,.5);padding:16px 20px;text-align:center;min-width:150px;background:#101319}.flow .box b{display:block;font-family:'Cinzel',Georgia,serif;color:var(--gold2);font-size:20px}.flow .box small{color:var(--dim)}.flow .arrow{color:var(--gold);font-size:26px}
+.formula{background:#0a0c10;border:1px dashed rgba(217,180,106,.55);padding:20px;text-align:center;font-family:Georgia,serif;font-size:clamp(17px,2.5vw,24px);color:var(--gold2);margin:18px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:16px 0}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.08)}th{color:var(--gold);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.calc{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.field label{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
+input,select{width:100%;padding:12px 14px;background:#0b0d11;color:#fff;border:1px solid rgba(217,180,106,.4);border-radius:3px;font-size:15px}
+button{background:linear-gradient(135deg,#f3d99b,#c9963c);color:#1a1206;border:0;padding:14px 24px;font-weight:700;cursor:pointer;border-radius:3px}
+.results{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}.result{text-align:center;padding:18px 10px;background:#0b0d11;border-top:2px solid var(--gold)}.result b{font-family:'Cinzel',Georgia,serif;font-size:27px;color:var(--gold2);display:block}.result small{color:var(--dim);font-size:11px;text-transform:uppercase;letter-spacing:.1em}
+.tip{border-left:3px solid var(--gold);padding:12px 18px;background:rgba(217,180,106,.07);margin:18px 0}.warn{border-left-color:var(--warn);background:rgba(255,179,71,.07)}
+ol.steps{padding-left:22px}ol.steps li{padding:8px 0;color:#d3d1cd}
+details{background:#0e1116;border:1px solid rgba(217,180,106,.25);padding:14px 18px;margin:12px 0;border-radius:3px}summary{cursor:pointer;color:var(--gold2);font-weight:600}details p{margin:10px 0 0;font-size:14px}
+.sources li{margin:8px 0;font-size:13px;color:#bfbcb6}
+footer{padding:36px 22px;color:var(--dim);font-size:12px;text-align:center;border-top:1px solid rgba(217,180,106,.2)}
+/* Élan — module cardio */
+.cta{background:linear-gradient(135deg,rgba(217,180,106,.14),rgba(200,255,61,.05));border:1px solid rgba(217,180,106,.5)}
+.btn{display:inline-block;background:linear-gradient(135deg,#f3d99b,#c9963c);color:#1a1206;text-decoration:none;padding:14px 26px;font-weight:700;border-radius:3px}
+.btn:hover{filter:brightness(1.08)}
+.days{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+.day{display:flex;align-items:center;gap:8px;background:#0b0d11;border:1px solid rgba(217,180,106,.3);padding:10px 12px;font-size:13px}
+.day input{width:16px;height:16px;accent-color:#c8ff3d}
+.talk{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}
+.talk div{border-top:2px solid var(--gold);padding-top:12px}.talk b{display:block;color:var(--gold2);font-family:'Cinzel',Georgia,serif;font-size:17px}.talk span{font-size:13px;color:var(--dim)}
+@media(max-width:780px){.grid,.grid2,.results,.calc,.talk{grid-template-columns:1fr}.days{grid-template-columns:1fr 1fr}.flow .arrow{transform:rotate(90deg)}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="crumb">Académie · Module Cardio · Parcours Départ</div>
+  <h1>Cardio : commencer sans se compliquer</h1>
+  <p class="sub">Deux séances courtes par semaine, une allure où tu peux encore parler, et une seule règle à tenir : la durée avant la distance.</p>
+  <div class="meta"><span class="chip lime">Forfait Départ</span><span class="chip">6 min de lecture</span><span class="chip">Texte + mini-outil</span></div>
+</div></header>
+
+<div class="wrap">
+
+<section>
+  <h2>Objectifs de la leçon</h2>
+  <p class="lead">À la fin, tu as un point de départ concret : quoi faire, combien de temps, et comment savoir que tu n'en fais pas trop.</p>
+  <div class="grid">
+    <div class="card kpi"><b>01</b><span>Démarrer sans matériel</span></div>
+    <div class="card kpi"><b>02</b><span>Durée avant distance</span></div>
+    <div class="card kpi"><b>03</b><span>Parler en courant</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>1. Le cardio n'a pas besoin d'un plan parfait</h2>
+  <p>Il a besoin d'un premier pas que tu peux répéter. L'OMS donne un repère hebdomadaire pour l'adulte : <strong>150 à 300 minutes d'activité d'intensité modérée</strong>, ou 75 à 150 minutes d'intensité soutenue, ou une combinaison équivalente. Ce n'est pas un examen à réussir : c'est une direction.</p>
+  <p>Deux séances de 20 minutes, c'est 40 minutes par semaine — environ <strong>un quart</strong> du repère bas. C'est peu, et c'est exactement le bon départ : assez pour créer l'habitude, assez court pour ne pas trouver d'excuse.</p>
+  <div class="tip"><strong>À retenir :</strong> une séance que tu fais est plus utile qu'un plan que tu n'appliques pas. On ajoute du volume plus tard, pas au premier jour.</div>
+
+  <h3>Voir le chemin</h3>
+  <div class="card">
+    <svg viewBox="0 0 900 190" role="img" aria-label="Chemin en trois étapes : commencer deux fois vingt minutes, tenir deux semaines, puis ajouter du temps" style="width:100%;height:auto">
+      <path d="M60 130 C 230 130, 240 45, 450 45 S 690 130, 840 130" fill="none" stroke="#d9b46a" stroke-width="3" stroke-dasharray="7 7" opacity=".8"/>
+      <circle cx="80" cy="126" r="14" fill="#c8ff3d"/><circle cx="450" cy="45" r="14" fill="#d9b46a"/><circle cx="830" cy="130" r="14" fill="#f6e6bd"/>
+      <text x="80" y="165" text-anchor="middle" font-family="Cinzel,Georgia,serif" font-size="17" fill="#f6e6bd">1 · Commencer</text>
+      <text x="80" y="183" text-anchor="middle" font-family="Manrope,Arial" font-size="12" fill="#a9a49b">2 × 20 min</text>
+      <text x="450" y="25" text-anchor="middle" font-family="Cinzel,Georgia,serif" font-size="17" fill="#f6e6bd">2 · Tenir</text>
+      <text x="450" y="78" text-anchor="middle" font-family="Manrope,Arial" font-size="12" fill="#a9a49b">2 semaines, sans sauter</text>
+      <text x="830" y="165" text-anchor="middle" font-family="Cinzel,Georgia,serif" font-size="17" fill="#f6e6bd">3 · Ajouter</text>
+      <text x="830" y="183" text-anchor="middle" font-family="Manrope,Arial" font-size="12" fill="#a9a49b">+ 5 min à une séance</text>
+    </svg>
+  </div>
+</section>
+
+<section>
+  <h2>2. Marche rapide ou course : peu importe au début</h2>
+  <p>La marche rapide et la course à pied ne sont pas deux sports rivaux au départ. Ce qui compte, c'est de trouver une allure que tu peux <strong>tenir sans essoufflement brutal</strong>. Beaucoup de gens commencent en alternant : 2 minutes de marche rapide, 1 minute de course très lente, et ainsi de suite sur 20 minutes.</p>
+  <p>Le piège classique est de vouloir « faire du cardio » en partant trop vite, puis de s'arrêter après 6 minutes. La règle inverse fonctionne mieux : <strong>la durée avant la distance</strong>. Tu restes le même nombre de minutes, et tu laisses ton corps devenir plus à l'aise à cette allure.</p>
+  <h3>Le test de conversation</h3>
+  <p>Pas besoin de cardiomètre pour juger l'intensité. Parle pendant l'effort : c'est un repère simple, étudié comme outil de prescription de l'intensité (voir sources).</p>
+  <div class="talk">
+    <div><b>Phrases complètes</b><span>Tu parles normalement. Intensité facile : c'est le bon niveau pour commencer.</span></div>
+    <div><b>Phrases courtes</b><span>Tu peux répondre, mais pas faire un long discours. Intensité modérée : ton repère principal.</span></div>
+    <div><b>Plus de phrase</b><span>Tu ne peux plus enchaîner deux mots. Trop intense pour une séance de départ.</span></div>
+  </div>
+  <div class="tip warn"><strong>Signal d'alerte :</strong> douleur dans la poitrine, vertige, essoufflement inhabituel ou palpitations — tu t'arrêtes et tu demandes conseil à un professionnel de santé. Ce cours est pédagogique, pas un avis médical.</div>
+</section>
+
+<section>
+  <h2>3. Mini-outil : ma première semaine cardio</h2>
+  <p>Choisis deux jours dans la semaine et une durée par séance. L'outil te donne ton volume hebdomadaire et te compare au repère de l'OMS — sans jugement.</p>
+  <div class="card">
+    <div class="field"><label>Jours choisis (coche-en 2 pour commencer)</label></div>
+    <div class="days" id="jours">
+      <label class="day"><input type="checkbox" value="1" checked onchange="semaine()"> Lundi</label>
+      <label class="day"><input type="checkbox" value="1" onchange="semaine()"> Mardi</label>
+      <label class="day"><input type="checkbox" value="1" checked onchange="semaine()"> Mercredi</label>
+      <label class="day"><input type="checkbox" value="1" onchange="semaine()"> Jeudi</label>
+      <label class="day"><input type="checkbox" value="1" onchange="semaine()"> Vendredi</label>
+      <label class="day"><input type="checkbox" value="1" onchange="semaine()"> Samedi</label>
+      <label class="day"><input type="checkbox" value="1" onchange="semaine()"> Dimanche</label>
+      <label class="day"><input type="checkbox" value="1" style="visibility:hidden"></label>
+    </div>
+    <div class="calc">
+      <div class="field"><label>Durée par séance</label>
+        <select id="duree" onchange="semaine()"><option value="10">10 minutes</option><option value="15">15 minutes</option><option value="20" selected>20 minutes</option><option value="30">30 minutes</option></select>
+      </div>
+      <div class="field"><label>Allure</label>
+        <select id="allure" onchange="semaine()"><option value="marche" selected>Marche rapide</option><option value="alternance">Alternance marche / course</option><option value="course">Course très lente</option></select>
+      </div>
+    </div>
+    <div class="bar" style="margin-top:22px"><i id="s-bar" style="width:27%;background:#c8ff3d"></i></div>
+    <p style="font-size:12px;color:var(--dim);margin:0">Progression vers les 150 min hebdomadaires de repère · <span id="s-pct">27 %</span></p>
+    <div class="results">
+      <div class="result"><b id="s-nb">2</b><small>Séances prévues</small></div>
+      <div class="result"><b id="s-min">40 min</b><small>Volume hebdo</small></div>
+      <div class="result"><b id="s-rest">110 min</b><small>Jusqu'au repère</small></div>
+    </div>
+    <p id="s-detail" style="font-size:13px;color:var(--dim);margin-top:16px"></p>
+  </div>
+  <div class="tip"><strong>Règle des 2 semaines :</strong> garde exactement ce programme pendant 14 jours. Si tu le tiens, ajoute 5 minutes à une seule séance. Si tu ne le tiens pas, réduis la durée — pas l'habitude.</div>
+</section>
+
+<section>
+  <h2>4. Mise en pratique</h2>
+  <ol class="steps">
+    <li>Choisis deux jours fixes, pas « quand j'aurai le temps ».</li>
+    <li>Marche rapide 20 minutes, ou alterne 2 min rapide / 1 min course lente.</li>
+    <li>Pendant l'effort, fais le test de conversation : phrases courtes, jamais silence complet.</li>
+    <li>Note simplement : jour fait / jour non fait. Rien d'autre pendant 14 jours.</li>
+    <li>Si les 14 jours sont tenus, ajoute 5 minutes à une séance — une seule variable à la fois.</li>
+  </ol>
+  <div class="tip"><strong>Check-list de la leçon :</strong> je sais où placer mes 2 séances · je sais tenir une allure de conversation · je sais pourquoi je travaille la durée avant la vitesse · j'ai un plan sur 14 jours.</div>
+</section>
+
+<section>
+  <h2>Quiz — vérifie que tu as compris</h2>
+  <details><summary>1. Combien de séances pour commencer, selon cette leçon ?</summary><p>Deux séances courtes par semaine. C'est volontairement peu : l'objectif est de tenir dans la durée, pas d'impressionner au premier essai.</p></details>
+  <details><summary>2. Que signifie « la durée avant la distance » ?</summary><p>Tu gardes le même temps d'effort et tu laisses l'allure s'améliorer d'elle-même. Tu ne cours pas plus loin à chaque séance.</p></details>
+  <details><summary>3. Que te dit le test de conversation si tu ne peux plus parler ?</summary><p>Que l'allure est trop soutenue pour une séance de départ. Ralentis jusqu'à pouvoir répondre en phrases courtes.</p></details>
+</section>
+
+<section class="cta">
+  <h2>Envie d'aller plus loin ?</h2>
+  <p class="lead">Élan Départ rassemble 9 leçons pour poser les bases : énergie, assiette, muscle, cardio et surcharge progressive. Le tout dans ton carnet local, sans compte en ligne.</p>
+  <div class="grid">
+    <div class="card"><h3 style="margin-top:0">9 leçons</h3><p>Des cours courts, applicables dès la lecture, avec le même niveau de détail que celui-ci.</p></div>
+    <div class="card"><h3 style="margin-top:0">9,90 €</h3><p>Paiement unique, aucun abonnement, aucun renouvellement.</p></div>
+    <div class="card"><h3 style="margin-top:0">Hors ligne</h3><p>Licence signée par e-mail, importée dans Élan. Vérification locale.</p></div>
+  </div>
+  <p style="margin-top:22px"><a class="btn" href="https://elan-fr.myshopify.com/products/elan-depart-achat-unique">Continuer avec Élan Départ — 9,90 € →</a></p>
+  <p style="font-size:12px;color:var(--dim)">Contenu pédagogique général. Aucun résultat n'est promis : les effets dépendent de ta régularité, de ton historique et de ta situation personnelle.</p>
+</section>
+
+<section>
+  <h2>Sources</h2>
+  <ul class="sources">
+    <li><a href="https://www.who.int/publications/i/item/9789240015128" target="_blank" rel="noopener">WHO — Guidelines on physical activity and sedentary behaviour (2020), repères hebdomadaires pour l'adulte</a></li>
+    <li><a href="https://pubmed.ncbi.nlm.nih.gov/37435593/" target="_blank" rel="noopener">Kwon Y, Kang KW, Chang JS — The talk test as a useful tool to monitor aerobic exercise intensity in healthy population, J Exerc Rehabil (2023)</a></li>
+    <li><a href="https://pubmed.ncbi.nlm.nih.gov/35507232/" target="_blank" rel="noopener">Bok D, Rakovac M, Foster C — An Examination and Critique of Subjective Methods to Determine Exercise Intensity, Sports Med (2022)</a></li>
+  </ul>
+  <p style="font-size:12px;color:var(--dim)">Contenu pédagogique général. Ne remplace pas un avis médical. En cas de pathologie, de grossesse, de traitement ou de symptôme pendant l'effort, demande conseil à un professionnel de santé.</p>
+</section>
+
+</div>
+<nav class="backnav" style="max-width:960px;margin:22px auto 0;padding:0 22px;font-size:12px;color:#a9a49b"><a href="index.html" style="color:#d9b46a">← Catalogue des cours</a> · <a href="../../landing/index.html" style="color:#d9b46a">Présentation Élan</a></nav>
+<footer>élan · académie — module cardio · leçon 1 sur 3 · la méthode qui reste sur ton appareil</footer>
+<script>
+function semaine(){
+  const boxes=[...document.querySelectorAll('#jours input:checked')];
+  const duree=+document.getElementById('duree').value;
+  const allure=document.getElementById('allure').value;
+  const total=boxes.length*duree;
+  const pct=Math.min(100,Math.round(total/150*100));
+  document.getElementById('s-nb').textContent=boxes.length;
+  document.getElementById('s-min').textContent=total+' min';
+  document.getElementById('s-pct').textContent=pct+' %';
+  document.getElementById('s-rest').textContent=(total>=150?0:150-total)+' min';
+  document.getElementById('s-bar').style.width=pct+'%';
+  const nom={marche:'marche rapide',alternance:'alternance marche / course',course:'course très lente'}[allure];
+  let msg=boxes.length+' séance'+(boxes.length>1?'s':'')+' de '+duree+' min en '+nom+' = '+total+' min sur 7 jours.';
+  msg+=total>=150?' Tu atteins le repère hebdomadaire de l’OMS. Garde ce rythme avant d’ajouter quoi que ce soit.': boxes.length<2?' Deux séances suffisent pour commencer : coche un deuxième jour.':' C’est un début honnête : garde ce programme 14 jours avant d’ajouter 5 minutes.';
+  document.getElementById('s-detail').textContent=msg;
+}
+semaine();
+</script>
+</body>
+</html>

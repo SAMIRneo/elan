@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Élan · Musculation : le cours complet</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap');
+:root{--ink:#08090b;--panel:#12151b;--panel2:#0d0f13;--gold:#d9b46a;--gold2:#f6e6bd;--dim:#a9a49b;--good:#9fe08a;--warn:#ffb347;--lime:#c8ff3d}
+*{box-sizing:border-box}body{margin:0;background:var(--ink);color:#f3f1ec;font-family:'Manrope',Arial,sans-serif;line-height:1.65}
+a{color:var(--gold)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px 100px}
+header.top{padding:64px 22px 56px;background:linear-gradient(180deg,#15120f,var(--ink));border-bottom:1px solid rgba(217,180,106,.35)}
+header.top .wrap{padding-bottom:0}
+.crumb{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+h1{font-family:'Cinzel',Georgia,serif;font-size:clamp(32px,5vw,58px);line-height:1.1;margin:18px 0 12px;color:var(--gold2)}
+.sub{color:#d0cdc7;max-width:700px;font-size:17px;margin:0 0 22px}
+.meta{display:flex;gap:10px;flex-wrap:wrap}.chip{border:1px solid rgba(217,180,106,.45);padding:6px 12px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold2)}
+section{padding:54px 0;border-bottom:1px solid rgba(217,180,106,.16)}
+h2{font-family:'Cinzel',Georgia,serif;font-size:clamp(25px,3.2vw,36px);color:var(--gold2);margin:0 0 6px}
+h3{font-family:'Cinzel',Georgia,serif;font-size:20px;color:#f7ecd4;margin:28px 0 10px}
+p{color:#d3d1cd}.lead{font-size:17px;color:#e5e2dc}
+.card{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid rgba(217,180,106,.28);border-radius:4px;padding:26px;margin:22px 0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center}
+.kpi{text-align:center;border-top:2px solid var(--gold)}.kpi b{font-family:'Cinzel',Georgia,serif;font-size:34px;color:var(--gold2);display:block}.kpi span{font-size:12px;color:var(--dim);text-transform:uppercase;letter-spacing:.14em}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;margin-top:14px;color:var(--dim)}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.bar{height:16px;background:#22262e;border-radius:10px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%}
+.flow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;margin:24px 0}.flow .box{border:1px solid rgba(217,180,106,.5);padding:16px 20px;text-align:center;min-width:150px;background:#101319}.flow .box b{display:block;font-family:'Cinzel',Georgia,serif;color:var(--gold2);font-size:20px}.flow .box small{color:var(--dim)}.flow .arrow{color:var(--gold);font-size:26px}
+.formula{background:#0a0c10;border:1px dashed rgba(217,180,106,.55);padding:20px;text-align:center;font-family:Georgia,serif;font-size:clamp(17px,2.5vw,24px);color:var(--gold2);margin:18px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:16px 0}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.08)}th{color:var(--gold);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.calc{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.field label{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
+input,select{width:100%;padding:12px 14px;background:#0b0d11;color:#fff;border:1px solid rgba(217,180,106,.4);border-radius:3px;font-size:15px}
+button{background:linear-gradient(135deg,#f3d99b,#c9963c);color:#1a1206;border:0;padding:14px 24px;font-weight:700;cursor:pointer;border-radius:3px}
+.results{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}.result{text-align:center;padding:18px 10px;background:#0b0d11;border-top:2px solid var(--gold)}.result b{font-family:'Cinzel',Georgia,serif;font-size:27px;color:var(--gold2);display:block}.result small{color:var(--dim);font-size:11px;text-transform:uppercase;letter-spacing:.1em}
+.tip{border-left:3px solid var(--gold);padding:12px 18px;background:rgba(217,180,106,.07);margin:18px 0}.warn{border-left-color:var(--warn);background:rgba(255,179,71,.07)}
+ol.steps{padding-left:22px}ol.steps li{padding:8px 0;color:#d3d1cd}
+details{background:#0e1116;border:1px solid rgba(217,180,106,.25);padding:14px 18px;margin:12px 0;border-radius:3px}summary{cursor:pointer;color:var(--gold2);font-weight:600}details p{margin:10px 0 0;font-size:14px}
+.sources li{margin:8px 0;font-size:13px;color:#bfbcb6}
+footer{padding:36px 22px;color:var(--dim);font-size:12px;text-align:center;border-top:1px solid rgba(217,180,106,.2)}
+@media(max-width:780px){.grid,.grid2,.results,.calc{grid-template-columns:1fr}.flow .arrow{transform:rotate(90deg)}}
+/* Éléments propres à ce cours */
+.chip.offer{border-color:rgba(246,230,189,.75);background:rgba(246,230,189,.06)}
+.toc{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:22px}
+.toc a{display:flex;gap:12px;align-items:baseline;text-decoration:none;border:1px solid rgba(217,180,106,.3);background:#0e1116;padding:14px 16px;border-radius:3px;color:#e5e2dc;font-size:14px;transition:border-color .2s,transform .2s}
+.toc a:hover{border-color:var(--lime);transform:translateY(-2px)}
+.toc a b{font-family:'Cinzel',Georgia,serif;color:var(--gold2);font-size:15px;min-width:26px}
+.toc a span{color:var(--dim)}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}.tw svg{min-width:720px}
+.check{list-style:none;padding:0;margin:16px 0}.check li{position:relative;padding:7px 0 7px 30px;font-size:14px;color:#d3d1cd}.check li::before{content:'✓';position:absolute;left:0;top:7px;color:var(--lime);font-weight:700}
+.cta{background:linear-gradient(135deg,#181510,#0d0f13);border:1px solid rgba(217,180,106,.55);border-top:3px solid var(--gold);padding:30px;border-radius:4px;margin:22px 0}
+.cta h2{margin-top:0}
+.price{font-family:'Cinzel',Georgia,serif;color:var(--gold2);font-size:30px;display:block;margin:8px 0 4px}
+.price small{font-family:'Manrope',Arial,sans-serif;font-size:12px;color:var(--dim);letter-spacing:.14em;text-transform:uppercase}
+a.btn{display:inline-block;text-decoration:none;background:linear-gradient(135deg,#f3d99b,#c9963c);color:#1a1206;padding:14px 24px;font-weight:700;border-radius:3px;margin-top:14px}
+a.btn:hover{filter:brightness(1.08)}
+.note{font-size:12px;color:var(--dim);margin-top:12px}
+@media(max-width:780px){.toc{grid-template-columns:1fr}.cta{padding:22px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="crumb">Académie · Musculation · Cours complet · Forfait Progression</div>
+  <h1>Musculation : le cours complet</h1>
+  <p class="sub">Six chapitres pour choisir tes charges, structurer ta semaine et lire ta progression avec des chiffres qui veulent dire quelque chose.</p>
+  <div class="meta"><span class="chip offer">Forfait Progression</span><span class="chip">50 min de lecture</span><span class="chip">6 chapitres · 2 schémas · 1 calculateur</span></div>
+</div></header>
+
+<div class="wrap">
+
+<section>
+  <h2>Sommaire</h2>
+  <p class="lead">Commence par le chapitre qui répond à ta question du moment. Chaque section est autonome.</p>
+  <nav class="toc" aria-label="Sommaire du cours">
+    <a href="#charges"><b>01</b><span>Choisir ses charges</span></a>
+    <a href="#series"><b>02</b><span>Séries, répétitions, temps sous tension</span></a>
+    <a href="#frequence"><b>03</b><span>Fréquence et volume</span></a>
+    <a href="#courbe"><b>04</b><span>Lire sa courbe de progression</span></a>
+    <a href="#geste"><b>05</b><span>Prises, angles et apprentissage moteur</span></a>
+    <a href="#recup"><b>06</b><span>Récupération et sommeil</span></a>
+  </nav>
+</section>
+
+<section id="charges">
+  <h2>1. Choisir ses charges</h2>
+  <p>Un chiffre avant tout : au développé couché, <strong>50 kg × 8 avec une note de difficulté de 8/10</strong> est une meilleure ligne de départ que « je soulève ce qui me paraît lourd ». Le chiffre de difficulté, souvent appelé RPE, se lit ainsi : 8 = il te restait environ deux répétitions en réserve ; 10 = tu échoues à la dernière.</p>
+  <p>Commencer un peu en retrait de l'échec est une stratégie prudente : une méta-analyse récente n'a pas montré que l'échec systématique était nécessaire pour gagner force et masse musculaire. Tu peux t'en tenir à une à trois répétitions en réserve la plupart du temps.</p>
+  <div class="card">
+    <h3 style="margin-top:0">Les trois zones de charge</h3>
+    <table><thead><tr><th>Objectif</th><th>Répétitions</th><th>% du 1RM</th><th>Repos indicatif</th></tr></thead><tbody>
+      <tr><td>Force</td><td>1 – 5</td><td>≥ 80 %</td><td>2 – 3 min</td></tr>
+      <tr><td>Hypertrophie</td><td>8 – 12</td><td>60 – 80 %</td><td>60 – 90 s</td></tr>
+      <tr><td>Endurance locale</td><td>15 – 20</td><td>&lt; 60 %</td><td>45 s</td></tr>
+    </tbody></table>
+    <p style="font-size:13px;color:var(--dim)">Repères généraux, pas des compartiments étanches. Des charges plus légères peuvent aussi stimuler l'hypertrophie si la série est menée près de l'échec ; à l'inverse, les zones se chevauchent selon l'exercice et l'habitude.</p>
+  </div>
+  <h3>Exemple conduit pas à pas</h3>
+  <p>Ton 1RM estimé au développé est de 100 kg. Une charge de <strong>70 kg correspond à 70 %</strong> de ce maximum, <strong>80 kg à 80 %</strong>. Si tu travailles dans la plage 8–12 avec 70 kg et que tu atteins 12 répétitions avec un geste stable, tu passes à 72,5 kg et tu redescends à 8–9 répétitions : c'est la <strong>double progression</strong>, la même règle que celle utilisée par le moteur de suggestion d'Élan.</p>
+  <div class="tip"><strong>Règle pratique :</strong> choisis la charge la plus lourde qui te permette de terminer la série avec un geste identique à la première répétition. Le reste est une affaire de préférence et de contexte.</div>
+</section>
+
+<section id="series">
+  <h2>2. Séries, répétitions, temps sous tension</h2>
+  <p>Le volume de charge se calcule simplement : <strong>séries × répétitions × charge</strong>. Trois séries de 10 à 50 kg, c'est 1 500 kg déplacés sur l'exercice. Ce nombre est un outil de comparaison, pas une mesure parfaite du stimulus : 3 × 10 à 50 kg et 1 × 30 à 50 kg donnent le même produit mais ne se ressemblent pas.</p>
+  <div class="grid">
+    <div class="card kpi"><b>3×10</b><span>exemple de série</span></div>
+    <div class="card kpi"><b>1 500</b><span>kg de volume de charge</span></div>
+    <div class="card kpi"><b>8–12</b><span>plage de travail courante</span></div>
+  </div>
+  <h3>Le temps sous tension, sans obsession</h3>
+  <p>Le tempo s'écrit en quatre chiffres : <strong>3/1/1/0</strong> veut dire 3 secondes de descente, 1 seconde de pause en bas, 1 seconde de montée, pas de pause en haut. Une répétition dure alors 5 secondes ; 8 répétitions font 40 secondes sous tension. Les recherches disponibles ne montrent pas de grand écart d'hypertrophie entre des répétitions de 0,5 à 8 secondes, mais une nette baisse quand on dépasse 10 secondes par répétition. Ralentis donc pour apprendre un geste ou augmenter le contrôle, pas pour transformer chaque série en séance de torture lente.</p>
+  <table><thead><tr><th>Profil de série</th><th>Séries</th><th>Reps</th><th>Repos</th><th>Ce que tu observes</th></tr></thead><tbody>
+    <tr><td>Force</td><td>3 – 5</td><td>4 – 6</td><td>2 – 3 min</td><td>La charge reste lourde, le geste reste précis.</td></tr>
+    <tr><td>Volume / hypertrophie</td><td>3 – 4</td><td>8 – 12</td><td>60 – 90 s</td><td>Dernière répétition difficile mais propre.</td></tr>
+    <tr><td>Endurance</td><td>2 – 3</td><td>15 – 20</td><td>45 s</td><td>Le mouvement reste continu.</td></tr>
+  </tbody></table>
+  <div class="tip warn"><strong>Nuance :</strong> les besoins en repos dépendent de ton niveau et de l'objectif. Les haltères lourds se prêtent à des repos plus longs (3–5 min), les séries plus légères à des repos plus courts. Le timer d'Élan (60 / 90 / 120 s) te sert surtout à être constant, pas à suivre une règle universelle.</div>
+</section>
+
+<section id="frequence">
+  <h2>3. Fréquence et volume</h2>
+  <p>Le corps ne progresse pas pendant la série : il progresse entre les séries, quand il récupère. Le cycle est court et répétitif.</p>
+  <div class="card">
+    <div class="tw">
+      <svg viewBox="0 0 900 205" role="img" aria-label="Cycle charge, adaptation, progression, puis nouveau cycle" style="width:100%;height:auto">
+        <defs><marker id="fleche" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#d9b46a"/></marker></defs>
+        <path d="M 725 42 L 725 16 L 125 16 L 125 42" fill="none" stroke="#d9b46a" stroke-width="2" marker-end="url(#fleche)"/>
+        <text x="425" y="12" text-anchor="middle" font-family="Manrope,Arial" font-size="12" fill="#a9a49b">nouveau cycle · on recommence un cran au-dessus</text>
+        <rect x="0" y="44" width="250" height="96" rx="6" fill="#12151b" stroke="#d9b46a" stroke-width="1.5"/>
+        <rect x="325" y="44" width="250" height="96" rx="6" fill="#12151b" stroke="#c8ff3d" stroke-width="1.5"/>
+        <rect x="650" y="44" width="250" height="96" rx="6" fill="#12151b" stroke="#d9b46a" stroke-width="1.5"/>
+        <text x="125" y="82" text-anchor="middle" font-family="Cinzel,Georgia,serif" font-size="21" fill="#f6e6bd">CHARGE</text>
+        <text x="125" y="110" text-anchor="middle" font-family="Manrope,Arial" font-size="13" fill="#a9a49b">stimulus + repos planifié</text>
+        <text x="275" y="98" text-anchor="middle" font-family="Cinzel,Georgia,serif" font-size="26" fill="#d9b46a">→</text>
+        <text x="450" y="82" text-anchor="middle" font-family="Cinzel,Georgia,serif" font-size="21" fill="#f6e6bd">ADAPTATION</text>
+        <text x="450" y="110" text-anchor="middle" font-family="Manrope,Arial" font-size="13" fill="#a9a49b">sommeil, nutrition, jours calmes</text>
+        <text x="600" y="98" text-anchor="middle" font-family="Cinzel,Georgia,serif" font-size="26" fill="#d9b46a">→</text>
+        <text x="775" y="82" text-anchor="middle" font-family="Cinzel,Georgia,serif" font-size="21" fill="#f6e6bd">PROGRESSION</text>
+        <text x="775" y="110" text-anchor="middle" font-family="Manrope,Arial" font-size="13" fill="#a9a49b">un chiffre battu, puis on reboucle</text>
+        <text x="0" y="180" font-family="Manrope,Arial" font-size="12" fill="#a9a49b">Si la fatigue dépasse l'adaptation, la courbe s'aplatit : c'est un signal de récupération, pas de manque de volonté.</text>
+      </svg>
+    </div>
+  </div>
+  <h3>Deux séances par semaine, un bon point de départ</h3>
+  <p>Pour un groupe musculaire, passer d'une à deux séances par semaine est le changement le mieux documenté. Au-delà de deux, les études ne tranchent pas clairement : trois séances ne sont pas systématiquement supérieures, et ce qui compte reste le volume total et ta capacité à récupérer. Les recommandations de santé publique, elles, donnent un plancher simple : <strong>au moins 2 jours par semaine</strong> d'activité de renforcement musculaire couvrant les grands groupes.</p>
+  <div class="card">
+    <h3 style="margin-top:0">Matrice fréquence / volume — repère indicatif</h3>
+    <div class="tw">
+      <svg viewBox="0 0 900 350" role="img" aria-label="Matrice fréquence hebdomadaire et volume de séries avec zones indicatives" style="width:100%;height:auto">
+        <text x="215" y="34" text-anchor="middle" font-family="Manrope,Arial" font-size="14" fill="#f6e6bd">1 séance / semaine</text>
+        <text x="465" y="34" text-anchor="middle" font-family="Manrope,Arial" font-size="14" fill="#f6e6bd">2 séances / semaine</text>
+        <text x="715" y="34" text-anchor="middle" font-family="Manrope,Arial" font-size="14" fill="#f6e6bd">3 séances / semaine</text>
+        <text x="0" y="98" font-family="Manrope,Arial" font-size="13" fill="#a9a49b">6–10 séries</text>
+        <text x="0" y="178" font-family="Manrope,Arial" font-size="13" fill="#a9a49b">12–16 séries</text>
+        <text x="0" y="258" font-family="Manrope,Arial" font-size="13" fill="#a9a49b">18+ séries</text>
+        <g stroke-width="1.5">
+          <rect x="140" y="54" width="210" height="72" rx="5" fill="#12151b" stroke="#d9b46a"/>
+          <rect x="390" y="54" width="210" height="72" rx="5" fill="#12151b" stroke="#c8ff3d"/>
+          <rect x="640" y="54" width="210" height="72" rx="5" fill="#12151b" stroke="#d9b46a"/>
+          <rect x="140" y="134" width="210" height="72" rx="5" fill="#12151b" stroke="#d9b46a"/>
+          <rect x="390" y="134" width="210" height="72" rx="5" fill="#12151b" stroke="#c8ff3d"/>
+          <rect x="640" y="134" width="210" height="72" rx="5" fill="#12151b" stroke="#d9b46a"/>
+          <rect x="140" y="214" width="210" height="72" rx="5" fill="#12151b" stroke="#ffb347"/>
+          <rect x="390" y="214" width="210" height="72" rx="5" fill="#12151b" stroke="#ffb347"/>
+          <rect x="640" y="214" width="210" height="72" rx="5" fill="#12151b" stroke="#ffb347"/>
+        </g>
+        <g font-family="Manrope,Arial" font-size="14" fill="#e5e2dc" text-anchor="middle">
+          <text x="245" y="96">Départ · simple</text>
+          <text x="495" y="96">Bon compromis</text>
+          <text x="745" y="96">Possible</text>
+          <text x="245" y="176">Peu de stimulation</text>
+          <text x="495" y="176">Zone de travail</text>
+          <text x="745" y="176">À surveiller</text>
+          <text x="245" y="256">Récupération lourde</text>
+          <text x="495" y="256">À réserver</text>
+          <text x="745" y="256">Excès probable</text>
+        </g>
+        <text x="0" y="325" font-family="Manrope,Arial" font-size="12" fill="#a9a49b">Volume indiqué en séries hebdomadaires par groupe musculaire. Matrice pédagogique, pas une prescription.</text>
+      </svg>
+    </div>
+    <div class="legend"><span><i class="dot" style="background:#c8ff3d"></i>Zone de départ raisonnable</span><span><i class="dot" style="background:#d9b46a"></i>À adapter au niveau</span><span><i class="dot" style="background:#ffb347"></i>Réservé aux périodes structurées</span></div>
+  </div>
+  <p>Les méta-analyses vont dans le même sens : plus de volume hebdomadaire est associé à plus d'hypertrophie, mais pas forcément à plus de force chez des pratiquants déjà entraînés. Augmente donc le volume <em>si</em> ta récupération suit, et pas avant.</p>
+  <h3>Exemple de semaine à 4 séances</h3>
+  <table><thead><tr><th>Jour</th><th>Séance</th><th>Séries</th></tr></thead><tbody>
+    <tr><td>Lundi</td><td>Haut A · développé + tirage</td><td>2 × 4 séries</td></tr>
+    <tr><td>Mardi</td><td>Bas A · squat + hingement</td><td>2 × 4 séries</td></tr>
+    <tr><td>Mercredi</td><td>Repos ou marche 30 min</td><td>0</td></tr>
+    <tr><td>Jeudi</td><td>Haut B · variantes</td><td>2 × 4 séries</td></tr>
+    <tr><td>Vendredi</td><td>Bas B · variantes</td><td>2 × 4 séries</td></tr>
+  </tbody></table>
+</section>
+
+<section id="courbe">
+  <h2>4. Lire sa courbe de progression</h2>
+  <p>Une courbe ne sert pas à célébrer un record : elle sert à voir une direction. Prenons cinq séances du même exercice, avec le 1RM estimé par Epley à chaque fois.</p>
+  <div class="card">
+    <div class="tw">
+      <svg viewBox="0 0 900 240" role="img" aria-label="Courbe de 1RM estimé sur cinq séances, de 63,3 à 69,7 kilogrammes" style="width:100%;height:auto">
+        <text x="0" y="24" font-family="Cinzel,Georgia,serif" font-size="18" fill="#f6e6bd">1RM estimé · développé couché · 5 séances</text>
+        <line x1="70" y1="88" x2="860" y2="88" stroke="rgba(217,180,106,.25)"/>
+        <line x1="70" y1="200" x2="860" y2="200" stroke="rgba(217,180,106,.35)"/>
+        <text x="20" y="92" font-family="Manrope,Arial" font-size="12" fill="#a9a49b">70 kg</text>
+        <text x="20" y="204" font-family="Manrope,Arial" font-size="12" fill="#a9a49b">62 kg</text>
+        <polyline points="100,182 270,158 440,137 610,112 780,92" fill="none" stroke="#c8ff3d" stroke-width="3"/>
+        <g fill="#d9b46a">
+          <circle cx="100" cy="182" r="6"/><circle cx="270" cy="158" r="6"/><circle cx="440" cy="137" r="6"/><circle cx="610" cy="112" r="6"/><circle cx="780" cy="92" r="6"/>
+        </g>
+        <g font-family="Manrope,Arial" font-size="12" fill="#e5e2dc" text-anchor="middle">
+          <text x="100" y="220">S1 · 63,3</text><text x="270" y="220">S2 · 65,0</text><text x="440" y="220">S3 · 66,5</text><text x="610" y="220">S4 · 68,3</text><text x="780" y="220">S5 · 69,7</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <table><thead><tr><th>Séance</th><th>Série</th><th>1RM estimé (Epley)</th><th>Lecture</th></tr></thead><tbody>
+    <tr><td>S1</td><td>50 kg × 8</td><td>63,3 kg</td><td>Ligne de départ</td></tr>
+    <tr><td>S2</td><td>50 kg × 9</td><td>65,0 kg</td><td>Répétition gagnée</td></tr>
+    <tr><td>S3</td><td>52,5 kg × 8</td><td>66,5 kg</td><td>Charge gagnée</td></tr>
+    <tr><td>S4</td><td>52,5 kg × 9</td><td>68,3 kg</td><td>Tendance confirmée</td></tr>
+    <tr><td>S5</td><td>55 kg × 8</td><td>69,7 kg</td><td>Nouveau palier</td></tr>
+  </tbody></table>
+  <p>Trois lectures à garder en tête :</p>
+  <ul class="check">
+    <li><strong>Un PR est un événement, la courbe est une direction.</strong> Une mauvaise séance ne dit rien ; quatre semaines plates disent quelque chose.</li>
+    <li><strong>Compare le même exercice, la même variante, la même plage de reps.</strong> Une prise différente change l'exercice.</li>
+    <li><strong>Regarde charge et répétitions ensemble.</strong> Une charge stable avec plus de reps est une vraie progression, même sans nouveau record de charge.</li>
+  </ul>
+  <p>Dans Élan, l'historique par exercice affiche la charge, le 1RM estimé et les PR ; la heatmap sur 16 semaines montre la régularité. Ce sont deux lectures complémentaires : la régularité d'abord, la courbe ensuite.</p>
+</section>
+
+<section id="geste">
+  <h2>5. Prises, angles et apprentissage moteur</h2>
+  <p>Changer la prise ou l'angle ne change pas seulement « un peu » l'exercice : ça change le mouvement. Au développé couché, une prise plus large et un banc incliné à 30° ne sollicitent pas le même trajet qu'une prise neutre à plat. Note toujours la variante dans ton carnet, sinon ta courbe mélangera deux exercices différents.</p>
+  <div class="grid2">
+    <div>
+      <h3>Ce qui se joue au début</h3>
+      <p>Les premiers gains de force chez quelqu'un qui débute viennent surtout du système nerveux : meilleur recrutement, meilleure coordination, meilleure confiance dans le geste. La masse musculaire suit ensuite. C'est pour ça que tu peux gagner de la force avant de voir une différence au miroir — et c'est normal.</p>
+      <h3>Quatre réflexes concrets</h3>
+      <ol class="steps">
+        <li>Échauffe en montant progressivement vers la charge de travail.</li>
+        <li>Filme-toi de face ou de côté, une fois par semaine, pas à chaque série.</li>
+        <li>Choisis <em>un</em> indice technique à corriger par séance.</li>
+        <li>Ralentis la descente le temps que le trajet soit stable, puis retrouve un tempo normal.</li>
+      </ol>
+    </div>
+    <div>
+      <h3>Un exemple de lecture</h3>
+      <p>Tu passes de <strong>50 kg × 8 en prise large</strong> à <strong>47,5 kg × 8 en prise neutre</strong>. Ce n'est pas une régression : c'est une variante, avec son propre historique. Si tu avais noté les deux sous le même nom, ta courbe aurait fait croire à une perte de force.</p>
+      <div class="tip"><strong>Dans Élan :</strong> crée une entrée distincte pour la variante et garde le nom de l'exercice de base dans l'intitulé. Tu compares ainsi des séries comparables.</div>
+    </div>
+  </div>
+</section>
+
+<section id="recup">
+  <h2>6. Récupération et sommeil</h2>
+  <p>Le muscle se construit entre les séances. Les recommandations de santé publique donnent un repère clair : <strong>7 heures ou plus de sommeil par nuit</strong> chez l'adulte, avec une régularité des horaires. Le sommeil n'est pas une « option de confort » dans un programme : c'est la période où l'adaptation a lieu.</p>
+  <div class="grid">
+    <div class="card kpi"><b>7 h+</b><span>de sommeil par nuit</span></div>
+    <div class="card kpi"><b>2 j</b><span>de renforcement / semaine</span></div>
+    <div class="card kpi"><b>48 h</b><span>entre deux séances du même groupe</span></div>
+  </div>
+  <h3>Quand ralentir</h3>
+  <table><thead><tr><th>Signal</th><th>Lecture probable</th><th>Action</th></tr></thead><tbody>
+    <tr><td>Performance en baisse sur 3 séances</td><td>Fatigue accumulée</td><td>Réduire le volume, garder le geste</td></tr>
+    <tr><td>Sommeil court plusieurs nuits</td><td>Récupération insuffisante</td><td>Protéger les horaires avant d'ajouter des séries</td></tr>
+    <tr><td>Envie d'entraînement en baisse</td><td>Charge mentale ou lassitude</td><td>Semaine plus légère, variante ou repos planifié</td></tr>
+    <tr><td>Douleur persistante</td><td>Signal à ne pas ignorer</td><td>Arrêter l'exercice et demander conseil à un professionnel de santé</td></tr>
+  </tbody></table>
+  <p>La planification cyclique — alterner charges et semaines plus légères — est une pratique courante. Elle n'est pas une loi : une revue critique a rappelé que les modèles de périodisation ne s'appliquent pas uniformément à tout le monde. Le <a href="muscu-precision.html">cours Forfait Transformation</a> détaille l'arbre de décision du deload.</p>
+</section>
+
+<section>
+  <h2>Tableau de repères</h2>
+  <div class="tw">
+    <table><thead><tr><th>Objectif</th><th>Reps</th><th>% 1RM</th><th>Séries</th><th>Repos</th><th>Ce que tu suis</th></tr></thead><tbody>
+      <tr><td>Force</td><td>4 – 6</td><td>80 – 90 %</td><td>3 – 5</td><td>2 – 3 min</td><td>Charge à nombre de reps égal</td></tr>
+      <tr><td>Hypertrophie</td><td>8 – 12</td><td>60 – 80 %</td><td>3 – 4</td><td>60 – 90 s</td><td>Reps gagnées avant +2,5 kg</td></tr>
+      <tr><td>Endurance locale</td><td>15 – 20</td><td>&lt; 60 %</td><td>2 – 3</td><td>45 s</td><td>Continuité du mouvement</td></tr>
+    </tbody></table>
+  </div>
+  <div class="grid">
+    <div class="card kpi"><b>+2,5 kg</b><span>palier d'incrément courant</span></div>
+    <div class="card kpi"><b>8–12</b><span>plage de double progression</span></div>
+    <div class="card kpi"><b>4–8 sem.</b><span>fenêtre de lecture de tendance</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>Calculateur de 1RM (formule d'Epley)</h2>
+  <p>Le 1RM estimé sert à fixer un pourcentage de charge et à suivre une tendance. Il ne remplace pas une mesure directe et ne doit pas te pousser à tester ton maximum seul.</p>
+  <div class="formula">1RM estimé = charge × (1 + répétitions / 30)<br><small style="font-family:Manrope,Arial;font-size:14px;color:#a9a49b">Exemple : 60 kg × 10 → 60 × (1 + 10/30) = 80 kg estimés</small></div>
+  <div class="card">
+    <div class="calc">
+      <div class="field"><label>Charge utilisée (kg)</label><input id="kg" type="number" value="60" min="0" step="0.5"></div>
+      <div class="field"><label>Répétitions réalisées</label><input id="reps" type="number" value="10" min="1" max="30"></div>
+    </div>
+    <div style="margin-top:20px"><button onclick="calculer()">Estimer mon 1RM</button></div>
+    <div class="results">
+      <div class="result"><b id="r-rm">—</b><small>1RM estimé</small></div>
+      <div class="result"><b id="r-80">—</b><small>80 % de ce 1RM</small></div>
+      <div class="result"><b id="r-70">—</b><small>70 % de ce 1RM</small></div>
+    </div>
+    <p id="detail" style="font-size:13px;color:var(--dim);margin-top:16px"></p>
+  </div>
+  <h3>Limites, à lire avant d'utiliser le chiffre</h3>
+  <ul class="check">
+    <li>La formule s'applique à partir de 2 répétitions ; au-delà de 10, les formules d'estimation divergent fortement.</li>
+    <li>Une estimation peut s'écarter de plus de 10 % du maximum réel mesuré.</li>
+    <li>Les variantes d'exercice, la fatigue du jour et l'habitude du geste changent le résultat.</li>
+    <li>Utilise le chiffre pour comparer tes propres séances, pas pour te comparer à quelqu'un d'autre.</li>
+  </ul>
+  <div class="tip warn"><strong>Important :</strong> le 1RM calculé ici est indicatif. Le tester directement demande une préparation et une technique adaptées ; si tu débutes, travaille avec des charges submaximales.</div>
+</section>
+
+<section>
+  <h2>Check-list avant de valider ton programme</h2>
+  <ul class="check">
+    <li>Chaque exercice a une variante clairement nommée dans mon carnet.</li>
+    <li>Je travaille dans une plage de répétitions définie (par exemple 8–12).</li>
+    <li>Je sais à quelle condition j'ajoute 2,5 kg.</li>
+    <li>Mon temps de repos est le même d'une séance à l'autre.</li>
+    <li>Je prévois au moins deux séances de renforcement par semaine.</li>
+    <li>Je regarde ma courbe sur 4 semaines, pas ma dernière séance.</li>
+    <li>Je protège mon sommeil et au moins une journée de repos.</li>
+    <li>Je sais quoi faire si la performance baisse trois fois de suite.</li>
+  </ul>
+  <p style="font-size:13px;color:var(--dim)">Cours suivant : <a href="muscu-precision.html">Individualiser son programme</a> — deload, records, semaine type et force pendant la sèche.</p>
+</section>
+
+<section>
+  <h2>Quiz — vérifie que tu as compris</h2>
+  <details><summary>1. Tu as 100 kg de 1RM estimé. Quelle charge correspond à 70 % ?</summary><p>70 kg. Le pourcentage s'applique au 1RM estimé, qui reste une estimation et non une mesure.</p></details>
+  <details><summary>2. Pourquoi comparer toujours la même variante d'exercice ?</summary><p>Parce qu'une prise ou un angle différent change le mouvement. Mélanger deux variantes dans une même courbe donne une fausse régression ou une fausse progression.</p></details>
+  <details><summary>3. Plus de volume hebdomadaire, est-ce toujours mieux ?</summary><p>Non. Les méta-analyses montrent un lien avec plus d'hypertrophie, mais pas forcément avec plus de force chez des pratiquants entraînés — et seulement si la récupération suit.</p></details>
+  <details><summary>4. Que te dit une baisse de performance sur trois séances ?</summary><p>Qu'il faut regarder la récupération (sommeil, stress, volume) avant d'ajouter des séries. Une semaine allégée peut être le bon mouvement.</p></details>
+</section>
+
+<section>
+  <h2>Pour aller plus loin</h2>
+  <div class="cta">
+    <h2>Le cours t'a donné le cadre. Élan garde les chiffres.</h2>
+    <p>Avec Élan Progression, tu suis chaque exercice dans le temps : historique par exercice, 1RM estimé par Epley, records personnels, heatmap de régularité et suggestion de progression calculée depuis ta dernière série. Tes données restent sur ton appareil.</p>
+    <span class="price">19,90 € <small>achat unique · sans abonnement</small></span>
+    <div><a class="btn" href="https://elan-fr.myshopify.com/products/elan-progression-achat-unique" target="_blank" rel="noopener">Découvrir Élan Progression →</a></div>
+    <p class="note">Un outil de suivi, pas un programme qui décide à ta place. Les estimations affichées sont indicatives et les résultats dépendent de ta pratique et de ta récupération.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Sources</h2>
+  <ul class="sources">
+    <li><a href="https://en.wikipedia.org/wiki/Strength_training" target="_blank" rel="noopener">Strength training — volume = séries × reps × charge, zones de charge, tempo, fréquence, repos, adaptations neuromusculaires</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/Progressive_overload" target="_blank" rel="noopener">Progressive overload — principe et leviers de progression</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/One-repetition_maximum" target="_blank" rel="noopener">One-repetition maximum — formule d'Epley, divergence des formules et marge d'erreur</a></li>
+    <li><a href="https://pubmed.ncbi.nlm.nih.gov/27433992/" target="_blank" rel="noopener">Schoenfeld et al. (2017), relation dose-réponse volume / hypertrophie — PMID 27433992</a></li>
+    <li><a href="https://pubmed.ncbi.nlm.nih.gov/30153194/" target="_blank" rel="noopener">Schoenfeld et al. (2019), volume et hypertrophie vs force chez des hommes entraînés — PMID 30153194</a></li>
+    <li><a href="https://pubmed.ncbi.nlm.nih.gov/28834797/" target="_blank" rel="noopener">Schoenfeld et al. (2017), charges faibles vs lourdes — PMID 28834797</a></li>
+    <li><a href="https://pubmed.ncbi.nlm.nih.gov/33497853/" target="_blank" rel="noopener">Grgic et al. (2022), échec vs non-échec — PMID 33497853</a></li>
+    <li><a href="https://www.cdc.gov/physical-activity-basics/guidelines/adults.html" target="_blank" rel="noopener">CDC — 2 jours ou plus de renforcement musculaire par semaine chez l'adulte</a></li>
+    <li><a href="https://www.cdc.gov/sleep/about/index.html" target="_blank" rel="noopener">CDC — 7 heures ou plus de sommeil par nuit chez l'adulte</a></li>
+  </ul>
+  <p style="font-size:12px;color:var(--dim)">Contenu pédagogique général. Ne remplace pas un avis médical ou nutritionnel. En cas de douleur, de pathologie ou de traitement, demande conseil à un professionnel de santé.</p>
+</section>
+
+</div>
+<nav class="backnav" style="max-width:960px;margin:22px auto 0;padding:0 22px;font-size:12px;color:#a9a49b"><a href="index.html" style="color:#d9b46a">← Catalogue des cours</a> · <a href="../../landing/index.html" style="color:#d9b46a">Présentation Élan</a></nav>
+<footer>élan · académie — musculation · forfait Progression · tes données restent sur ton appareil</footer>
+<script>
+function fr(n){return (Math.round(n*10)/10).toString().replace('.',',')}
+function calculer(){
+  const kg=+document.getElementById('kg').value;
+  const reps=+document.getElementById('reps').value;
+  const d=document.getElementById('detail');
+  if(!(kg>0)||!(reps>0)){d.textContent='Renseigne une charge et un nombre de répétitions valides.';return;}
+  const rm=kg*(1+reps/30);
+  document.getElementById('r-rm').textContent=fr(rm)+' kg';
+  document.getElementById('r-80').textContent=fr(rm*0.8)+' kg';
+  document.getElementById('r-70').textContent=fr(rm*0.7)+' kg';
+  d.textContent='Détail : '+fr(kg)+' × (1 + '+reps+'/30) = '+fr(rm)+' kg. 80 % = '+fr(rm*0.8)+' kg · 70 % = '+fr(rm*0.7)+' kg. Estimation Epley, indicative.';
+}
+calculer();
+</script>
+</body>
+</html>

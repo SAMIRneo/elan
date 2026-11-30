@@ -13,4 +13,5 @@ import './09-actions.js';
 import './12-license.js';
 import './13-sync.js';
 import './14-i18n.js';
+import './15-academy.js';
 import './10-boot.js';

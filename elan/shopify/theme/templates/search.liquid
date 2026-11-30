@@ -1,0 +1,1 @@
+<div style="max-width:800px;margin:0 auto;padding:56px 24px;color:#f6e6bd"><h1>Recherche</h1><form action="/search"><input type="text" name="q" value="{{ terms }}"><button type="submit">Chercher</button></form>{% for item in results %}<p><a href="{{ item.url }}">{{ item.title }}</a></p>{% endfor %}</div>

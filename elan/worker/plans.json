@@ -1,0 +1,83 @@
+{
+  "version": "2026-11-30",
+  "note": "Configuration centralisée : produits Shopify -> formule, et liste exacte des cours inclus. Modifier ce fichier puis redéployer le Worker (aucune modification de index.js nécessaire).",
+  "products": {
+    "11857336074581": "depart",
+    "gid://shopify/Product/11857336074581": "depart",
+    "11857336107349": "pro",
+    "gid://shopify/Product/11857336107349": "pro",
+    "11857336140117": "elite",
+    "gid://shopify/Product/11857336140117": "elite"
+  },
+  "plans": {
+    "depart": {
+      "name": "Départ",
+      "productName": "Élan Départ — Achat unique",
+      "price": "9,90 €",
+      "courses": [
+        { "id": "nutrition-geste", "title": "Construire une assiette équilibrée", "domain": "Nutrition", "level": "Départ" },
+        { "id": "muscu-geste", "title": "La surcharge progressive en 3 gestes", "domain": "Musculation", "level": "Départ" },
+        { "id": "cardio-geste", "title": "Cardio : commencer sans se compliquer", "domain": "Cardio", "level": "Départ" }
+      ],
+      "caps": {
+        "routines": -1,
+        "analytics": "base",
+        "coach": false,
+        "exportEnc": false,
+        "themes": false,
+        "courses": "core",
+        "period": false,
+        "support": false
+      }
+    },
+    "pro": {
+      "name": "Progression",
+      "productName": "Élan Progression — Achat unique",
+      "price": "19,90 €",
+      "courses": [
+        { "id": "nutrition-geste", "title": "Construire une assiette équilibrée", "domain": "Nutrition", "level": "Départ" },
+        { "id": "muscu-geste", "title": "La surcharge progressive en 3 gestes", "domain": "Musculation", "level": "Départ" },
+        { "id": "cardio-geste", "title": "Cardio : commencer sans se compliquer", "domain": "Cardio", "level": "Départ" },
+        { "id": "nutrition-complete", "title": "Nutrition : le cours complet", "domain": "Nutrition", "level": "Progression" },
+        { "id": "muscu-complete", "title": "Musculation : le cours complet", "domain": "Musculation", "level": "Progression" },
+        { "id": "cardio-complete", "title": "Cardio : le cours complet", "domain": "Cardio", "level": "Progression" }
+      ],
+      "caps": {
+        "routines": -1,
+        "analytics": "full",
+        "coach": true,
+        "exportEnc": true,
+        "themes": true,
+        "courses": "core",
+        "period": true,
+        "support": false
+      }
+    },
+    "elite": {
+      "name": "Transformation",
+      "productName": "Élan Transformation — Achat unique",
+      "price": "39,90 €",
+      "courses": [
+        { "id": "nutrition-geste", "title": "Construire une assiette équilibrée", "domain": "Nutrition", "level": "Départ" },
+        { "id": "nutrition-complete", "title": "Nutrition : le cours complet", "domain": "Nutrition", "level": "Progression" },
+        { "id": "nutrition-precision", "title": "Nutrition de précision", "domain": "Nutrition", "level": "Transformation" },
+        { "id": "muscu-geste", "title": "La surcharge progressive en 3 gestes", "domain": "Musculation", "level": "Départ" },
+        { "id": "muscu-complete", "title": "Musculation : le cours complet", "domain": "Musculation", "level": "Progression" },
+        { "id": "muscu-precision", "title": "Individualiser son programme", "domain": "Musculation", "level": "Transformation" },
+        { "id": "cardio-geste", "title": "Cardio : commencer sans se compliquer", "domain": "Cardio", "level": "Départ" },
+        { "id": "cardio-complete", "title": "Cardio : le cours complet", "domain": "Cardio", "level": "Progression" },
+        { "id": "cardio-precision", "title": "Cardio et récupération", "domain": "Cardio", "level": "Transformation" }
+      ],
+      "caps": {
+        "routines": -1,
+        "analytics": "full",
+        "coach": true,
+        "exportEnc": true,
+        "themes": true,
+        "courses": "all",
+        "period": true,
+        "support": true
+      }
+    }
+  }
+}

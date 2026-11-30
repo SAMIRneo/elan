@@ -422,3 +422,9 @@ input.f:focus-visible,select.f:focus-visible,textarea.f:focus-visible,.ex-search
 .card .seg button{font-size:10px;padding:0 6px}
 #gps-card .mono{color:var(--ac);font-size:18px}
 button[disabled]{opacity:.4;cursor:not-allowed}
+
+/* Académie — cartes compactes sur petit écran */
+.grid2>.card,.grid2>button.card{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.grid2 .row.between{gap:8px;flex-wrap:wrap}
+.grid2 .pill{white-space:nowrap;flex:none}
+.academy-lesson blockquote{margin:8px 0;padding-left:10px;border-left:2px solid var(--line2)}

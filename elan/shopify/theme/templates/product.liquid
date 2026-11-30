@@ -1,0 +1,13 @@
+<div style="max-width:900px;margin:0 auto;padding:48px 24px;background:#0b0c0f;min-height:70vh">
+  <p style="color:#d9b46a;letter-spacing:.2em;text-transform:uppercase;font-size:11px">Élan · Académie de l'Olympe</p>
+  <h1 style="font-family:Georgia,serif;font-size:36px;color:#f6e6bd">{{ product.title }}</h1>
+  <div style="color:#c9c7c2;line-height:1.7">{{ product.description }}</div>
+  <p style="font-size:24px;color:#f6e6bd">{{ product.price | money }}</p>
+  {% form 'product', product %}
+    <select name="id" style="padding:12px;background:#15181e;color:#fff;border:1px solid #d9b46a">
+      {% for variant in product.variants %}<option value="{{ variant.id }}">{{ variant.title }} — {{ variant.price | money }}</option>{% endfor %}
+    </select>
+    <button type="submit" style="padding:14px 28px;background:#d9b46a;color:#1a1206;border:0;font-weight:700;cursor:pointer">Choisir cette formule</button>
+  {% endform %}
+  <p style="margin-top:28px"><a href="/" style="color:#d9b46a">← Retour à l'accueil</a></p>
+</div>

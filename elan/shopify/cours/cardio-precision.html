@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Élan · Cardio et récupération</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap');
+:root{--ink:#08090b;--panel:#12151b;--panel2:#0d0f13;--gold:#d9b46a;--gold2:#f6e6bd;--dim:#a9a49b;--good:#9fe08a;--warn:#ffb347;--lime:#c8ff3d}
+*{box-sizing:border-box}body{margin:0;background:var(--ink);color:#f3f1ec;font-family:'Manrope',Arial,sans-serif;line-height:1.65}
+a{color:var(--gold)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px 100px}
+header.top{padding:64px 22px 56px;background:linear-gradient(180deg,#15120f,var(--ink));border-bottom:1px solid rgba(217,180,106,.35)}
+header.top .wrap{padding-bottom:0}
+.crumb{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+h1{font-family:'Cinzel',Georgia,serif;font-size:clamp(32px,5vw,58px);line-height:1.1;margin:18px 0 12px;color:var(--gold2)}
+.sub{color:#d0cdc7;max-width:700px;font-size:17px;margin:0 0 22px}
+.meta{display:flex;gap:10px;flex-wrap:wrap}.chip{border:1px solid rgba(217,180,106,.45);padding:6px 12px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold2)}
+.chip.lime{border-color:rgba(200,255,61,.5);color:var(--lime)}
+section{padding:54px 0;border-bottom:1px solid rgba(217,180,106,.16)}
+h2{font-family:'Cinzel',Georgia,serif;font-size:clamp(25px,3.2vw,36px);color:var(--gold2);margin:0 0 6px}
+h3{font-family:'Cinzel',Georgia,serif;font-size:20px;color:#f7ecd4;margin:28px 0 10px}
+p{color:#d3d1cd}.lead{font-size:17px;color:#e5e2dc}
+.card{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid rgba(217,180,106,.28);border-radius:4px;padding:26px;margin:22px 0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center}
+.kpi{text-align:center;border-top:2px solid var(--gold)}.kpi b{font-family:'Cinzel',Georgia,serif;font-size:34px;color:var(--gold2);display:block}.kpi span{font-size:12px;color:var(--dim);text-transform:uppercase;letter-spacing:.14em}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;margin-top:14px;color:var(--dim)}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.bar{height:16px;background:#22262e;border-radius:10px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%}
+.flow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;margin:24px 0}.flow .box{border:1px solid rgba(217,180,106,.5);padding:16px 20px;text-align:center;min-width:150px;background:#101319}.flow .box b{display:block;font-family:'Cinzel',Georgia,serif;color:var(--gold2);font-size:20px}.flow .box small{color:var(--dim)}.flow .arrow{color:var(--gold);font-size:26px}
+.formula{background:#0a0c10;border:1px dashed rgba(217,180,106,.55);padding:20px;text-align:center;font-family:Georgia,serif;font-size:clamp(17px,2.5vw,24px);color:var(--gold2);margin:18px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:16px 0}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.08)}th{color:var(--gold);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.calc{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.field label{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
+input,select{width:100%;padding:12px 14px;background:#0b0d11;color:#fff;border:1px solid rgba(217,180,106,.4);border-radius:3px;font-size:15px}
+button{background:linear-gradient(135deg,#f3d99b,#c9963c);color:#1a1206;border:0;padding:14px 24px;font-weight:700;cursor:pointer;border-radius:3px}
+.results{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}.result{text-align:center;padding:18px 10px;background:#0b0d11;border-top:2px solid var(--gold)}.result b{font-family:'Cinzel',Georgia,serif;font-size:27px;color:var(--gold2);display:block}.result small{color:var(--dim);font-size:11px;text-transform:uppercase;letter-spacing:.1em}
+.tip{border-left:3px solid var(--gold);padding:12px 18px;background:rgba(217,180,106,.07);margin:18px 0}.warn{border-left-color:var(--warn);background:rgba(255,179,71,.07)}
+ol.steps{padding-left:22px}ol.steps li{padding:8px 0;color:#d3d1cd}
+details{background:#0e1116;border:1px solid rgba(217,180,106,.25);padding:14px 18px;margin:12px 0;border-radius:3px}summary{cursor:pointer;color:var(--gold2);font-weight:600}details p{margin:10px 0 0;font-size:14px}
+.sources li{margin:8px 0;font-size:13px;color:#bfbcb6}
+footer{padding:36px 22px;color:var(--dim);font-size:12px;text-align:center;border-top:1px solid rgba(217,180,106,.2)}
+/* Élan — module cardio */
+.cta{background:linear-gradient(135deg,rgba(217,180,106,.14),rgba(200,255,61,.05));border:1px solid rgba(217,180,106,.5)}
+.btn{display:inline-block;background:linear-gradient(135deg,#f3d99b,#c9963c);color:#1a1206;text-decoration:none;padding:14px 26px;font-weight:700;border-radius:3px}
+.btn:hover{filter:brightness(1.08)}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin:20px 0}
+.week div{border:1px solid rgba(217,180,106,.3);padding:12px 8px;min-height:110px;background:#0b0d11}
+.week b{display:block;color:var(--gold);font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px}
+.week span{font-size:13px;color:#e5e2dc}.week .muscu{border-top:3px solid var(--gold)}.week .cardio{border-top:3px solid var(--lime)}.week .rest{border-top:3px solid #7fb3ff}
+.arbre .question{border:1px solid rgba(217,180,106,.55);padding:14px 18px;color:var(--gold2);font-weight:600;background:#0b0d11}
+.arbre .branches{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0 0 22px;padding-left:20px;border-left:1px dashed rgba(217,180,106,.45)}
+.arbre .branch{border:1px solid rgba(217,180,106,.25);padding:14px;background:#0e1116}
+.arbre .branch b{display:block;color:var(--lime);font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+.arbre .leaf{margin-top:12px;padding-left:14px;border-left:2px solid var(--gold);font-size:13px;color:#d3d1cd}
+.arbre .branches .branches{margin-left:12px;padding-left:14px}
+@media(max-width:780px){.grid,.grid2,.results,.calc{grid-template-columns:1fr}.week{grid-template-columns:repeat(2,1fr)}.arbre .branches{grid-template-columns:1fr}.flow .arrow{transform:rotate(90deg)}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="crumb">Académie · Module Cardio · Parcours Transformation</div>
+  <h1>Cardio et récupération</h1>
+  <p class="sub">Fractionné, sèche, coexistence avec la musculation et mesures de progression : la couche de précision pour ceux qui ont déjà une base.</p>
+  <div class="meta"><span class="chip lime">Forfait Transformation</span><span class="chip">40 min de lecture</span><span class="chip">Schémas + répartiteur</span></div>
+</div></header>
+
+<div class="wrap">
+
+<section>
+  <h2>Objectifs de la leçon</h2>
+  <p class="lead">À la fin, tu sais placer un bloc intense sans casser ta semaine, adapter le cardio à une phase de sèche et mesurer quelque chose de fiable.</p>
+  <div class="grid">
+    <div class="card kpi"><b>01</b><span>Seuils et fractionné</span></div>
+    <div class="card kpi"><b>02</b><span>Cardio + muscu</span></div>
+    <div class="card kpi"><b>03</b><span>Mesurer sans se tromper</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>1. Seuils et fractionné</h2>
+  <p>Le <strong>seuil</strong> est l'allure que tu peux soutenir avec un effort déjà sérieux, sans parler en phrases entières. Ce n'est pas un chiffre : c'est une zone que tu apprends à reconnaître par le souffle et par la sensation de jambes.</p>
+  <p>Le <strong>fractionné</strong> consiste à alterner des blocs plus intenses et des blocs plus faciles au cours d'une même séance. L'intérêt est pratique : tu fais du travail soutenu sans devoir tenir cette intensité pendant toute la durée.</p>
+  <div class="flow">
+    <div class="box"><b>Échauffement</b><small>8–10 min très facile</small></div><span class="arrow">→</span>
+    <div class="box"><b>Blocs rapides</b><small>2 min en Z4</small></div><span class="arrow">↔</span>
+    <div class="box"><b>Blocs lents</b><small>2 min en Z1–Z2</small></div><span class="arrow">→</span>
+    <div class="box"><b>Retour au calme</b><small>5 min</small></div>
+  </div>
+  <div class="card"><h3 style="margin-top:0">Exemple de séance, pour une personne déjà à 3 séances/semaine</h3>
+    <p>10 min d'échauffement facile · 6 × (2 min rapide + 2 min lente) · 5 min de retour au calme. Soit environ 34 minutes au total, dont 12 minutes à intensité soutenue.</p>
+    <p style="font-size:13px;color:var(--dim)">Ce n'est pas une prescription : si ton allure « rapide » te laisse sans souffle dès la première répétition, raccourcis les blocs à 1 minute. Le critère reste le test de conversation.</p>
+  </div>
+  <div class="tip warn"><strong>Fréquence :</strong> une séance avec blocs intenses par semaine suffit au début. Deux peuvent convenir plus tard, jamais deux jours de suite quand tu débutes. Une méta-analyse de 2025 rappelle que la meilleure répartition dépend du niveau : les athlètes loisirs ne répondent pas comme les compétiteurs.</div>
+</section>
+
+<section>
+  <h2>2. Cardio pendant une sèche</h2>
+  <p>Pendant une phase où tu manges moins, le cardio a un rôle simple : il augmente la dépense et te donne de la souplesse dans ton budget quotidien. Il ne remplace pas l'assiette et ne « compense » pas un repas.</p>
+  <p>L'ACSM, dans sa prise de position de 2009, résume les données ainsi : <strong>150 à 250 minutes par semaine</strong> d'activité modérée permettent une perte de poids modeste ; <strong>au-delà de 250 minutes</strong>, la perte est plus marquée dans les études observées. Le même texte précise que l'entraînement en force n'augmente pas directement la perte de poids, mais peut aider à préserver la masse maigre et à orienter la perte vers la masse grasse.</p>
+  <div class="grid2">
+    <div>
+      <h3>Ce qui aide</h3>
+      <p>Garder un volume hebdomadaire stable, mesuré en minutes. Marcher les jours sans séance. Conserver les séances de musculation : ce sont elles qui donnent au corps une raison de garder du muscle.</p>
+    </div>
+    <div>
+      <h3>Ce qui piège</h3>
+      <p>Ajouter du cardio intense alors que l'apport a déjà beaucoup baissé. Multiplier les séances « pour brûler plus ». Le résultat est souvent une fatigue qui fait diminuer les mouvements spontanés — et qui rend la sèche plus difficile à tenir.</p>
+    </div>
+  </div>
+  <div class="tip"><strong>Règle de priorité :</strong> en sèche, le cardio sert à compléter le déficit, pas à le créer seul. Si tu dois choisir entre une séance intense et une marche de 30 minutes, la marche est presque toujours le meilleur choix ce jour-là.</div>
+</section>
+
+<section>
+  <h2>3. Intégrer cardio et musculation dans la semaine</h2>
+  <p>Les deux s'entraînent, mais ils ne demandent pas la même chose. Une méta-analyse de 2012 (Wilson et al., 21 études) a montré que l'effet « d'interférence » dépend du <strong>mode, de la fréquence et de la durée</strong> du cardio : la course associée à la musculation réduisait davantage les gains de force et d'hypertrophie que le vélo, et plus le volume d'endurance était élevé, plus l'effet était marqué.</p>
+  <p>Traduction pratique : garde le cardio facile et modéré comme base, place les séances intenses les jours sans musculation lourde, et surveille le total hebdomadaire avant d'ajouter une séance.</p>
+  <h3>Schéma d'une semaine type</h3>
+  <div class="week">
+    <div class="muscu"><b>Lundi</b><span>Musculation · haut du corps</span></div>
+    <div class="cardio"><b>Mardi</b><span>Cardio Z2 · 30 min</span></div>
+    <div class="muscu"><b>Mercredi</b><span>Musculation · bas du corps</span></div>
+    <div class="rest"><b>Jeudi</b><span>Repos ou marche lente</span></div>
+    <div class="muscu"><b>Vendredi</b><span>Musculation · corps entier</span></div>
+    <div class="cardio"><b>Samedi</b><span>Cardio long Z2 · 45 min</span></div>
+    <div class="rest"><b>Dimanche</b><span>Repos complet</span></div>
+  </div>
+  <div class="legend"><span><i class="dot" style="background:#d9b46a"></i>Musculation</span><span><i class="dot" style="background:#c8ff3d"></i>Cardio facile</span><span><i class="dot" style="background:#7fb3ff"></i>Récupération</span></div>
+  <p style="font-size:13px;color:var(--dim);margin-top:14px">Ce schéma est un exemple de répartition, pas un programme obligatoire. L'ordre des jours compte moins que la présence de jours sans entraînement.</p>
+  <h3>Arbre : « trop fatigué ? »</h3>
+  <div class="card arbre">
+    <div class="question">Tu te réveilles avec une sensation de fatigue inhabituelle.</div>
+    <div class="branches">
+      <div class="branch">
+        <b>Oui · 2 signes ou plus</b>
+        <span>Sommeil court, courbatures qui persistent, motivation en baisse.</span>
+        <div class="leaf">→ Repos complet ou marche lente de 20 minutes. On ne « rattrape » pas une séance le lendemain.</div>
+        <div class="branches">
+          <div class="branch"><b>Un seul signe</b><div class="leaf">→ Garde la séance, mais raccourcis-la et reste en Z2.</div></div>
+          <div class="branch"><b>Aucun signe</b><div class="leaf">→ Garde le programme prévu.</div></div>
+        </div>
+      </div>
+      <div class="branch">
+        <b>Séance intense prévue ?</b>
+        <span>Tu avais prévu des blocs en Z4.</span>
+        <div class="leaf">→ Remplace par une séance facile de même durée. La séance non négociable, c'est l'habitude, pas l'intensité.</div>
+        <div class="branches">
+          <div class="branch"><b>Intense hier</b><div class="leaf">→ Laisse au moins un jour entre deux séances intenses.</div></div>
+          <div class="branch"><b>Cardio après muscu</b><div class="leaf">→ Place le cardio facile après la séance de force, pas avant.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>4. Mesurer sa progression cardio</h2>
+  <p>Une mesure utile doit être <strong>répétable</strong>. Trois marqueurs suffisent, et aucun ne demande de laboratoire :</p>
+  <div class="grid">
+    <div class="card"><h3 style="margin-top:0">Temps</h3><p>Minutes cumulées sur 7 jours. C'est le seul chiffre que tu contrôles vraiment chaque semaine.</p></div>
+    <div class="card"><h3 style="margin-top:0">Même effort</h3><p>À allure égale, le souffle devient plus calme avec le temps. Note la sensation, pas la performance du jour.</p></div>
+    <div class="card"><h3 style="margin-top:0">Même repère</h3><p>Tous les 4 semaines : 20 minutes à allure constante, fréquence moyenne si tu en as une, et test de conversation.</p></div>
+  </div>
+  <p>Le test de conversation est utilisé comme outil de suivi de l'intensité dans la littérature, y compris chez des personnes en réadaptation cardiaque. Il a l'avantage d'être gratuit, immédiat et compris de tous.</p>
+  <div class="tip warn"><strong>Ne compares pas :</strong> une semaine où tu as mal dormi, une séance après un repas lourd ou une sortie sous la chaleur ne sont pas comparables à une semaine type. Juge sur une moyenne de plusieurs séances, pas sur une seule séance.</div>
+</section>
+
+<section>
+  <h2>5. Outil : répartir sa semaine</h2>
+  <p>Indique ta semaine voulue. L'outil calcule le volume de cardio et te signale les combinaisons qui méritent de la prudence — sans prescrire de programme médical.</p>
+  <div class="card">
+    <div class="calc">
+      <div class="field"><label>Séances de musculation</label><select id="muscu" onchange="repartir()"><option value="2">2 par semaine</option><option value="3" selected>3 par semaine</option><option value="4">4 par semaine</option></select></div>
+      <div class="field"><label>Séances de cardio</label><select id="cardio" onchange="repartir()"><option value="1">1 par semaine</option><option value="2" selected>2 par semaine</option><option value="3">3 par semaine</option></select></div>
+      <div class="field"><label>Durée d'une séance cardio</label><select id="duree" onchange="repartir()"><option value="20">20 minutes</option><option value="30" selected>30 minutes</option><option value="45">45 minutes</option></select></div>
+      <div class="field"><label>Blocs intenses prévus</label><select id="intense" onchange="repartir()"><option value="0" selected>0</option><option value="1">1 par semaine</option><option value="2">2 par semaine</option></select></div>
+    </div>
+    <div class="bar" style="margin-top:22px"><i id="r-bar" style="width:40%;background:#c8ff3d"></i></div>
+    <p style="font-size:12px;color:var(--dim);margin:0">Cardio hebdomadaire par rapport au repère OMS de 150 min · <span id="r-pct">40 %</span></p>
+    <div class="results">
+      <div class="result"><b id="r-min">60 min</b><small>Cardio / semaine</small></div>
+      <div class="result"><b id="r-total">5</b><small>Séances au total</small></div>
+      <div class="result"><b id="r-repos">2</b><small>Jours sans séance</small></div>
+    </div>
+    <p id="r-detail" style="font-size:13px;color:var(--dim);margin-top:16px"></p>
+  </div>
+</section>
+
+<section class="cta">
+  <h2>La couche la plus avancée</h2>
+  <p class="lead">Élan Transformation reprend tout Progression et ajoute la périodisation, les plans individualisés et le suivi des plateaux : 30 leçons pour assembler cardio, musculation et récupération.</p>
+  <div class="grid">
+    <div class="card"><h3 style="margin-top:0">30 leçons</h3><p>Les trois parcours réunis, avec les outils de suivi et de décision.</p></div>
+    <div class="card"><h3 style="margin-top:0">39,90 €</h3><p>Paiement unique, aucun abonnement, aucun renouvellement.</p></div>
+    <div class="card"><h3 style="margin-top:0">Plateaux</h3><p>Des repères pour décider quand ajouter, quand alléger et quand attendre.</p></div>
+  </div>
+  <p style="margin-top:22px"><a class="btn" href="https://elan-fr.myshopify.com/products/elan-transformation-achat-unique">Continuer avec Élan Transformation — 39,90 € →</a></p>
+  <p style="font-size:12px;color:var(--dim)">Contenu pédagogique général. Aucun résultat n'est promis : les effets dépendent de ta régularité, de ton historique et de ta situation personnelle.</p>
+</section>
+
+<section>
+  <h2>Quiz — vérifie que tu as compris</h2>
+  <details><summary>1. Comment reconnaître l'allure seuil ?</summary><p>Tu peux encore répondre, mais pas tenir une conversation entière. Le souffle est nettement plus rapide qu'en Z2, sans être à fond.</p></details>
+  <details><summary>2. Que disent les données de l'ACSM sur le cardio et la perte de poids ?</summary><p>150 à 250 min/semaine donnent une perte modeste ; au-delà de 250 min, la perte est plus marquée dans les études. La musculation n'augmente pas directement la perte de poids, mais peut aider à préserver la masse maigre.</p></details>
+  <details><summary>3. Pourquoi la course peut-elle interférer davantage que le vélo ?</summary><p>La méta-analyse de Wilson et al. (2012) a observé que la course en parallèle de la musculation réduisait plus les gains de force et d'hypertrophie que le vélo, avec un effet lié à la fréquence et à la durée du cardio.</p></details>
+  <details><summary>4. Quel marqueur de progression est le plus contrôlable ?</summary><p>Les minutes de cardio cumulées sur 7 jours. Les autres marqueurs (souffle, fréquence, allure) sont utiles mais influencés par le sommeil, la chaleur et la fatigue du moment.</p></details>
+</section>
+
+<section>
+  <h2>Sources</h2>
+  <ul class="sources">
+    <li><a href="https://pubmed.ncbi.nlm.nih.gov/22002517/" target="_blank" rel="noopener">Wilson JM et al. — Concurrent training: a meta-analysis examining interference of aerobic and resistance exercises, J Strength Cond Res (2012)</a></li>
+    <li><a href="https://pubmed.ncbi.nlm.nih.gov/19127177/" target="_blank" rel="noopener">Donnelly JE et al. — ACSM Position Stand: Appropriate physical activity intervention strategies for weight loss and prevention of weight regain for adults, Med Sci Sports Exerc (2009)</a></li>
+    <li><a href="https://pubmed.ncbi.nlm.nih.gov/39888556/" target="_blank" rel="noopener">Rosenblat MA et al. — Training intensity distribution interventions, révision systématique et méta-analyse en réseau, Sports Med (2025)</a></li>
+    <li><a href="https://pubmed.ncbi.nlm.nih.gov/37820173/" target="_blank" rel="noopener">Althoff A et al. — Aerobic Exercise Prescription in Cardiac Rehabilitation Based on Heart Rate from Talk Test Stages and 6-Minute Walk Test, Arq Bras Cardiol (2023)</a></li>
+    <li><a href="https://www.who.int/publications/i/item/9789240015128" target="_blank" rel="noopener">WHO — Guidelines on physical activity and sedentary behaviour (2020)</a></li>
+  </ul>
+  <p style="font-size:12px;color:var(--dim)">Contenu pédagogique général. Ne remplace pas un avis médical. En cas de pathologie, de grossesse, de traitement ou de symptôme pendant l'effort, demande conseil à un professionnel de santé.</p>
+</section>
+
+</div>
+<nav class="backnav" style="max-width:960px;margin:22px auto 0;padding:0 22px;font-size:12px;color:#a9a49b"><a href="index.html" style="color:#d9b46a">← Catalogue des cours</a> · <a href="../../landing/index.html" style="color:#d9b46a">Présentation Élan</a></nav>
+<footer>élan · académie — module cardio · leçon 3 sur 3 · la méthode qui reste sur ton appareil</footer>
+<script>
+function repartir(){
+  const muscu=+document.getElementById('muscu').value;
+  const cardio=+document.getElementById('cardio').value;
+  const duree=+document.getElementById('duree').value;
+  const intense=+document.getElementById('intense').value;
+  const minutes=cardio*duree;
+  const total=muscu+cardio;
+  const repos=7-total;
+  const pct=Math.min(100,Math.round(minutes/150*100));
+  document.getElementById('r-min').textContent=minutes+' min';
+  document.getElementById('r-total').textContent=total;
+  document.getElementById('r-repos').textContent=repos;
+  document.getElementById('r-pct').textContent=pct+' %';
+  document.getElementById('r-bar').style.width=pct+'%';
+  let msg=cardio+' séance'+(cardio>1?'s':'')+' de '+duree+' min = '+minutes+' min de cardio sur 7 jours, avec '+muscu+' séance'+(muscu>1?'s':'')+' de musculation.';
+  if(intense>=2&&muscu>=4) msg+=' Charge élevée : place les blocs intenses les jours sans musculation et surveille la qualité du sommeil.';
+  else if(total>=6) msg+=' Semaine dense : garde au moins un jour sans entraînement pour récupérer.';
+  else if(repos>=3) msg+=' Semaine aérée : c’est un bon point de départ, ajoute du volume seulement si elle est tenue sans peine.';
+  else msg+=' Répartition lisible : garde cette structure deux semaines avant de la modifier.';
+  document.getElementById('r-detail').textContent=msg;
+}
+repartir();
+</script>
+</body>
+</html>

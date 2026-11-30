@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Élan · Nutrition de précision</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap');
+:root{--ink:#08090b;--panel:#12151b;--panel2:#0d0f13;--gold:#d9b46a;--gold2:#f6e6bd;--dim:#a9a49b;--good:#9fe08a;--warn:#ffb347;--lime:#c8ff3d}
+*{box-sizing:border-box}body{margin:0;background:var(--ink);color:#f3f1ec;font-family:'Manrope',Arial,sans-serif;line-height:1.65}
+a{color:var(--gold)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px 100px}
+header.top{padding:64px 22px 56px;background:linear-gradient(180deg,#15120f,var(--ink));border-bottom:1px solid rgba(217,180,106,.35)}
+header.top .wrap{padding-bottom:0}
+.crumb{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+h1{font-family:'Cinzel',Georgia,serif;font-size:clamp(32px,5vw,58px);line-height:1.1;margin:18px 0 12px;color:var(--gold2)}
+.sub{color:#d0cdc7;max-width:700px;font-size:17px;margin:0 0 22px}
+.meta{display:flex;gap:10px;flex-wrap:wrap}.chip{border:1px solid rgba(217,180,106,.45);padding:6px 12px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold2)}
+.chip.hot{color:var(--lime);border-color:rgba(200,255,61,.5)}
+section{padding:54px 0;border-bottom:1px solid rgba(217,180,106,.16)}
+h2{font-family:'Cinzel',Georgia,serif;font-size:clamp(25px,3.2vw,36px);color:var(--gold2);margin:0 0 6px}
+h3{font-family:'Cinzel',Georgia,serif;font-size:20px;color:#f7ecd4;margin:28px 0 10px}
+p{color:#d3d1cd}.lead{font-size:17px;color:#e5e2dc}
+.card{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid rgba(217,180,106,.28);border-radius:4px;padding:26px;margin:22px 0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center}
+.kpi{text-align:center;border-top:2px solid var(--gold)}.kpi b{font-family:'Cinzel',Georgia,serif;font-size:34px;color:var(--gold2);display:block}.kpi span{font-size:12px;color:var(--dim);text-transform:uppercase;letter-spacing:.14em}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;margin-top:14px;color:var(--dim)}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.bar{height:16px;background:#22262e;border-radius:10px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%}
+.flow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;margin:24px 0}.flow .box{border:1px solid rgba(217,180,106,.5);padding:16px 20px;text-align:center;min-width:150px;background:#101319}.flow .box b{display:block;font-family:'Cinzel',Georgia,serif;color:var(--gold2);font-size:20px}.flow .box small{color:var(--dim)}.flow .arrow{color:var(--gold);font-size:26px}
+.formula{background:#0a0c10;border:1px dashed rgba(217,180,106,.55);padding:20px;text-align:center;font-family:Georgia,serif;font-size:clamp(17px,2.5vw,24px);color:var(--gold2);margin:18px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:16px 0}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.08)}th{color:var(--gold);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.calc{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.field label{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
+input,select{width:100%;padding:12px 14px;background:#0b0d11;color:#fff;border:1px solid rgba(217,180,106,.4);border-radius:3px;font-size:15px}
+button{background:linear-gradient(135deg,#f3d99b,#c9963c);color:#1a1206;border:0;padding:14px 24px;font-weight:700;cursor:pointer;border-radius:3px}
+.results{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}.results.four{grid-template-columns:repeat(4,1fr)}.result{text-align:center;padding:18px 10px;background:#0b0d11;border-top:2px solid var(--gold)}.result b{font-family:'Cinzel',Georgia,serif;font-size:27px;color:var(--gold2);display:block}.result small{color:var(--dim);font-size:11px;text-transform:uppercase;letter-spacing:.1em}
+.tip{border-left:3px solid var(--gold);padding:12px 18px;background:rgba(217,180,106,.07);margin:18px 0}.warn{border-left-color:var(--warn);background:rgba(255,179,71,.07)}
+ol.steps{padding-left:22px}ol.steps li{padding:8px 0;color:#d3d1cd}
+details{background:#0e1116;border:1px solid rgba(217,180,106,.25);padding:14px 18px;margin:12px 0;border-radius:3px}summary{cursor:pointer;color:var(--gold2);font-weight:600}details p{margin:10px 0 0;font-size:14px}
+.sources li{margin:8px 0;font-size:13px;color:#bfbcb6}
+footer{padding:36px 22px;color:var(--dim);font-size:12px;text-align:center;border-top:1px solid rgba(217,180,106,.2)}
+@media(max-width:780px){.grid,.grid2,.results,.results.four,.calc{grid-template-columns:1fr}.flow .arrow{transform:rotate(90deg)}}
+/* --- cours de précision : blocs éditoriaux --- */
+.sommaire{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:22px}
+.sommaire a{display:flex;gap:14px;align-items:baseline;padding:12px 16px;background:#0e1116;border:1px solid rgba(217,180,106,.25);border-radius:3px;text-decoration:none;color:#e5e2dc;font-size:14px}
+.sommaire a b{color:var(--gold);font-family:'Cinzel',Georgia,serif;flex:none}
+.sommaire a:hover,.sommaire a:focus-visible{border-color:var(--lime);background:rgba(200,255,61,.05);outline:none}
+.cta{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;background:linear-gradient(120deg,rgba(217,180,106,.14),rgba(200,255,61,.05));border:1px solid rgba(217,180,106,.5);border-radius:4px;padding:26px 28px;margin:30px 0 0}
+.cta h3{margin:0 0 6px;font-size:22px}.cta p{margin:0;max-width:560px;font-size:14px;color:#d0cdc7}
+.cta a.btn{flex:none;text-decoration:none;background:linear-gradient(135deg,#f3d99b,#c9963c);color:#1a1206;border-radius:3px;padding:14px 22px;font-weight:700;font-size:14px}
+.check{list-style:none;padding:0;margin:14px 0}.check li{position:relative;padding:9px 0 9px 32px;border-bottom:1px solid rgba(255,255,255,.06);font-size:14px;color:#d3d1cd}
+.check li:before{content:'✓';position:absolute;left:0;color:var(--lime);font-weight:700}
+.chart{width:100%;height:auto;display:block}.note{font-size:12px;color:var(--dim)}
+@media(max-width:780px){.sommaire{grid-template-columns:1fr}.cta{align-items:flex-start}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="crumb">Académie · Parcours Transformation · Cours avancé · 5 chapitres</div>
+  <h1>Nutrition de précision</h1>
+  <p class="sub">Apprendre à lire ses propres variations plutôt qu'à suivre un chiffre : déficit tenable, densité énergétique, plateaux, sommeil et maintien.</p>
+  <div class="meta"><span class="chip hot">Forfait Transformation · achat unique</span><span class="chip">~40 min</span><span class="chip">5 chapitres</span><span class="chip">Texte + simulateur</span></div>
+</div></header>
+
+<div class="wrap">
+
+<div class="cta">
+  <div><h3>Arrêter de subir la balance, commencer à lire la tendance</h3><p>Cinq chapitres pour construire une méthode d'observation : un déficit que tu peux tenir, des repères pour la faim et le sommeil, et une procédure d'ajustement quand la courbe s'aplatit. Pas de résultat promis, pas d'allégation de santé.</p></div>
+  <a class="btn" href="https://elan-fr.myshopify.com/products/elan-transformation-achat-unique" target="_blank" rel="noopener">Accéder au cours Transformation</a>
+</div>
+
+<section id="sommaire">
+  <h2>Sommaire</h2>
+  <p class="lead">Le cours se lit dans l'ordre : chaque chapitre prépare le suivant.</p>
+  <nav class="sommaire" aria-label="Sommaire du cours">
+    <a href="#ch1"><b>01</b><span>Déficit calorique sans famine</span></a>
+    <a href="#ch2"><b>02</b><span>Densité énergétique et satiété</span></a>
+    <a href="#ch3"><b>03</b><span>Plateaux et ajustements</span></a>
+    <a href="#ch4"><b>04</b><span>Gérer la faim et le sommeil</span></a>
+    <a href="#ch5"><b>05</b><span>Maintenir après la sèche</span></a>
+  </nav>
+</section>
+
+<section id="objectifs">
+  <h2>Ce que tu sauras faire</h2>
+  <div class="grid">
+    <div class="card kpi"><b>01</b><span>Choisir un déficit tenable</span></div>
+    <div class="card kpi"><b>02</b><span>Augmenter le volume sans calories</span></div>
+    <div class="card kpi"><b>03</b><span>Diagnostiquer un plateau</span></div>
+    <div class="card kpi"><b>04</b><span>Lire une moyenne 7 jours</span></div>
+  </div>
+</section>
+
+<section id="ch1">
+  <h2>1. Déficit calorique sans famine</h2>
+  <p class="lead">Un déficit trop grand ne « va pas plus vite » : il rend l'habitude difficile à tenir et réduit la place disponible pour les protéines et l'entraînement.</p>
+  <p>Le principe est simple : apport &lt; dépense. La difficulté est ailleurs — dans la <strong>durée</strong>. Une revue de la littérature sur le maintien de la masse sans graisse pendant la perte de poids souligne l'intérêt d'une perte progressive et d'un apport protéique suffisant.</p>
+  <h3>Trois niveaux de déficit</h3>
+  <div class="card">
+    <div class="bar"><i style="width:12%;background:#c8ff3d"></i></div><p style="margin:0 0 14px;font-size:13px"><strong>Doux · ~10–15 %</strong> — faim généralement gérable, rythme lent, plus de marge pour bouger et récupérer.</p>
+    <div class="bar"><i style="width:22%;background:#ffb347"></i></div><p style="margin:0 0 14px;font-size:13px"><strong>Marqué · ~20–25 %</strong> — faim plus fréquente, attention à la récupération et aux protéines.</p>
+    <div class="bar"><i style="width:40%;background:#ff8b6b"></i></div><p style="margin:0;font-size:13px"><strong>Sévère · ≥ 30 %</strong> — peu de marge pour l'entraînement, risque d'abandon et de reprise.</p>
+    <p class="note">Largeur des barres proportionnelle à l'ordre de grandeur du déficit ; illustration pédagogique, pas un seuil médical.</p>
+  </div>
+  <div class="flow">
+    <div class="box"><b>MB</b><small>formule de Mifflin</small></div><span class="arrow">× →</span>
+    <div class="box"><b>PAL</b><small>activité réelle</small></div><span class="arrow">= →</span>
+    <div class="box"><b>TDEE</b><small>dépense estimée</small></div><span class="arrow">− →</span>
+    <div class="box"><b>Déficit</b><small>10 à 15 %</small></div>
+  </div>
+  <div class="formula">Cible = TDEE × (1 − taux de déficit)<br><small style="font-family:Manrope,Arial;font-size:14px;color:#a9a49b">MB = (10 × kg) + (6,25 × cm) − (5 × âge) + s · s = +5 homme, −161 femme</small></div>
+  <h3>Repères chiffrés pour 2 400 kcal de dépense</h3>
+  <table><thead><tr><th>Taux</th><th>Cible (kcal/j)</th><th>Déficit (kcal/j)</th><th>Commentaire</th></tr></thead><tbody>
+    <tr><td>10 %</td><td>2 160</td><td>240</td><td>Point de départ prudent</td></tr>
+    <tr><td>15 %</td><td>2 040</td><td>360</td><td>Compromis fréquent</td></tr>
+    <tr><td>20 %</td><td>1 920</td><td>480</td><td>À surveiller selon la faim</td></tr>
+    <tr><td>30 %</td><td>1 680</td><td>720</td><td>Peu de marge, à éviter sur la durée</td></tr>
+  </tbody></table>
+  <h3>Outil — simulateur de déficit doux</h3>
+  <p>Choisis tes chiffres et un taux modéré. Tu obtiens une cible et une projection arithmétique : celle-ci sert à <strong>comparer des scénarios</strong>, pas à prédire ton poids.</p>
+  <div class="card">
+    <div class="calc">
+      <div class="field"><label>Sexe (pour la formule)</label><select id="sexe"><option value="f">Femme (−161)</option><option value="m">Homme (+5)</option></select></div>
+      <div class="field"><label>Âge</label><input id="age" type="number" value="32" min="15" max="100"></div>
+      <div class="field"><label>Poids (kg)</label><input id="poids" type="number" step="0.1" value="76" min="30" max="250"></div>
+      <div class="field"><label>Taille (cm)</label><input id="taille" type="number" value="178" min="130" max="220"></div>
+    </div>
+    <div class="calc" style="margin-top:14px">
+      <div class="field"><label>Activité</label><select id="pal">
+        <option value="1.45">Sédentaire · 1,45</option><option value="1.6">Peu actif · 1,60</option>
+        <option value="1.85" selected>Modérément actif · 1,85</option><option value="2.1">Très actif · 2,10</option>
+      </select></div>
+      <div class="field"><label>Taux de déficit</label><select id="deficit">
+        <option value="5">5 % · très doux</option><option value="10" selected>10 % · doux</option>
+        <option value="15">15 % · modéré</option><option value="20">20 % · marqué</option>
+      </select></div>
+    </div>
+    <div style="margin-top:20px"><button onclick="simuler()">Simuler mon déficit</button></div>
+    <div class="results four">
+      <div class="result"><b id="r-mb">—</b><small>Métabolisme de base</small></div>
+      <div class="result"><b id="r-tdee">—</b><small>Dépense estimée</small></div>
+      <div class="result"><b id="r-cible">—</b><small>Cible quotidienne</small></div>
+      <div class="result"><b id="r-proj">—</b><small>Projection 8 sem.</small></div>
+    </div>
+    <p id="detail" class="note" style="margin-top:16px"></p>
+  </div>
+  <div class="tip warn"><strong>Honnêteté sur le chiffre :</strong> la projection utilise l'approximation de 7 700 kcal par kg de masse corporelle. Elle ignore l'adaptation métabolique, les variations d'eau, de sel et d'activité. Ce n'est ni une prévision ni une promesse.</div>
+  <p class="note">Sources : <a href="https://pubmed.ncbi.nlm.nih.gov/16526835/" target="_blank" rel="noopener">Stiegler &amp; Cunliffe (2006), PMID 16526835</a> ; <a href="https://pubmed.ncbi.nlm.nih.gov/2305711/" target="_blank" rel="noopener">Mifflin et al. (1990), PMID 2305711</a>.</p>
+</section>
+
+<section id="ch2">
+  <h2>2. Densité énergétique et satiété</h2>
+  <p class="lead">À calories égales, deux assiettes peuvent avoir des volumes très différents — et ne pas procurer la même sensation de repas.</p>
+  <p>La <strong>densité énergétique</strong>, c'est le nombre de calories pour 100 g d'aliment. Les aliments riches en eau et en fibres (légumes, fruits, légumineuses) en sont peu denses ; les matières grasses et les produits secs en sont très denses. C'est l'une des raisons pour lesquelles « manger moins » ne veut pas forcément dire « manger moins volumineux ».</p>
+  <h3>Pour 300 kcal, combien de grammes ?</h3>
+  <div class="card">
+    <div class="bar"><i style="width:100%;background:#9fe08a"></i></div><p style="margin:0 0 10px;font-size:13px">Légumes ~30 kcal/100 g · <strong>~1 000 g</strong></p>
+    <div class="bar"><i style="width:50%;background:#c8ff3d"></i></div><p style="margin:0 0 10px;font-size:13px">Fruits ~60 kcal/100 g · <strong>~500 g</strong></p>
+    <div class="bar"><i style="width:25%;background:#d9b46a"></i></div><p style="margin:0 0 10px;font-size:13px">Légumineuses cuites ~120 kcal/100 g · <strong>~250 g</strong></p>
+    <div class="bar"><i style="width:11.5%;background:#f6e6bd"></i></div><p style="margin:0 0 10px;font-size:13px">Pain ~260 kcal/100 g · <strong>~115 g</strong></p>
+    <div class="bar"><i style="width:7.5%;background:#ffb347"></i></div><p style="margin:0 0 10px;font-size:13px">Fromage ~400 kcal/100 g · <strong>~75 g</strong></p>
+    <div class="bar"><i style="width:3.3%;background:#ff8b6b"></i></div><p style="margin:0;font-size:13px">Huile ~900 kcal/100 g · <strong>~33 g</strong></p>
+    <p class="note">Volumes calculés pour 300 kcal. Valeurs indicatives : reporte-toi toujours à l'étiquette réelle du produit.</p>
+  </div>
+  <div class="tip"><strong>Règle d'or :</strong> avant de retirer des calories, cherche du volume. Une grande salade, un légume cuit ou une soupe peuvent transformer la même cible énergétique en un repas nettement plus consistant.</div>
+  <h3>Quatre leviers de satiété</h3>
+  <table><thead><tr><th>Levier</th><th>Pourquoi il aide</th><th>Application concrète</th></tr></thead><tbody>
+    <tr><td>Fibres</td><td>Volume et digestion plus lente</td><td>Légumes, légumineuses, céréales complètes</td></tr>
+    <tr><td>Protéines</td><td>Part de l'apport fréquemment associée à la satiété</td><td>Une source à chaque repas</td></tr>
+    <tr><td>Eau des aliments</td><td>Densité énergétique plus basse</td><td>Soupes, fruits, légumes cuits</td></tr>
+    <tr><td>Sommeil</td><td>La privation de sommeil est liée à une faim accrue dans les études</td><td>Horaires réguliers, nuit suffisante</td></tr>
+  </tbody></table>
+  <p class="note">Sources : <a href="https://en.wikipedia.org/wiki/Satiety" target="_blank" rel="noopener">Satiety — Wikipedia</a> ; <a href="https://en.wikipedia.org/wiki/Dietary_fiber" target="_blank" rel="noopener">Dietary fiber — Wikipedia</a> ; <a href="https://pubmed.ncbi.nlm.nih.gov/15583226/" target="_blank" rel="noopener">Spiegel et al. (2004), PMID 15583226</a>.</p>
+</section>
+
+<section id="ch3">
+  <h2>3. Plateaux et ajustements</h2>
+  <p class="lead">Un plateau est souvent un problème de lecture avant d'être un problème de volonté.</p>
+  <h3>Arbre de décision — « pourquoi je stagne ? »</h3>
+  <div class="card">
+    <svg class="chart" viewBox="0 0 900 330" role="img" aria-label="Arbre de décision en quatre branches pour diagnostiquer une stagnation : apport réel, moyenne sur sept jours, sommeil et stress, activité et adaptation" style="width:100%;height:auto">
+      <g stroke="#d9b46a" stroke-width="2" opacity=".7" fill="none">
+        <line x1="450" y1="62" x2="112" y2="95"/><line x1="450" y1="62" x2="337" y2="95"/>
+        <line x1="450" y1="62" x2="562" y2="95"/><line x1="450" y1="62" x2="787" y2="95"/>
+        <line x1="112" y1="155" x2="112" y2="215"/><line x1="337" y1="155" x2="337" y2="215"/>
+        <line x1="562" y1="155" x2="562" y2="215"/><line x1="787" y1="155" x2="787" y2="215"/>
+        <line x1="112" y1="215" x2="787" y2="215"/><line x1="450" y1="215" x2="450" y2="245"/>
+      </g>
+      <g stroke="#d9b46a" stroke-width="1.5" opacity=".8">
+        <rect x="280" y="10" width="340" height="52" rx="4" fill="#1b1a16"/>
+        <rect x="10" y="95" width="205" height="60" rx="3" fill="#101319"/>
+        <rect x="235" y="95" width="205" height="60" rx="3" fill="#101319"/>
+        <rect x="460" y="95" width="205" height="60" rx="3" fill="#101319"/>
+        <rect x="685" y="95" width="205" height="60" rx="3" fill="#101319"/>
+        <rect x="250" y="245" width="400" height="60" rx="4" fill="#151b12"/>
+      </g>
+      <g font-family="Manrope,Arial" text-anchor="middle">
+        <text x="450" y="43" font-size="18" fill="#f6e6bd">Poids stable depuis ≥ 3 semaines</text>
+        <text x="112" y="120" font-size="15" fill="#f6e6bd">1. Apport réel</text><text x="112" y="142" font-size="12" fill="#a9a49b">portions, huile, boissons</text>
+        <text x="337" y="120" font-size="15" fill="#f6e6bd">2. Moyenne 7 j</text><text x="337" y="142" font-size="12" fill="#a9a49b">le jour isolé = bruit</text>
+        <text x="562" y="120" font-size="15" fill="#f6e6bd">3. Sommeil / stress</text><text x="562" y="142" font-size="12" fill="#a9a49b">faim et rétention d'eau</text>
+        <text x="787" y="120" font-size="15" fill="#f6e6bd">4. Activité / adaptation</text><text x="787" y="142" font-size="12" fill="#a9a49b">pas quotidiens, PAL, MB</text>
+        <text x="450" y="272" font-size="17" fill="#c8ff3d">Une seule variable</text>
+        <text x="450" y="294" font-size="13" fill="#a9a49b">puis observer encore 14 jours</text>
+      </g>
+    </svg>
+  </div>
+  <h3>La courbe qui ment le moins : moyenne mobile 7 jours</h3>
+  <p>Une pesée quotidienne oscille avec l'eau, les repas, le sel et le sommeil. La moyenne mobile sur 7 jours lisse ce bruit et rend la tendance lisible.</p>
+  <div class="card">
+    <svg class="chart" viewBox="0 0 900 250" role="img" aria-label="Courbe de poids quotidien bruitée et courbe lissée de sa moyenne mobile sur sept jours montrant une tendance à la baisse" style="width:100%;height:auto">
+      <g stroke="rgba(217,180,106,.2)" stroke-width="1">
+        <line x1="70" y1="44" x2="870" y2="44"/><line x1="70" y1="116" x2="870" y2="116"/><line x1="70" y1="188" x2="870" y2="188"/>
+      </g>
+      <g stroke="#d9b46a" stroke-width="1.5"><line x1="70" y1="20" x2="70" y2="210"/><line x1="70" y1="210" x2="870" y2="210"/></g>
+      <g font-family="Manrope,Arial" font-size="12" fill="#a9a49b" text-anchor="end">
+        <text x="62" y="48">76,5</text><text x="62" y="120">75,5</text><text x="62" y="192">74,5</text>
+      </g>
+      <polyline fill="none" stroke="#d9b46a" stroke-width="1.5" opacity=".6" points="70.0,66.0 99.3,44.4 128.5,73.2 157.8,80.4 187.0,51.6 216.3,87.6 245.6,94.8 274.8,58.8 304.1,102.0 333.3,109.2 362.6,87.6 391.9,116.4 421.1,123.6 450.4,94.8 479.6,138.0 508.9,145.2 538.1,116.4 567.4,152.4 596.7,159.6 625.9,130.8 655.2,166.8 684.4,174.0 713.7,145.2 743.0,181.2 772.2,188.4 801.5,159.6 830.7,195.6 860.0,202.8"/>
+      <polyline fill="none" stroke="#c8ff3d" stroke-width="3.5" stroke-linejoin="round" points="70.0,66.0 99.3,55.2 128.5,61.2 157.8,66.0 187.0,63.1 216.3,67.2 245.6,71.1 274.8,70.1 304.1,78.3 333.3,83.5 362.6,84.5 391.9,93.8 421.1,98.9 450.4,98.9 479.6,110.2 508.9,116.4 538.1,117.4 567.4,126.7 596.7,132.9 625.9,133.9 655.2,144.2 684.4,149.3 713.7,149.3 743.0,158.6 772.2,163.7 801.5,163.7 830.7,173.0 860.0,178.1"/>
+      <g font-family="Manrope,Arial" font-size="12" fill="#a9a49b" text-anchor="middle">
+        <text x="70" y="235">J1</text><text x="465" y="235">J14</text><text x="860" y="235">J28</text>
+      </g>
+    </svg>
+    <div class="legend"><span><i class="dot" style="background:#d9b46a"></i>Pesée quotidienne (bruit)</span><span><i class="dot" style="background:#c8ff3d"></i>Moyenne mobile 7 jours (tendance)</span></div>
+  </div>
+  <h3>Procédure d'ajustement</h3>
+  <ol class="steps">
+    <li>Confirme la stagnation sur <strong>au moins 3 semaines</strong> de moyenne 7 jours.</li>
+    <li>Vérifie d'abord les variables de mesure : même heure, même balance, même conditions.</li>
+    <li>Reprends les quatre branches de l'arbre ci-dessus, une par une.</li>
+    <li>Ne change <strong>qu'une seule variable</strong> : 100 à 200 kcal/jour, ou 2 000 pas/jour, ou une heure de sommeil.</li>
+    <li>Observe encore <strong>14 jours</strong> avant de conclure.</li>
+  </ol>
+  <div class="tip"><strong>À retenir :</strong> une adaptation métabolique est réelle, mais elle ne suffit pas à expliquer toutes les stagnations. Commence toujours par ce qui est mesurable.</div>
+  <p class="note">Sources : <a href="https://pubmed.ncbi.nlm.nih.gov/16280423/" target="_blank" rel="noopener">Johnstone et al. (2005), PMID 16280423</a> ; <a href="https://pubmed.ncbi.nlm.nih.gov/37100994/" target="_blank" rel="noopener">Speakman et al. (2023), PMID 37100994</a> ; <a href="https://en.wikipedia.org/wiki/Starvation_response" target="_blank" rel="noopener">Starvation response — Wikipedia</a>.</p>
+</section>
+
+<section id="ch4">
+  <h2>4. Gérer la faim et le sommeil</h2>
+  <p class="lead">La faim n'est pas un manque de discipline : c'est un signal biologique que ton organisme peut rendre plus ou moins fort.</p>
+  <p>La leptine et la ghréline participent à la régulation de l'appétit. Dans une étude sur de jeunes hommes, une privation de sommeil a été associée à une baisse de leptine, une hausse de ghréline et une augmentation de la faim. Cela ne signifie pas qu'une mauvaise nuit « annule » quoi que ce soit : cela veut dire que le sommeil fait partie du système que tu observes.</p>
+  <h3>Tableau des leviers</h3>
+  <table><thead><tr><th>Levier</th><th>Effet attendu</th><th>Délai d'observation</th></tr></thead><tbody>
+    <tr><td>Protéines à chaque repas</td><td>Satiété plus durable</td><td>Quelques jours</td></tr>
+    <tr><td>Fibres et volume des repas</td><td>Repas plus consistant à calories égales</td><td>Quelques jours</td></tr>
+    <tr><td>Heures de coucher régulières</td><td>Moins de variation de la faim</td><td>1 à 2 semaines</td></tr>
+    <tr><td>Hydratation répartie</td><td>Évite de confondre soif et faim</td><td>Immédiat</td></tr>
+    <tr><td>Déficit ramené à 10 %</td><td>Moins de faim, rythme plus lent</td><td>2 à 3 semaines</td></tr>
+  </tbody></table>
+  <div class="grid2">
+    <div>
+      <h3>Ce qui est dans tes mains</h3>
+      <p>Un horaire de repas stable, une source de protéines au petit-déjeuner, des légumes en entrée, une bouteille d'eau sur le bureau et une heure de coucher répétable. Ce sont des décisions, pas des talents.</p>
+    </div>
+    <div>
+      <h3>Ce qui mérite de l'aide</h3>
+      <p>Une faim permanente, des pulsions alimentaires, un sentiment de perte de contrôle ou une restriction qui devient anxiogène : ces signes ne se règlent pas avec un tableur. Parle-en à un professionnel de santé.</p>
+    </div>
+  </div>
+  <div class="tip warn"><strong>Disclaimer :</strong> ce cours ne traite pas les troubles du comportement alimentaire et ne propose pas de stratégie de restriction destinée à une personne à risque.</div>
+  <p class="note">Sources : <a href="https://pubmed.ncbi.nlm.nih.gov/15583226/" target="_blank" rel="noopener">Spiegel et al. (2004), PMID 15583226</a> ; <a href="https://en.wikipedia.org/wiki/Satiety" target="_blank" rel="noopener">Satiety — Wikipedia</a> ; <a href="https://en.wikipedia.org/wiki/Sleep" target="_blank" rel="noopener">Sleep — Wikipedia</a>.</p>
+</section>
+
+<section id="ch5">
+  <h2>5. Maintenir après la sèche</h2>
+  <p class="lead">La fin d'une phase de perte n'est pas la fin du travail : c'est le moment où les habitudes doivent survivre à l'absence d'objectif chiffré.</p>
+  <p>Pendant une perte, la dépense totale baisse mécaniquement : moins de masse corporelle, moins de mouvement spontané, et une adaptation métabolique possible. Revenir brutalement à l'ancien apport recrée donc les conditions qui ont fait prendre du poids.</p>
+  <h3>La remontée progressive</h3>
+  <ol class="steps">
+    <li><strong>Garde la même mesure</strong> : moyenne de poids sur 7 jours, toutes les semaines.</li>
+    <li><strong>Ajoute peu</strong> : environ 100 à 150 kcal/jour par semaine, en priorité autour de l'entraînement.</li>
+    <li><strong>Surveille la tendance sur 2 semaines</strong>, pas sur 2 jours.</li>
+    <li><strong>Fixe une fourchette, pas un chiffre</strong> : une plage de poids tolérée est plus vivable qu'une ligne unique.</li>
+    <li><strong>Reprends l'activité que tu avais réduite</strong> : pas quotidiens, déplacements, séances.</li>
+    <li><strong>Garde les protéines et les fibres</strong> : ce sont elles qui rendent le maintien confortable.</li>
+  </ol>
+  <div class="card"><h3 style="margin-top:0">Exemple chiffré</h3>
+    <p>Tu es à 1 900 kcal/jour en fin de phase. Remontée : 2 000 la semaine suivante, 2 100 la suivante, puis stabilisation. À chaque étape, tu regardes si la moyenne 7 jours se déplace de plus de 0,5 % sur deux semaines avant de continuer.</p>
+  </div>
+  <div class="tip"><strong>Check-list du maintien :</strong> je connais ma moyenne 7 jours · j'ai une fourchette de poids · j'ai réintroduit mes pas quotidiens · j'ai gardé mes protéines · j'ai une règle d'ajustement écrite.</div>
+  <p class="note">Sources : <a href="https://pubmed.ncbi.nlm.nih.gov/16526835/" target="_blank" rel="noopener">Stiegler &amp; Cunliffe (2006), PMID 16526835</a> ; <a href="https://pubmed.ncbi.nlm.nih.gov/19698803/" target="_blank" rel="noopener">Manini (2010), PMID 19698803</a> ; <a href="https://pubmed.ncbi.nlm.nih.gov/24300125/" target="_blank" rel="noopener">McMurray et al. (2014), PMID 24300125</a>.</p>
+</section>
+
+<section id="checklist">
+  <h2>Check-list finale du cours</h2>
+  <ul class="check">
+    <li>Je sais pourquoi un déficit doux est plus facile à tenir qu'un déficit sévère.</li>
+    <li>Je peux calculer une cible à partir de mon TDEE estimé.</li>
+    <li>Je regarde une moyenne 7 jours plutôt qu'une pesée isolée.</li>
+    <li>Je sais augmenter le volume d'un repas sans augmenter son énergie.</li>
+    <li>Je connais les quatre branches de mon arbre de diagnostic.</li>
+    <li>Je n'ajuste qu'une variable à la fois, puis j'observe 14 jours.</li>
+    <li>Je traite le sommeil comme une variable de mon système.</li>
+    <li>Je sais remonter progressivement mon apport après une phase de perte.</li>
+  </ul>
+</section>
+
+<section id="quiz">
+  <h2>Quiz — vérifie que tu as compris</h2>
+  <p class="lead">Réponds d'abord, puis ouvre la réponse.</p>
+  <details><summary>1. Pourquoi une projection de perte sur 8 semaines doit-elle être présentée comme approximative ?</summary><p>Parce qu'elle suppose un déficit constant et 7 700 kcal par kg. Or la dépense s'adapte, le poids varie avec l'eau et le sel, et l'activité spontanée change.</p></details>
+  <details><summary>2. Comment obtenir plus de volume à calories égales ?</summary><p>En augmentant la part des aliments peu denses en énergie : légumes, fruits, soupes, légumineuses, et en gardant une source de protéines.</p></details>
+  <details><summary>3. Ta moyenne 7 jours est plate depuis 3 semaines. Quelle est la première chose à vérifier ?</summary><p>Les conditions de mesure et l'apport réel (portions, huile, boissons), avant d'invoquer une adaptation métabolique. Puis le sommeil, l'activité et enfin seulement un ajustement d'une variable.</p></details>
+  <details><summary>4. Pourquoi remonter l'apport progressivement plutôt que d'un coup ?</summary><p>La dépense a baissé pendant la perte. Un retour brutal à l'ancien apport recrée le déséquilibre initial ; une remontée par petites étapes permet d'observer la tendance et de s'arrêter à temps.</p></details>
+</section>
+
+<section id="sources">
+  <h2>Sources</h2>
+  <ul class="sources">
+    <li><a href="https://pubmed.ncbi.nlm.nih.gov/2305711/" target="_blank" rel="noopener">Mifflin et al. (1990) — équation de dépense au repos, PMID 2305711</a></li>
+    <li><a href="https://pubmed.ncbi.nlm.nih.gov/15883556/" target="_blank" rel="noopener">Frankenfield et al. (2005) — comparaison des équations, PMID 15883556</a></li>
+    <li><a href="https://pubmed.ncbi.nlm.nih.gov/16280423/" target="_blank" rel="noopener">Johnstone et al. (2005) — variabilité du métabolisme de base, PMID 16280423</a></li>
+    <li><a href="https://pubmed.ncbi.nlm.nih.gov/16526835/" target="_blank" rel="noopener">Stiegler &amp; Cunliffe (2006) — masse sans graisse et métabolisme au repos pendant la perte de poids, PMID 16526835</a></li>
+    <li><a href="https://pubmed.ncbi.nlm.nih.gov/37100994/" target="_blank" rel="noopener">Speakman et al. (2023) — évolution de la dépense énergétique totale, PMID 37100994</a></li>
+    <li><a href="https://pubmed.ncbi.nlm.nih.gov/19698803/" target="_blank" rel="noopener">Manini (2010) — dépense énergétique et vieillissement, PMID 19698803</a></li>
+    <li><a href="https://pubmed.ncbi.nlm.nih.gov/24300125/" target="_blank" rel="noopener">McMurray et al. (2014) — variabilité du métabolisme de repos chez l'adulte, PMID 24300125</a></li>
+    <li><a href="https://pubmed.ncbi.nlm.nih.gov/15583226/" target="_blank" rel="noopener">Spiegel et al. (2004) — privation de sommeil, leptine, ghréline et faim, PMID 15583226</a></li>
+    <li><a href="https://pubmed.ncbi.nlm.nih.gov/22150425/" target="_blank" rel="noopener">Moore et al. (2011) — protéines et masse maigre, PMID 22150425</a></li>
+    <li><a href="https://www.fao.org/docrep/007/y5686e/y5686e04.htm" target="_blank" rel="noopener">FAO / WHO / UNU — Human energy requirements (2004)</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/Basal_metabolic_rate" target="_blank" rel="noopener">Basal metabolic rate — formules, variabilité et adaptation</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/Starvation_response" target="_blank" rel="noopener">Starvation response — réponses adaptatives à la restriction énergétique</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/Satiety" target="_blank" rel="noopener">Satiety — facteurs de satiété</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/Dietary_fiber" target="_blank" rel="noopener">Dietary fiber — fibres et densité énergétique</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/Sleep" target="_blank" rel="noopener">Sleep — fonction et régulation du sommeil</a></li>
+  </ul>
+  <div class="tip warn"><strong>Disclaimer médical :</strong> ce contenu est pédagogique et général. Il ne constitue ni un avis médical, ni un diagnostic, ni un programme de perte de poids prescrit. Les simulateurs donnent des estimations arithmétiques qui ne tiennent pas compte de ton état de santé. En cas de pathologie, de grossesse, d'antécédent de trouble alimentaire ou de traitement, consulte un professionnel de santé avant toute modification de ton alimentation.</div>
+  <div class="cta">
+    <div><h3>Besoin des bases avant la précision ?</h3><p>Le cours « Nutrition : le cours complet » couvre les fondations : étiquettes, assiette, macronutriments et hydratation. Achat unique, sans abonnement.</p></div>
+    <a class="btn" href="https://elan-fr.myshopify.com/products/elan-progression-achat-unique" target="_blank" rel="noopener">Voir le cours Progression</a>
+  </div>
+</section>
+
+</div>
+<nav class="backnav" style="max-width:960px;margin:22px auto 0;padding:0 22px;font-size:12px;color:#a9a49b"><a href="index.html" style="color:#d9b46a">← Catalogue des cours</a> · <a href="../../landing/index.html" style="color:#d9b46a">Présentation Élan</a></nav>
+<footer>élan · académie — cours de précision sur 5 chapitres · la méthode qui reste sur ton appareil</footer>
+<script>
+function simuler(){
+  const sexe=document.getElementById('sexe').value;
+  const age=+document.getElementById('age').value;
+  const poids=+document.getElementById('poids').value;
+  const taille=+document.getElementById('taille').value;
+  const pal=+document.getElementById('pal').value;
+  const pct=+document.getElementById('deficit').value;
+  if(!age||!poids||!taille){document.getElementById('detail').textContent='Renseigne âge, poids et taille.';return;}
+  const s=sexe==='m'?5:-161;
+  const mb=Math.round(10*poids+6.25*taille-5*age+s);
+  const tdee=Math.round(mb*pal);
+  const cible=Math.round(tdee*(1-pct/100));
+  const def=tdee-cible;
+  const kg=((def*56)/7700).toFixed(1);
+  document.getElementById('r-mb').textContent=mb+' kcal';
+  document.getElementById('r-tdee').textContent=tdee+' kcal';
+  document.getElementById('r-cible').textContent=cible+' kcal';
+  document.getElementById('r-proj').textContent='~'+kg+' kg';
+  document.getElementById('detail').textContent='MB = ('+poids+' × 10) + ('+taille+' × 6,25) − ('+age+' × 5) '+(sexe==='m'?'+ 5':'− 161')+' = '+mb+' kcal. TDEE = '+mb+' × '+pal+' = '+tdee+' kcal. Cible = TDEE − '+pct+' % = '+cible+' kcal. Projection brute : '+def+' kcal/j × 56 j ÷ 7 700 ≈ '+kg+' kg — estimation arithmétique, pas une prévision.';
+}
+simuler();
+</script>
+</body>
+</html>

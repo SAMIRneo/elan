@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Élan · L'académie — 9 cours en 3 domaines</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap');
+:root{--ink:#08090b;--panel:#12151b;--panel2:#0d0f13;--gold:#d9b46a;--gold2:#f6e6bd;--dim:#a9a49b;--lime:#c8ff3d}
+*{box-sizing:border-box}body{margin:0;background:var(--ink);color:#f3f1ec;font-family:'Manrope',Arial,sans-serif;line-height:1.6}a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+header{background:linear-gradient(180deg,#15120f,var(--ink));border-bottom:1px solid rgba(217,180,106,.4);padding:70px 0 60px;text-align:center}
+.eyebrow{font-family:'Cinzel',Georgia,serif;font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold)}
+h1{font-family:'Cinzel',Georgia,serif;font-size:clamp(34px,5.4vw,64px);line-height:1.1;color:var(--gold2);margin:18px 0 14px}
+h2{font-family:'Cinzel',Georgia,serif;font-size:clamp(26px,3.4vw,40px);color:var(--gold2);margin:0 0 10px}
+h3{font-family:'Cinzel',Georgia,serif;font-size:20px;color:#fff6e2;margin:8px 0}
+p{color:#d3d1cd}.lead{max-width:720px;margin:0 auto 26px;font-size:17px}
+section{padding:62px 0;border-bottom:1px solid rgba(217,180,106,.16)}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}
+.plan{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid rgba(217,180,106,.3);border-radius:4px;padding:28px 24px;display:flex;flex-direction:column}
+.plan.hot{border-color:var(--gold);transform:translateY(-8px);box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.price{font-family:'Cinzel',Georgia,serif;font-size:36px;color:var(--gold2);margin:10px 0 2px}
+.price span{font-family:'Manrope',Arial,sans-serif;font-size:13px;color:var(--dim)}
+.plan small{color:var(--dim);font-size:12px;display:block;margin-bottom:18px}
+.plan ul{list-style:none;padding:0;margin:0 0 24px;flex:1}.plan li{font-size:14px;padding:7px 0 7px 22px;position:relative;border-bottom:1px solid rgba(255,255,255,.05)}.plan li:before{content:'\2726';position:absolute;left:0;color:var(--gold);font-size:11px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border:1px solid var(--gold);border-radius:3px;font-weight:700;font-size:13px;letter-spacing:.05em;background:rgba(255,255,255,.03);color:var(--gold2)}
+.btn.pri{background:linear-gradient(135deg,#f3d99b,#c9963c);color:#1a1206}
+.domain{margin:38px 0}.domain-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;border-bottom:1px solid rgba(217,180,106,.3);padding-bottom:10px}.domain-head .num{font-family:'Cinzel',Georgia,serif;color:var(--gold);font-size:13px;letter-spacing:.22em}.domain-head p{margin:0;color:var(--dim);font-size:14px}
+.courses{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
+.course{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid rgba(217,180,106,.28);border-radius:4px;padding:24px;display:flex;flex-direction:column;min-height:230px}
+.course:hover{border-color:var(--gold)}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.tag{font-size:10px;letter-spacing:.12em;text-transform:uppercase;border:1px solid rgba(217,180,106,.45);color:var(--gold);padding:4px 8px}.tag.lime{border-color:rgba(200,255,61,.5);color:var(--lime)}
+.course p{font-size:14px;color:#bfbcb6;flex:1;margin:6px 0 18px}
+.course .meta{font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:.12em}
+.rule{border-left:3px solid var(--gold);background:rgba(217,180,106,.07);padding:16px 20px;margin:24px 0}
+footer{padding:40px 22px;text-align:center;color:var(--dim);font-size:12px}
+@media(max-width:820px){.plans,.courses{grid-template-columns:1fr}.plan.hot{transform:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="eyebrow">Élan · Académie de l'Olympe</div>
+  <h1>9 cours. 3 domaines.<br>Un seul principe.</h1>
+  <p class="lead">Plus tu montes en forfait, plus l'enseignement est complet. Le niveau Départ te donne le geste pratique ; Progression ajoute le cours complet ; Transformation ajoute le perfectionnement.</p>
+  <div class="plans">
+    <div class="plan"><div class="eyebrow">Forfait 1</div><h3>Départ</h3><div class="price">9,90 € <span>/ achat unique</span></div><small>3 cours pratiques — le « savoir faire »</small><ul><li>Construire une assiette équilibrée</li><li>Surcharge progressive en 3 gestes</li><li>Cardio sans se compliquer</li></ul><a class="btn" href="https://elan-fr.myshopify.com/products/elan-depart-achat-unique">Choisir Départ</a></div>
+    <div class="plan hot"><div class="eyebrow">Forfait 2 · le plus choisi</div><h3>Progression</h3><div class="price">19,90 € <span>/ achat unique</span></div><small>6 cours — pratique + cours complets</small><ul><li>Tout Départ</li><li>Nutrition : le cours complet</li><li>Musculation : le cours complet</li><li>Cardio : le cours complet</li></ul><a class="btn pri" href="https://elan-fr.myshopify.com/products/elan-progression-achat-unique">Choisir Progression</a></div>
+    <div class="plan"><div class="eyebrow">Forfait 3</div><h3>Transformation</h3><div class="price">39,90 € <span>/ achat unique</span></div><small>9 cours — tout + perfectionnement</small><ul><li>Tout Progression</li><li>Nutrition de précision</li><li>Individualiser son programme</li><li>Cardio et récupération</li></ul><a class="btn" href="https://elan-fr.myshopify.com/products/elan-transformation-achat-unique">Choisir Transformation</a></div>
+  </div>
+</div></header>
+
+<div class="wrap">
+<section>
+  <h2>Les 9 cours</h2>
+  <p>Chaque cours suit le même standard : schémas explicatifs, outil interactif, check-list, quiz et sources vérifiées. Aucun résultat n'est promis.</p>
+
+  <div class="domain">
+    <div class="domain-head"><span class="num">01 · NUTRITION</span><h3>Comprendre, puis construire</h3><p>On commence par l'assiette, pas par les lipides.</p></div>
+    <div class="courses">
+      <article class="course"><div class="tags"><span class="tag">Départ</span><span class="tag lime">6 min</span></div><h3>Construire une assiette équilibrée</h3><p>La méthode pratique : protéines, glucides, légumes, matière grasse — sans compter.</p><div class="meta">1 chapitre · 1 quiz</div><a class="btn" href="nutrition-geste.html" style="margin-top:14px">Ouvrir le cours</a></article>
+      <article class="course"><div class="tags"><span class="tag">Progression</span><span class="tag lime">45 min</span></div><h3>Nutrition : le cours complet</h3><p>Besoins énergétiques, macros, étiquettes, hydratation, planification : tout au même endroit.</p><div class="meta">8 chapitres · 2 outils · 4 questions</div><a class="btn" href="nutrition-complete.html" style="margin-top:14px">Ouvrir le cours</a></article>
+      <article class="course"><div class="tags"><span class="tag">Transformation</span><span class="tag lime">40 min</span></div><h3>Nutrition de précision</h3><p>Déficit, densité énergétique, plateaux, faim, sommeil et maintien.</p><div class="meta">5 chapitres · simulateur · 4 questions</div><a class="btn" href="nutrition-precision.html" style="margin-top:14px">Ouvrir le cours</a></article>
+    </div>
+  </div>
+
+  <div class="domain">
+    <div class="domain-head"><span class="num">02 · MUSCULATION</span><h3>Progresser avec une méthode</h3><p>Le coude d'Élan : ton carnet te dit quoi charger ensuite.</p></div>
+    <div class="courses">
+      <article class="course"><div class="tags"><span class="tag">Départ</span><span class="tag lime">7 min</span></div><h3>La surcharge progressive en 3 gestes</h3><p>Noter sa dernière série, battre un seul chiffre, enregistrer dans Élan.</p><div class="meta">1 chapitre · outil de charge · 3 questions</div><a class="btn" href="muscu-geste.html" style="margin-top:14px">Ouvrir le cours</a></article>
+      <article class="course"><div class="tags"><span class="tag">Progression</span><span class="tag lime">50 min</span></div><h3>Musculation : le cours complet</h3><p>Charges, séries/reps/tempo, fréquence, volume, courbe, prises et récupération.</p><div class="meta">6 chapitres · calculateur 1RM · 4 questions</div><a class="btn" href="muscu-complete.html" style="margin-top:14px">Ouvrir le cours</a></article>
+      <article class="course"><div class="tags"><span class="tag">Transformation</span><span class="tag lime">45 min</span></div><h3>Individualiser son programme</h3><p>Deload, stagnation, records, semaine type et force pendant la sèche.</p><div class="meta">5 chapitres · détecteur de stagnation · 4 questions</div><a class="btn" href="muscu-precision.html" style="margin-top:14px">Ouvrir le cours</a></article>
+    </div>
+  </div>
+
+  <div class="domain">
+    <div class="domain-head"><span class="num">03 · CARDIO</span><h3>Bouger sans se compliquer</h3><p>Le domaine qui manquait : zones, fréquence, fractionné et récupération.</p></div>
+    <div class="courses">
+      <article class="course"><div class="tags"><span class="tag">Départ</span><span class="tag lime">6 min</span></div><h3>Cardio : commencer sans se compliquer</h3><p>Deux séances courtes par semaine, la durée avant la distance, le test de conversation.</p><div class="meta">1 chapitre · plan de semaine · 3 questions</div><a class="btn" href="cardio-geste.html" style="margin-top:14px">Ouvrir le cours</a></article>
+      <article class="course"><div class="tags"><span class="tag">Progression</span><span class="tag lime">35 min</span></div><h3>Cardio : le cours complet</h3><p>Zones cardiaques, FC cible, règle 80/20 et choix de la modalité.</p><div class="meta">5 chapitres · calculateur de zones · 4 questions</div><a class="btn" href="cardio-complete.html" style="margin-top:14px">Ouvrir le cours</a></article>
+      <article class="course"><div class="tags"><span class="tag">Transformation</span><span class="tag lime">40 min</span></div><h3>Cardio et récupération</h3><p>Seuils, fractionné, cardio en sèche et intégration dans la semaine.</p><div class="meta">4 chapitres · répartiteur hebdo · 4 questions</div><a class="btn" href="cardio-precision.html" style="margin-top:14px">Ouvrir le cours</a></article>
+    </div>
+  </div>
+
+  <div class="rule"><strong>Format retravaillé :</strong> l'ancienne leçon 1 est devenue le premier chapitre de « Nutrition : le cours complet ». Les détails éparpillés (lipides, hydratation, étiquettes…) sont désormais regroupés dans le cours complet, et le niveau Départ vend des gestes pratiques.</div>
+</section>
+</div>
+<footer>élan · académie — contenu pédagogique général, qui ne remplace pas un avis médical · <a href="../../landing/index.html" style="color:var(--gold)">Retour à la présentation</a></footer>
+</body>
+</html>

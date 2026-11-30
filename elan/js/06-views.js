@@ -72,6 +72,7 @@ VIEWS.today=()=>{
 
   ${phase2HTML()}
   ${suggestionsHTML()}
+  ${globalThis.academyNextHTML?globalThis.academyNextHTML():''}
   <div class="sec-title">Activités récentes</div>
   ${last.length?last.map(a=>activityRow(a)).join(''):'<div class="empty">Aucune séance pour le moment.</div>'}
   `;
@@ -576,6 +577,11 @@ VIEWS.profil=()=>{
   <div class="card"><b class="small">Licence</b>
     <div class="small muted" style="margin:8px 0">${D.settings.license?`Élan <b class="ac">${esc(D.settings.license.plan)}</b> actif${D.settings.license.exp?' · expire le '+esc(fmtDate(D.settings.license.exp.slice(0,10))):' · à vie'}`:'Version gratuite — toutes les fonctions de base sont disponibles.'}</div>
     <button class="btn sm block" data-act="license">${D.settings.license?'Gérer la licence':'Importer une licence'}</button>
+  </div>
+  <div class="card"><b class="small">Académie</b>
+    <div class="small muted" style="margin:8px 0">Pack ${esc(D.academy?.pack?.version||globalThis.ACADEMY?.version||'')} · ${globalThis.academyOverall?academyOverall().done+'/'+academyOverall().total:''} leçons terminées.</div>
+    <input type="file" id="aca-file" accept=".json,application/json" class="hidden" data-act="aca-do-import">
+    <div class="row" style="gap:6px"><button class="btn sm grow" data-act="aca-import">Importer un pack</button><button class="btn sm gh grow" data-act="aca-reset">Réinitialiser</button></div>
   </div>
   <div class="card"><b class="small">Sauvegarde & portabilité</b>
     <div class="tiny muted" style="margin:8px 0">Dernière sauvegarde : ${D.settings.lastBackup?esc(fmtDate(D.settings.lastBackup.slice(0,10))):'jamais'}</div>

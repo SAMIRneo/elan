@@ -1,0 +1,45 @@
+# Élan — Worker de facturation (achat unique)
+# Copier : cp wrangler.toml.example wrangler.toml
+# wrangler.toml contient des identifiants de namespace : ne pas le committer.
+name = "elan-billing"
+main = "index.js"
+compatibility_date = "2026-11-30"
+
+# plans.json est importé par index.js et bundlé par Wrangler/esbuild :
+# modifier ce fichier suffit à changer produits, cours inclus et capacités.
+
+[[kv_namespaces]]
+binding = "ORDERS"
+# Idempotence : clé `order:<orderId>:paid`, statut `paid`, {plan,email,issuedAt,emailSent}.
+# Stocke aussi les états canceled/refunded et le journal de révocation.
+id = "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+
+[[kv_namespaces]]
+binding = "RATE"
+# Compteur par IP / minute (60 req/min) sur /webhook/shopify, /issue et /retry.
+# Le trafic Shopify authentifié (HMAC valide) n'est jamais bloqué.
+id = "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy"
+
+# Révocations : facultatif, laissé commenté pour un achat unique.
+# Si activé, le Worker y écrit la clé = sub du client, valeur = "canceled:<graceUntil>".
+# [[kv_namespaces]]
+# binding = "DENYLIST"
+# id = "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"
+
+[vars]
+FROM_EMAIL = "Élan <contact@TON-DOMAINE.fr>"
+APP_URL = "https://samirneo.github.io/elan/"
+# Ancien mapping conservé pour compatibilité ; plans.json reste la source de vérité.
+PLAN_MAP = "{\"gid://shopify/Product/11857336074581\":\"depart\",\"gid://shopify/Product/11857336107349\":\"pro\",\"gid://shopify/Product/11857336140117\":\"elite\"}"
+
+# Secrets — JAMAIS dans ce fichier, ni dans le dépôt :
+#   wrangler secret put SHOPIFY_WEBHOOK_SECRET   # secret des 3 webhooks Shopify
+#   wrangler secret put LICENSE_PRIVATE_KEY      # base64 PKCS8 Ed25519 (../tools/license-private.txt)
+#   wrangler secret put RESEND_API_KEY           # clé Resend, domaine vérifié
+#   wrangler deploy
+#
+# Webhooks Shopify : Paramètres → Notifications → Webhooks (format JSON, même secret)
+#   orders/paid       -> https://elan-billing.<TON-COMPTE>.workers.dev/webhook/shopify
+#   orders/cancelled  -> https://elan-billing.<TON-COMPTE>.workers.dev/webhook/shopify
+#   refunds/create    -> https://elan-billing.<TON-COMPTE>.workers.dev/webhook/shopify
+# Le topic est lu dans le header x-shopify-topic.

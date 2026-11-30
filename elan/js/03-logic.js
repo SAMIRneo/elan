@@ -2,9 +2,11 @@
 /* ============ LOGIQUE MÉTIER ============ */
 globalThis._doneKey='';globalThis._doneSet=null;
 globalThis.doneDays=function doneDays(){
-  const k=[D.activities.length,D.activities.at(-1)?.id,D.streak.rest.length,D.streak.rest.at(-1)].join('|');
+  const ad=D.academy?.done||{},aks=Object.keys(ad);
+  const k=[D.activities.length,D.activities.at(-1)?.id,D.streak.rest.length,D.streak.rest.at(-1),aks.length,ad[aks.at(-1)]?.date||''].join('|');
   if(k===_doneKey&&_doneSet)return _doneSet;
   _doneKey=k;_doneSet=new Set(D.activities.map(a=>a.date));D.streak.rest.forEach(r=>_doneSet.add(r));
+  aks.forEach(id=>{if(ad[id]?.date)_doneSet.add(ad[id].date)});
   return _doneSet;
 }
 globalThis.isDone=function isDone(date){const s=doneDays();return s.has(date)}
@@ -20,6 +22,12 @@ globalThis.streakSport=function streakSport(sp){
   while(days.has(d)){n++;d=dayAdd(d,-1)}
   return n;
 }
+globalThis.lessonStreak=function lessonStreak(){
+  const ad=globalThis.D?.academy?.done||{},days=new Set(Object.values(ad).map(x=>x.date).filter(Boolean));
+  let n=0,d=ymd();if(!days.has(d))d=dayAdd(d,-1);
+  while(days.has(d)){n++;d=dayAdd(d,-1)}
+  return n;
+};
 globalThis.weekStatus=function weekStatus(){
   const out=[];let d=ymd();for(let i=6;i>=0;i--)out.push(dayAdd(d,-i));return out;
 }
@@ -58,11 +66,18 @@ globalThis.badgeDefs=function badgeDefs(){
     [1,5,15,30].forEach((n,i)=>add(sp,'r',i+1,`${n} record${n>1?'s':''} battu${n>1?'s':''}`,()=>(D.records||[]).filter(r=>(r.sport||'muscu')===sp).length>=n));
     [[2,2],[3,4],[4,8],[5,12]].forEach(([n,w],i)=>add(sp,'g',i+1,`${n} séances/sem. pendant ${w} sem.`,()=>bestWeeklyRun(n,sp)>=w));
   });
+  const courseDone=()=>Object.keys(globalThis.D?.academy?.done||{}).length;
+  const quizDone=()=>Object.values(globalThis.D?.academy?.done||{}).filter(x=>x.score!=null).length;
+  [[1,'1 leçon terminée'],[10,'10 leçons terminées'],[30,'30 leçons terminées']].forEach(([n,t],i)=>
+    add('course','n',i+1,t,()=>courseDone()>=n));
+  [7,14,30].forEach(n=>add('course','s',n,`Série de ${n} jours de cours`,()=>lessonStreak()>=n));
+  add('course','q',10,'10 quiz validés',()=>quizDone()>=10);
+  add('course','asyn',1,'Bilan du mois validé',()=>!!globalThis.D?.checked?.['aca-nps']);
   return out;
 }
 globalThis._badgeKey='';
 globalThis.syncBadges=function syncBadges(){
-  const key=[CUR,D.activities.length,D.measurements.length,D.records.length,currentStreak(),D.activities.at(-1)?.date||'',(D.gemLog||[]).length].join('|');
+  const key=[CUR,D.activities.length,D.measurements.length,D.records.length,currentStreak(),D.activities.at(-1)?.date||'',(D.gemLog||[]).length,Object.keys(D.academy?.done||{}).length,lessonStreak()].join('|');
   if(key===_badgeKey)return;
   _badgeKey=key;
   const defs=badgeDefs(),ids=new Set(defs.map(b=>b.id));
@@ -196,13 +211,15 @@ globalThis.weeklyReport=function weeklyReport(){
   const out=[];
   out.push(week.length?`${week.length} séance${week.length>1?'s':''} cette semaine · ${fmtMin(mins(week))} d'entraînement.`
                       :'Aucune séance cette semaine : 20 minutes suffisent pour relancer la série.');
+  const ad=Object.values(D.academy?.done||{}),lw=ad.filter(x=>x.date>=dayAdd(ymd(),-6)).length;
+  out.push(`${lw} leçon${lw>1?'s':''} terminée${lw>1?'s':''} cette semaine · série de ${lessonStreak()} j.`);
   const m1=mins(week),m2=mins(prev);
   if(m1&&m2){const pct=Math.round((m1-m2)/m2*100);
     out.push(pct>=0?`Temps d'entraînement en hausse de ${pct} % sur 7 jours.`:`Temps d'entraînement en baisse de ${Math.abs(pct)} % sur 7 jours.`)}
   const st=stagnationList();
   if(st.length)out.push(`Stagnation sur ${st.slice(0,2).map(esc).join(', ')} : change la charge ou le nombre de séries.`);
   else if(D.records?.length)out.push(`${D.records.length} record${D.records.length>1?'s':''} enregistré${D.records.length>1?'s':''} au total.`);
-  return out.slice(0,3);
+  return out.slice(0,4);
 }
 globalThis.phase2HTML=function phase2HTML(){
   const per=PERIODS[D.settings.period]||PERIODS.equilibre,rep=weeklyReport();
@@ -225,10 +242,28 @@ globalThis.askNotify=function askNotify(){
     else toast('Notifications refusées');
   });
 }
+globalThis.academyReminder=function academyReminder(){
+  if(!D||!D.settings.notify||Notification.permission!=='granted')return;
+  if(!globalThis.ACADEMY||!globalThis.academyUnlocked)return;
+  const s=globalThis.academyState?.();if(!s)return;
+  const t=ymd();
+  D.settings.noticeLog=D.settings.noticeLog||{};
+  for(const c of ACADEMY.courses){
+    const l=(c.lessons||[]).find(x=>!s.done[x.id]&&academyUnlocked(x.id));
+    if(!l)continue;
+    const key='lesson-'+l.id;
+    if(D.settings.noticeLog[key]!==t){
+      D.settings.noticeLog[key]=t;save();
+      notify('Élan — prochain cours',`${l.titre} · ${l.duree} min`);
+    }
+    break;
+  }
+};
 globalThis.checkReminder=function checkReminder(){
   if(!D||!D.settings.notify||Notification.permission!=='granted')return;
   const h=new Date().getHours(),t=ymd();
   if(h===D.settings.notifyHour&&D.settings.lastNotify!==t){
     D.settings.lastNotify=t;save();notify('Élan — heure de bouger !',weeklyReport()[0]);
   }
+  academyReminder();
 }

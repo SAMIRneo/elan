@@ -1,0 +1,217 @@
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap');
+  .el-wrap{--el-ink:#08090b;--el-panel:#111318;--el-gold:#d9b46a;--el-gold2:#f6e6bd;--el-dim:#9da3ad;background:var(--el-ink);color:#f3f1ec;font-family:'Manrope',Arial,sans-serif;line-height:1.55;overflow:hidden}
+  .el-wrap *{box-sizing:border-box}
+  .el-wrap a{color:inherit;text-decoration:none}
+  .el-inner{max-width:1120px;margin:0 auto;padding:0 24px}
+  .el-serif{font-family:'Cinzel',Georgia,serif}
+  .el-eyebrow{font-family:'Cinzel',Georgia,serif;font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--el-gold);display:flex;align-items:center;gap:12px}
+  .el-eyebrow:before,.el-eyebrow:after{content:"";height:1px;width:36px;background:linear-gradient(90deg,transparent,var(--el-gold))}
+  .el-eyebrow:after{transform:scaleX(-1)}
+  .el-hero{position:relative;min-height:620px;background-image:linear-gradient(180deg,rgba(8,9,11,.55),rgba(8,9,11,.86) 62%,var(--el-ink)),url('https://cdn.shopify.com/s/files/1/1102/1782/2549/files/cos-banner-temple_800x800.jpg?v=1795956226');background-size:cover;background-position:center;display:flex;align-items:center;padding:110px 0 90px;border-bottom:1px solid rgba(217,180,106,.35)}
+  .el-hero:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,transparent 20%,rgba(0,0,0,.55) 100%);pointer-events:none}
+  .el-hero .el-inner{position:relative;z-index:1;text-align:center}
+  .el-laurel{width:150px;height:150px;opacity:.85;margin:0 auto 18px;display:block;filter:drop-shadow(0 0 18px rgba(217,180,106,.35))}
+  .el-hero h1{font-family:'Cinzel',Georgia,serif;font-size:clamp(38px,6.4vw,76px);line-height:1.06;margin:18px 0 18px;letter-spacing:.02em;background:linear-gradient(180deg,#fff9e8 10%,var(--el-gold) 75%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .el-hero h1 small{display:block;font-size:.36em;letter-spacing:.34em;color:var(--el-gold2);margin-top:16px;-webkit-text-fill-color:var(--el-gold2)}
+  .el-lead{max-width:660px;margin:0 auto 30px;color:#d5d2cc;font-size:17px}
+  .el-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .el-btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:3px;font-weight:700;font-size:14px;letter-spacing:.06em;border:1px solid var(--el-gold);transition:.25s}
+  .el-btn-pri{background:linear-gradient(135deg,#f3d99b,#c9963c);color:#1a1206;box-shadow:0 8px 30px rgba(201,150,60,.25)}
+  .el-btn-pri:hover{transform:translateY(-2px);box-shadow:0 12px 34px rgba(201,150,60,.4)}
+  .el-btn-ghost{background:rgba(255,255,255,.03);color:var(--el-gold2)}
+  .el-btn-ghost:hover{background:rgba(217,180,106,.12)}
+  .el-rule{height:1px;background:linear-gradient(90deg,transparent,rgba(217,180,106,.6),transparent);margin:0}
+  .el-sec{padding:84px 0}
+  .el-grid2{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+  .el-sec h2{font-family:'Cinzel',Georgia,serif;font-size:clamp(28px,3.6vw,44px);line-height:1.15;margin:16px 0 20px;color:#f7f2e7}
+  .el-sec p{color:#c9c7c2;font-size:16px;margin:0 0 16px}
+  .el-goddess{position:relative;padding:10px;border:1px solid rgba(217,180,106,.5);border-radius:2px;background:linear-gradient(135deg,rgba(217,180,106,.12),transparent);box-shadow:0 24px 70px rgba(0,0,0,.6)}
+  .el-goddess img{display:block;width:100%;border-radius:2px;filter:saturate(.88) contrast(1.05)}
+  .el-cap{position:absolute;bottom:24px;left:24px;font-family:'Cinzel',Georgia,serif;font-size:11px;letter-spacing:.24em;color:#fff;text-shadow:0 2px 10px #000}
+  .el-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:38px}
+  .el-step{border-top:1px solid rgba(217,180,106,.45);padding-top:20px}
+  .el-step b{font-family:'Cinzel',Georgia,serif;color:var(--el-gold);font-size:13px;letter-spacing:.2em}
+  .el-step h3{margin:10px 0 8px;font-family:'Cinzel',Georgia,serif;font-size:18px}
+  .el-step p{font-size:14px;margin:0}
+  .el-plans{background:linear-gradient(180deg,#0b0c0f,#0e1014 70%,var(--el-ink));border-top:1px solid rgba(217,180,106,.25);border-bottom:1px solid rgba(217,180,106,.25);position:relative}
+  .el-plans:before{content:"";position:absolute;inset:0;background:url('https://cdn.shopify.com/s/files/1/1102/1782/2549/files/laurel-gold_800x800.svg?v=1795956225') center/520px no-repeat;opacity:.035;pointer-events:none}
+  .el-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:44px;position:relative}
+  .el-card{position:relative;background:linear-gradient(180deg,#15181e,#0e1014);border:1px solid rgba(217,180,106,.28);border-radius:4px;padding:34px 28px 30px;display:flex;flex-direction:column}
+  .el-card.hot{border-color:var(--el-gold);box-shadow:0 0 0 1px rgba(217,180,106,.18),0 22px 60px rgba(0,0,0,.55);transform:translateY(-10px)}
+  .el-badge{position:absolute;top:0;right:22px;transform:translateY(-50%);background:linear-gradient(135deg,#f3d99b,#c9963c);color:#1a1206;font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;padding:7px 14px;border-radius:2px}
+  .el-num{font-family:'Cinzel',Georgia,serif;color:var(--el-gold);font-size:12px;letter-spacing:.26em}
+  .el-card h3{font-family:'Cinzel',Georgia,serif;font-size:27px;margin:12px 0 4px;color:#fff6e2}
+  .el-sub{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--el-dim);margin-bottom:22px}
+  .el-price{font-family:'Cinzel',Georgia,serif;font-size:38px;color:var(--el-gold2);line-height:1}
+  .el-price span{font-family:'Manrope',Arial,sans-serif;font-size:13px;color:var(--el-dim)}
+  .el-year{font-size:13px;color:#bfb6a4;margin:10px 0 22px}
+  .el-year a{color:var(--el-gold);border-bottom:1px solid rgba(217,180,106,.4)}
+  .el-card ul{list-style:none;padding:0;margin:0 0 28px;flex:1}
+  .el-card li{font-size:14px;color:#d3d1cd;padding:8px 0 8px 24px;position:relative;border-bottom:1px solid rgba(255,255,255,.05)}
+  .el-card li:before{content:"\2726";position:absolute;left:0;color:var(--el-gold);font-size:12px}
+  .el-card .el-btn{width:100%}
+  .el-final{text-align:center;padding:96px 0;background-image:linear-gradient(180deg,var(--el-ink),rgba(8,9,11,.75)),url('https://cdn.shopify.com/s/files/1/1102/1782/2549/files/cos-banner-temple_800x800.jpg?v=1795956226');background-size:cover;background-position:center 55%}
+  .el-final h2{font-family:'Cinzel',Georgia,serif;font-size:clamp(28px,4vw,48px);margin:16px 0 24px}
+  .el-foot{border-top:1px solid rgba(217,180,106,.25);padding:32px 0;background:#07080a;color:#8f949c;font-size:12px}
+  .el-foot .el-inner{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:center}
+  .el-foot a{color:#c8b78f;margin:0 8px}
+  .el-courses{padding:84px 0;background:#0a0b0e;border-top:1px solid rgba(217,180,106,.2)}
+.el-course-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
+.el-course{border:1px solid rgba(217,180,106,.3);padding:28px 24px;background:linear-gradient(180deg,#14171c,#0c0e12)}
+.el-course h3{font-family:'Cinzel',Georgia,serif;color:#f6e6bd;font-size:23px;margin:10px 0 4px}
+.el-course .el-count{color:var(--el-gold);font-size:13px;margin-bottom:10px}
+.el-course p.desc{color:#b9b6b0;font-size:14px;margin:0 0 16px}
+.el-course ol{margin:0;padding-left:20px;color:#d3d1cd;font-size:14px}
+.el-course li{padding:6px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+.el-pill{display:inline-block;border:1px solid rgba(217,180,106,.5);color:var(--el-gold);font-size:10px;letter-spacing:.14em;text-transform:uppercase;padding:4px 9px;margin:2px 4px 2px 0}
+@media(max-width:900px){.el-grid2,.el-cards,.el-course-grid{grid-template-columns:1fr}.el-steps{grid-template-columns:1fr}.el-card.hot{transform:none}.el-hero{min-height:520px;padding:80px 0}.el-laurel{width:110px;height:110px}}
+</style>
+<div class="el-wrap">
+  <section class="el-hero">
+    <div class="el-inner">
+      <img class="el-laurel" src="https://cdn.shopify.com/s/files/1/1102/1782/2549/files/laurel-gold_800x800.svg?v=1795956225" alt="Couronne de laurier dor&#233;">
+      <div class="el-eyebrow">L'acad&#233;mie de l'Olympe</div>
+      <h1>&#201;LAN<small>LA M&#201;THODE DES DIEUX</small></h1>
+      <p class="el-lead">Prends du muscle, perds du gras, et comprends enfin comment progresser. Des cours en fran&#231;ais, un carnet qui reste sur ton appareil &#8212; et z&#233;ro promesse miraculeuse.</p>
+      <div class="el-btns">
+        <a class="el-btn el-btn-pri" href="#les-formules">Choisir ma formule</a>
+        <a class="el-btn el-btn-ghost" href="https://samirneo.github.io/elan/">Ouvrir l'app gratuite</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="el-sec">
+    <div class="el-inner el-grid2">
+      <div>
+        <div class="el-eyebrow">Le sanctuaire</div>
+        <h2>Une m&#233;thode,<br>trois objectifs.</h2>
+        <p>&#201;lan, c'est le carnet d'entra&#238;nement qui ne quitte jamais ton t&#233;l&#233;phone, associ&#233; &#224; une acad&#233;mie de 30 le&#231;ons claires : nutrition, prise de muscle, perte de gras.</p>
+        <p>Tes s&#233;ances, tes s&#233;ries et tes records restent en local. Aucun compte obligatoire, aucune t&#233;l&#233;m&#233;trie, aucune publicit&#233;. Tu progresses &#224; ton rythme, avec un coach qui te dit quoi faire ensuite.</p>
+        <div class="el-steps">
+          <div class="el-step"><b>01 &#183; COMPRENDRE</b><h3>La th&#233;orie</h3><p>Des le&#231;ons courtes, en fran&#231;ais, sans jargon inutile.</p></div>
+          <div class="el-step"><b>02 &#183; PRATIQUER</b><h3>Le carnet</h3><p>S&#233;ries, poids, reps, timer, records et courbes de progression.</p></div>
+          <div class="el-step"><b>03 &#183; PROGRESSER</b><h3>La strat&#233;gie</h3><p>Charge sugg&#233;r&#233;e, bilans hebdo et plans individualis&#233;s.</p></div>
+        </div>
+      </div>
+      <div class="el-goddess">
+        <img src="https://cdn.shopify.com/s/files/1/1102/1782/2549/files/olympe-motivation_800x800.avif?v=1795957759" alt="D&#233;esse grecque couronn&#233;e de lauriers">
+        <div class="el-cap">ATH&#201;NA &#183; D&#201;ESSE DE LA STRAT&#201;GIE</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="el-courses" id="les-cours">
+    <div class="el-inner">
+      <div style="text-align:center">
+        <div class="el-eyebrow" style="justify-content:center">L'acad&#233;mie</div>
+        <h2 style="font-family:'Cinzel',Georgia,serif;font-size:clamp(28px,3.6vw,44px);margin:16px 0 8px">30 le&#231;ons, trois parcours.</h2>
+        <p style="color:#b9b6b0;max-width:660px;margin:0 auto">Des le&#231;ons courtes, en fran&#231;ais, avec quiz et fiches. Elles sont d&#233;j&#224; dans &#201;lan : le cours commence dans l'application apr&#232;s l'activation de ta licence.</p>
+      </div>
+      <div class="el-course-grid">
+        <article class="el-course">
+          <div class="el-num">PARCOURS I</div><h3>Fondations</h3>
+          <div class="el-count">8 le&#231;ons &#183; 5&#8211;9 min</div>
+          <p class="desc">Comprendre la nutrition avant de changer quoi que ce soit.</p>
+          <span class="el-pill">D&#233;part</span><span class="el-pill">Pro</span>
+          <ol>
+            <li>Comprendre tes besoins &#233;nerg&#233;tiques</li><li>Lire une &#233;tiquette nutritionnelle</li><li>Construire une assiette &#233;quilibr&#233;e</li><li>Prot&#233;ines : sources et quantit&#233;s</li><li>Glucides et entra&#238;nement</li><li>Lipides et hormones</li><li>Hydratation et &#233;lectrolytes</li><li>Planifier ses repas sans compter</li>
+          </ol>
+        </article>
+        <article class="el-course">
+          <div class="el-num">PARCOURS II</div><h3>Hypertrophie</h3>
+          <div class="el-count">12 le&#231;ons &#183; 6&#8211;10 min</div>
+          <p class="desc">Construire le muscle avec un plan qui s'ajuste.</p>
+          <span class="el-pill">D&#233;part</span><span class="el-pill">Pro</span><span class="el-pill">&#201;lite</span>
+          <ol>
+            <li>Surcharge progressive</li><li>Choisir ses charges</li><li>S&#233;ries, reps et temps sous tension</li><li>Fr&#233;quence et volume</li><li>Lire sa courbe de progression</li><li>Prises, angles et apprentissage moteur</li><li>Tempo et contr&#244;le du mouvement</li><li>R&#233;cup&#233;ration et sommeil</li><li>Nutrition de prise de masse</li><li>Deload : quand ralentir</li><li>Individualiser son programme</li><li>Suivre ses records sans se tromper</li>
+          </ol>
+        </article>
+        <article class="el-course">
+          <div class="el-num">PARCOURS III</div><h3>Transformation</h3>
+          <div class="el-count">10 le&#231;ons &#183; 6&#8211;10 min</div>
+          <p class="desc">Perdre du gras en gardant le muscle, puis stabiliser.</p>
+          <span class="el-pill">D&#233;part</span><span class="el-pill">Pro</span><span class="el-pill">&#201;lite</span>
+          <ol>
+            <li>Une perte de gras r&#233;aliste</li><li>D&#233;ficit calorique sans famine</li><li>Densit&#233; &#233;nerg&#233;tique et sati&#233;t&#233;</li><li>Prot&#233;ines pendant la s&#232;che</li><li>Cardio : zones et fr&#233;quence</li><li>Garder la force pendant la s&#232;che</li><li>Plateaux et ajustements</li><li>G&#233;rer la faim et le sommeil</li><li>Le maintien apr&#232;s la s&#232;che</li><li>Construire sa semaine type</li>
+          </ol>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="el-plans" id="les-formules">
+    <div class="el-inner">
+      <div style="text-align:center">
+        <div class="el-eyebrow" style="justify-content:center">Les trois voies</div>
+        <h2 style="font-family:'Cinzel',Georgia,serif;font-size:clamp(28px,3.6vw,44px);margin:16px 0 8px">Choisis ton sentier</h2>
+        <p style="color:#b9b6b0;max-width:620px;margin:0 auto">Trois formules pour trois objectifs, en **achat unique**. Chaque formule d&#233;bloque des le&#231;ons dans l'application et envoie une licence sign&#233;e par e-mail &#8212; v&#233;rifiable hors-ligne.</p>
+      </div>
+      <div class="el-cards">
+        <div class="el-card">
+          <div class="el-num">I &#183; LE SENTIER</div>
+          <h3>D&#233;part</h3>
+          <div class="el-sub">Poser les fondations</div>
+          <div class="el-price">9,90 &#8364; <span>/ achat unique</span></div>
+          <div class="el-year">Paiement unique &#183; acc&#232;s d&#233;finitif, sans abonnement</div>
+          <ul>
+            <li>9 le&#231;ons &#8212; bases nutrition, muscle et perte de gras</li>
+            <li>Routines illimit&#233;es et timer de repos</li>
+            <li>Historique, records et carnet hors-ligne</li>
+            <li>Acc&#232;s communaut&#233;</li>
+          </ul>
+          <a class="el-btn el-btn-ghost" href="https://aec1bs-2m.myshopify.com/products/elan-depart-achat-unique">Choisir D&#233;part</a>
+        </div>
+        <div class="el-card hot">
+          <div class="el-badge">Le plus choisi</div>
+          <div class="el-num">II &#183; L'&#201;COLE</div>
+          <h3>Progression</h3>
+          <div class="el-sub">Construire le corps</div>
+          <div class="el-price">19,90 &#8364; <span>/ achat unique</span></div>
+          <div class="el-year">Paiement unique &#183; acc&#232;s d&#233;finitif, sans abonnement</div>
+          <ul>
+            <li>Tout D&#233;part</li>
+            <li>24 le&#231;ons &#8212; le parcours complet prise de muscle</li>
+            <li>Coach de progression et bilans hebdomadaires</li>
+            <li>Export chiffr&#233;, th&#232;mes et Q&amp;A hebdomadaire</li>
+          </ul>
+          <a class="el-btn el-btn-pri" href="https://aec1bs-2m.myshopify.com/products/elan-progression-achat-unique">Choisir Progression</a>
+        </div>
+        <div class="el-card">
+          <div class="el-num">III &#183; LE TR&#212;NE</div>
+          <h3>Transformation</h3>
+          <div class="el-sub">Ma&#238;triser la m&#233;thode</div>
+          <div class="el-price">39,90 &#8364; <span>/ achat unique</span></div>
+          <div class="el-year">Paiement unique &#183; acc&#232;s d&#233;finitif, sans abonnement</div>
+          <ul>
+            <li>Tout Progression</li>
+            <li>30 le&#231;ons &#8212; le parcours int&#233;gral</li>
+            <li>P&#233;riodisation et plans individualis&#233;s</li>
+            <li>Q&amp;A asynchrone et acc&#232;s anticip&#233;</li>
+          </ul>
+          <a class="el-btn el-btn-ghost" href="https://aec1bs-2m.myshopify.com/products/elan-transformation-achat-unique">Choisir Transformation</a>
+        </div>
+      </div>
+      <p style="text-align:center;color:#8f949c;font-size:12px;margin-top:26px">Contenu p&#233;dagogique g&#233;n&#233;ral &#8212; ne remplace pas un avis m&#233;dical ni di&#233;t&#233;tique. <a href="https://aec1bs-2m.myshopify.com/pages/conditions-generales-de-vente" style="color:var(--el-gold)">CGV</a> &#183; <a href="https://aec1bs-2m.myshopify.com/pages/droit-de-retractation" style="color:var(--el-gold)">R&#233;tractation</a></p>
+    </div>
+  </section>
+
+  <section class="el-final">
+    <div class="el-inner">
+      <div class="el-eyebrow" style="justify-content:center">Ton prochain pas</div>
+      <h2>Le temple n'attend que toi.</h2>
+      <div class="el-btns"><a class="el-btn el-btn-pri" href="https://aec1bs-2m.myshopify.com/products/elan-progression-achat-unique">Choisir ma formule &#8594;</a></div>
+    </div>
+  </section>
+
+  <footer class="el-foot">
+    <div class="el-inner">
+      <span>&#233;lan &#8212; le carnet qui reste chez toi.</span>
+      <span>
+        <a href="https://aec1bs-2m.myshopify.com/pages/mentions-legales">Mentions l&#233;gales</a>
+        <a href="https://aec1bs-2m.myshopify.com/pages/politique-de-confidentialite">Confidentialit&#233;</a>
+        <a href="https://aec1bs-2m.myshopify.com/pages/conditions-generales-de-vente">CGV</a>
+      </span>
+    </div>
+  </footer>
+</div>

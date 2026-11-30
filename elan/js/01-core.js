@@ -249,7 +249,10 @@ globalThis.BADGE_ART={
   s:'<path d="M16 3c4.5 5.5 7.5 9 7.5 14a7.5 7.5 0 1 1-15 0c0-3.5 2-6 3.5-8 0 3 1.5 4.5 2.5 4.5C16 10.5 16 7 16 3z" fill="currentColor" stroke="none"/>',
   v:'<path d="M3 12h3v8H3zM6 14h4v4H6zM22 14h4v4h-4zM26 12h3v8h-3zM10 15h12v2H10z" fill="currentColor" stroke="none"/>',
   r:'<path d="M5 10l4.5 4L16 6l6.5 8L27 10l-2.5 15h-17z" fill="currentColor" stroke="none"/><path d="M9 22h14"/>',
-  g:'<rect x="5" y="7" width="22" height="18" rx="3"/><path d="M9 12h14M10 18l3 3 6-6"/>'
+  g:'<rect x="5" y="7" width="22" height="18" rx="3"/><path d="M9 12h14M10 18l3 3 6-6"/>',
+  c:'<path d="M6 6h9c2 0 3 1 3 3v17c0-2-1-3-3-3H6zM26 6h-5c-2 0-3 1-3 3v17c0-2 1-3 3-3h5z"/>',
+  q:'<path d="M6 6h9c2 0 3 1 3 3v17c0-2-1-3-3-3H6zM26 6h-5c-2 0-3 1-3 3v17c0-2 1-3 3-3h5z"/>',
+  asyn:'<path d="M6 6h9c2 0 3 1 3 3v17c0-2-1-3-3-3H6zM26 6h-5c-2 0-3 1-3 3v17c0-2 1-3 3-3h5z"/>'
 };
 globalThis.badgeArt=function badgeArt(kind,level){
   return `<svg class="bart" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${BADGE_ART[kind]}<text x="27" y="29" font-size="9" font-weight="900" fill="currentColor" stroke="none" text-anchor="end">${level}</text></svg>`;

@@ -1,0 +1,7 @@
+# Fichiers locaux contenant des secrets ou des identifiants de déploiement
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+wrangler.toml

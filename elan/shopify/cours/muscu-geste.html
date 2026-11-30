@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Élan · La surcharge progressive en 3 gestes</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap');
+:root{--ink:#08090b;--panel:#12151b;--panel2:#0d0f13;--gold:#d9b46a;--gold2:#f6e6bd;--dim:#a9a49b;--good:#9fe08a;--warn:#ffb347;--lime:#c8ff3d}
+*{box-sizing:border-box}body{margin:0;background:var(--ink);color:#f3f1ec;font-family:'Manrope',Arial,sans-serif;line-height:1.65}
+a{color:var(--gold)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px 100px}
+header.top{padding:64px 22px 56px;background:linear-gradient(180deg,#15120f,var(--ink));border-bottom:1px solid rgba(217,180,106,.35)}
+header.top .wrap{padding-bottom:0}
+.crumb{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+h1{font-family:'Cinzel',Georgia,serif;font-size:clamp(32px,5vw,58px);line-height:1.1;margin:18px 0 12px;color:var(--gold2)}
+.sub{color:#d0cdc7;max-width:700px;font-size:17px;margin:0 0 22px}
+.meta{display:flex;gap:10px;flex-wrap:wrap}.chip{border:1px solid rgba(217,180,106,.45);padding:6px 12px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold2)}
+section{padding:54px 0;border-bottom:1px solid rgba(217,180,106,.16)}
+h2{font-family:'Cinzel',Georgia,serif;font-size:clamp(25px,3.2vw,36px);color:var(--gold2);margin:0 0 6px}
+h3{font-family:'Cinzel',Georgia,serif;font-size:20px;color:#f7ecd4;margin:28px 0 10px}
+p{color:#d3d1cd}.lead{font-size:17px;color:#e5e2dc}
+.card{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid rgba(217,180,106,.28);border-radius:4px;padding:26px;margin:22px 0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center}
+.kpi{text-align:center;border-top:2px solid var(--gold)}.kpi b{font-family:'Cinzel',Georgia,serif;font-size:34px;color:var(--gold2);display:block}.kpi span{font-size:12px;color:var(--dim);text-transform:uppercase;letter-spacing:.14em}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;margin-top:14px;color:var(--dim)}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.bar{height:16px;background:#22262e;border-radius:10px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%}
+.flow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;margin:24px 0}.flow .box{border:1px solid rgba(217,180,106,.5);padding:16px 20px;text-align:center;min-width:150px;background:#101319}.flow .box b{display:block;font-family:'Cinzel',Georgia,serif;color:var(--gold2);font-size:20px}.flow .box small{color:var(--dim)}.flow .arrow{color:var(--gold);font-size:26px}
+.formula{background:#0a0c10;border:1px dashed rgba(217,180,106,.55);padding:20px;text-align:center;font-family:Georgia,serif;font-size:clamp(17px,2.5vw,24px);color:var(--gold2);margin:18px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:16px 0}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.08)}th{color:var(--gold);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.calc{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.field label{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
+input,select{width:100%;padding:12px 14px;background:#0b0d11;color:#fff;border:1px solid rgba(217,180,106,.4);border-radius:3px;font-size:15px}
+button{background:linear-gradient(135deg,#f3d99b,#c9963c);color:#1a1206;border:0;padding:14px 24px;font-weight:700;cursor:pointer;border-radius:3px}
+.results{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}.result{text-align:center;padding:18px 10px;background:#0b0d11;border-top:2px solid var(--gold)}.result b{font-family:'Cinzel',Georgia,serif;font-size:27px;color:var(--gold2);display:block}.result small{color:var(--dim);font-size:11px;text-transform:uppercase;letter-spacing:.1em}
+.tip{border-left:3px solid var(--gold);padding:12px 18px;background:rgba(217,180,106,.07);margin:18px 0}.warn{border-left-color:var(--warn);background:rgba(255,179,71,.07)}
+ol.steps{padding-left:22px}ol.steps li{padding:8px 0;color:#d3d1cd}
+details{background:#0e1116;border:1px solid rgba(217,180,106,.25);padding:14px 18px;margin:12px 0;border-radius:3px}summary{cursor:pointer;color:var(--gold2);font-weight:600}details p{margin:10px 0 0;font-size:14px}
+.sources li{margin:8px 0;font-size:13px;color:#bfbcb6}
+footer{padding:36px 22px;color:var(--dim);font-size:12px;text-align:center;border-top:1px solid rgba(217,180,106,.2)}
+@media(max-width:780px){.grid,.grid2,.results,.calc{grid-template-columns:1fr}.flow .arrow{transform:rotate(90deg)}}
+/* Éléments propres à cette leçon */
+.chip.offer{border-color:rgba(200,255,61,.55);color:var(--lime);background:rgba(200,255,61,.06)}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}.tw svg{min-width:720px}
+.check{list-style:none;padding:0;margin:16px 0}.check li{position:relative;padding:7px 0 7px 30px;font-size:14px;color:#d3d1cd}.check li::before{content:'✓';position:absolute;left:0;top:7px;color:var(--lime);font-weight:700}
+.cta{background:linear-gradient(135deg,#181510,#0d0f13);border:1px solid rgba(217,180,106,.55);border-top:3px solid var(--gold);padding:30px;border-radius:4px;margin:22px 0}
+.cta h2{margin-top:0}
+.price{font-family:'Cinzel',Georgia,serif;color:var(--gold2);font-size:30px;display:block;margin:8px 0 4px}
+.price small{font-family:'Manrope',Arial,sans-serif;font-size:12px;color:var(--dim);letter-spacing:.14em;text-transform:uppercase}
+a.btn{display:inline-block;text-decoration:none;background:linear-gradient(135deg,#f3d99b,#c9963c);color:#1a1206;padding:14px 24px;font-weight:700;border-radius:3px;margin-top:14px}
+a.btn:hover{filter:brightness(1.08)}
+.note{font-size:12px;color:var(--dim);margin-top:12px}
+@media(max-width:780px){.cta{padding:22px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="crumb">Académie · Musculation · Leçon pratique · Forfait Départ</div>
+  <h1>La surcharge progressive en 3 gestes</h1>
+  <p class="sub">Un seul chiffre à battre, une seule variable à changer. Voici la méthode la plus courte qui soit — et la façon de la garder dans Élan.</p>
+  <div class="meta"><span class="chip offer">Forfait Départ</span><span class="chip">7 min de lecture</span><span class="chip">Leçon pratique + mini-outil</span></div>
+</div></header>
+
+<div class="wrap">
+
+<section>
+  <h2>Objectifs de la leçon</h2>
+  <p class="lead">À la fin, tu sais transformer ta dernière séance en une décision précise pour la prochaine — sans tout changer d'un coup.</p>
+  <div class="grid">
+    <div class="card kpi"><b>01</b><span>Noter la dernière série</span></div>
+    <div class="card kpi"><b>02</b><span>Battre un seul chiffre</span></div>
+    <div class="card kpi"><b>03</b><span>Enregistrer dans Élan</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>1. Un seul chiffre suffit</h2>
+  <p>La surcharge progressive, c'est l'idée simple que ton corps s'adapte à une contrainte un peu supérieure à celle qu'il connaît déjà. En pratique, tu peux faire progresser une série de quatre façons : plus de charge, plus de répétitions, plus de séries, ou un geste plus propre. <strong>Tu n'en choisis qu'une à la fois.</strong></p>
+  <p>Pourquoi si peu ? Parce que si tu changes deux variables en même temps, tu ne sais plus ce qui a marché — et tu notes ta récupération après la séance. Un exemple concret : au développé couché, tu as fait <strong>50 kg × 8</strong>. La semaine suivante, tu as trois options propres :</p>
+  <div class="grid">
+    <div class="card"><h3 style="margin-top:0">Option A · Charge</h3><p>52,5 kg × 8. Même nombre de répétitions, charge +2,5 kg.</p></div>
+    <div class="card"><h3 style="margin-top:0">Option B · Répétitions</h3><p>50 kg × 9. Même charge, une répétition de plus.</p></div>
+    <div class="card"><h3 style="margin-top:0">Option C · Qualité</h3><p>50 kg × 8 avec une descente de 3 secondes et une trajectoire identique sur les 8 reps.</p></div>
+  </div>
+  <div class="card">
+    <div class="tw">
+      <svg viewBox="0 0 900 170" role="img" aria-label="Schéma en trois étapes : noter sa dernière série, battre un seul chiffre, enregistrer dans Élan" style="width:100%;height:auto">
+        <rect x="0" y="28" width="260" height="106" rx="6" fill="#12151b" stroke="#d9b46a" stroke-width="1.5"/>
+        <rect x="320" y="28" width="260" height="106" rx="6" fill="#12151b" stroke="#c8ff3d" stroke-width="1.5"/>
+        <rect x="640" y="28" width="260" height="106" rx="6" fill="#12151b" stroke="#d9b46a" stroke-width="1.5"/>
+        <text x="20" y="62" font-family="Cinzel,Georgia,serif" font-size="18" fill="#c8ff3d">01 · NOTER</text>
+        <text x="20" y="90" font-family="Manrope,Arial" font-size="15" fill="#f3f1ec">50 kg × 8 · RPE 8</text>
+        <text x="20" y="114" font-family="Manrope,Arial" font-size="12" fill="#a9a49b">Dernière série, datée</text>
+        <text x="292" y="90" font-family="Cinzel,Georgia,serif" font-size="30" fill="#d9b46a">→</text>
+        <text x="340" y="62" font-family="Cinzel,Georgia,serif" font-size="18" fill="#c8ff3d">02 · BATTRE UN CHIFFRE</text>
+        <text x="340" y="90" font-family="Manrope,Arial" font-size="15" fill="#f3f1ec">50 kg × 9 — pas 52,5 × 9</text>
+        <text x="340" y="114" font-family="Manrope,Arial" font-size="12" fill="#a9a49b">Une seule variable change</text>
+        <text x="612" y="90" font-family="Cinzel,Georgia,serif" font-size="30" fill="#d9b46a">→</text>
+        <text x="660" y="62" font-family="Cinzel,Georgia,serif" font-size="18" fill="#c8ff3d">03 · ENREGISTRER</text>
+        <text x="660" y="90" font-family="Manrope,Arial" font-size="15" fill="#f3f1ec">Carnet + timer 90 s + PR</text>
+        <text x="660" y="114" font-family="Manrope,Arial" font-size="12" fill="#a9a49b">Historique de l'exercice</text>
+        <text x="0" y="158" fill="#a9a49b" font-size="12">Un chiffre par séance · une séance par décision · la tendance se lit sur plusieurs semaines</text>
+      </svg>
+    </div>
+  </div>
+  <div class="tip"><strong>À retenir :</strong> la progression n'est pas un saut. C'est une série de petits pas que tu peux relire — et c'est précisément ce que permet un carnet d'historique.</div>
+</section>
+
+<section>
+  <h2>2. Les trois gestes, pas à pas</h2>
+
+  <h3>Geste 1 — Note ta dernière série avant de la modifier</h3>
+  <p>Écris quatre choses, dans l'ordre : l'exercice, la charge, les répétitions, et ce que tu as ressenti à la fin. Par exemple : <strong>Développé couché · 50 kg · 8 reps · RPE 8 · repos 90 s</strong>. Le RPE est une note de difficulté sur 10 : 8 veut dire qu'il te restait environ deux répétitions en réserve. C'est cette ligne qui servira de point de comparaison la prochaine fois.</p>
+  <p>Dans Élan, cette ligne devient une entrée datée dans l'historique de l'exercice. Le timer de repos (60 / 90 / 120 s) garde le même intervalle d'une séance à l'autre : tu compares donc deux séries dans des conditions proches, pas deux séances improvisées.</p>
+
+  <h3>Geste 2 — Bat un seul chiffre, choisi selon ce que tu as fait</h3>
+  <table><thead><tr><th>Ce que tu as fait</th><th>Prochaine série</th><th>Pourquoi</th></tr></thead><tbody>
+    <tr><td>50 kg × 8, geste propre</td><td>50 kg × 9</td><td>Tu restes dans la même plage et tu ajoutes une répétition.</td></tr>
+    <tr><td>50 kg × 12, geste propre</td><td>52,5 kg × 8</td><td>Haut de la plage 8–12 : on ajoute 2,5 kg et on redescend en bas de plage.</td></tr>
+    <tr><td>50 kg × 6, difficile</td><td>50 kg × 7</td><td>On consolide avant d'ajouter de la charge.</td></tr>
+    <tr><td>50 kg × 8 mais le geste s'est cassé</td><td>50 kg × 8, tempo ralenti</td><td>La qualité redevient la variable à battre.</td></tr>
+  </tbody></table>
+  <p>Élan calcule sa suggestion exactement sur ce principe : à partir de la dernière série, il propose <strong>+2,5 kg si tu as fait au moins 8 répétitions</strong>, avec un 1RM estimé par la formule d'Epley. C'est une piste de travail, pas un ordre : si le geste ne suit pas, tu gardes la charge.</p>
+
+  <h3>Geste 3 — Enregistre, puis laisse la courbe décider</h3>
+  <p>Note la série dans le carnet, marque le record personnel si tu en as battu un, et ne touche plus rien avant la séance suivante. Une semaine plus tard, ouvre l'historique de l'exercice : regarde la charge, les répétitions et le 1RM estimé <em>ensemble</em>. Une baisse isolée n'est pas un échec ; trois séances de suite sous la tendance sont un signal.</p>
+  <div class="tip warn"><strong>Signal d'alerte :</strong> si la performance recule sur plusieurs séances et que tu es fatigué, le problème est probablement la récupération, pas le manque de stimulus. Vois le chapitre deload du <a href="muscu-precision.html">cours Individualiser son programme</a>.</div>
+</section>
+
+<section>
+  <h2>3. Mini-outil : prochaine charge suggérée</h2>
+  <p>Entre ta dernière série et la plage de répétitions que tu vises. L'outil applique la règle vue plus haut : on ajoute 2,5 kg quand le haut de la plage est atteint, sinon on ajoute une répétition.</p>
+  <div class="card">
+    <div class="calc">
+      <div class="field"><label>Dernière charge (kg)</label><input id="kg" type="number" value="50" min="0" step="0.5"></div>
+      <div class="field"><label>Répétitions réalisées</label><input id="reps" type="number" value="10" min="1" max="50"></div>
+      <div class="field"><label>Haut de ta plage cible</label><input id="cible" type="number" value="12" min="2" max="30"></div>
+      <div class="field"><label>Incrément (kg)</label><input id="inc" type="number" value="2.5" min="0.5" step="0.5"></div>
+    </div>
+    <div style="margin-top:20px"><button onclick="suggerer()">Voir ma prochaine série</button></div>
+    <div class="results">
+      <div class="result"><b id="r-next">—</b><small>Prochaine série</small></div>
+      <div class="result"><b id="r-rm">—</b><small>1RM estimé après</small></div>
+      <div class="result"><b id="r-gain">—</b><small>Écart de 1RM estimé</small></div>
+    </div>
+    <p id="detail" style="font-size:13px;color:var(--dim);margin-top:16px"></p>
+  </div>
+  <div class="tip warn"><strong>Limite de l'outil :</strong> le 1RM affiché est une estimation (Epley), pas une mesure. Il sert à comparer tes séances entre elles. Si la charge proposée te fait perdre le geste, reste à la charge précédente — c'est toujours une progression que de bien la bouger.</div>
+</section>
+
+<section>
+  <h2>4. Ce que tu fais la semaine suivante</h2>
+  <ol class="steps">
+    <li>Note ta série dans les minutes qui suivent, pas de mémoire le lendemain.</li>
+    <li>Lance le timer de repos pour garder le même intervalle qu'avant.</li>
+    <li>Choisis une seule variable à battre et écris-la dans ta note de séance.</li>
+    <li>Enregistre le résultat, puis compare avec la séance précédente du même exercice.</li>
+    <li>Si la série stagne trois fois, regarde le sommeil et la récupération avant d'ajouter du volume.</li>
+  </ol>
+  <ul class="check">
+    <li>J'ai une ligne de départ datée pour mon exercice.</li>
+    <li>Je sais dire quelle variable je vais battre.</li>
+    <li>Je garde le même temps de repos d'une séance à l'autre.</li>
+    <li>Je consulte ma courbe, pas un single record.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Quiz — vérifie que tu as compris</h2>
+  <details><summary>1. Tu as fait 50 kg × 8. Quelle est la progression la plus propre ?</summary><p>50 kg × 9, ou 52,5 kg × 8 — mais pas les deux en même temps. Une seule variable change, sinon tu ne sais plus ce qui a fonctionné.</p></details>
+  <details><summary>2. À quoi sert le timer de repos dans Élan ?</summary><p>À garder un repos comparable (60, 90 ou 120 s) d'une séance à l'autre. Sans ça, tu compares une série reposée avec une série essoufflée.</p></details>
+  <details><summary>3. Ta charge recule sur trois séances et tu dors mal. Que fais-tu ?</summary><p>Tu n'insistes pas aveuglément : tu regardes d'abord la récupération et tu envisages une semaine de décharge, détaillée dans le cours Forfait Transformation.</p></details>
+</section>
+
+<section>
+  <h2>Pour aller plus loin</h2>
+  <p>Quand cette méthode devient un réflexe, deux cours prennent le relais : <a href="muscu-complete.html">Musculation : le cours complet</a> pour régler charges, volume et fréquence, puis <a href="muscu-precision.html">Individualiser son programme</a> pour piloter les périodes de stagnation.</p>
+  <div class="cta">
+    <h2>Tu as la méthode. Garde la trace.</h2>
+    <p>Élan Départ, c'est le carnet de séances pensé pour ces trois gestes : tu notes la charge et les répétitions, tu lances le timer de repos, et tu vois la suggestion de progression calculée depuis ta dernière série. Le tout sur ton appareil.</p>
+    <span class="price">9,90 € <small>achat unique · sans abonnement</small></span>
+    <div><a class="btn" href="https://elan-fr.myshopify.com/products/elan-depart-achat-unique" target="_blank" rel="noopener">Découvrir Élan Départ →</a></div>
+    <p class="note">Ce que tu achètes : un outil de suivi, pas un résultat garanti. Tu restes seul juge de tes charges et de ta récupération.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Sources</h2>
+  <ul class="sources">
+    <li><a href="https://en.wikipedia.org/wiki/Progressive_overload" target="_blank" rel="noopener">Progressive overload — principe, leviers (volume, intensité, fréquence, repos) et exemple 50 kg → 52 kg</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/Strength_training" target="_blank" rel="noopener">Strength training — séries et répétitions, repos entre séries, adaptations neuromusculaires</a></li>
+    <li><a href="https://pubmed.ncbi.nlm.nih.gov/15064596/" target="_blank" rel="noopener">Kraemer &amp; Ratamess (2004), Fundamentals of Resistance Training: Progression and Exercise Prescription — PMID 15064596</a></li>
+    <li><a href="https://pubmed.ncbi.nlm.nih.gov/11828249/" target="_blank" rel="noopener">ACSM position stand (2002), Progression models in resistance training — PMID 11828249</a></li>
+  </ul>
+  <p style="font-size:12px;color:var(--dim)">Contenu pédagogique général. Ne remplace pas un avis médical. En cas de douleur ou de pathologie, demande conseil à un professionnel de santé.</p>
+</section>
+
+</div>
+<nav class="backnav" style="max-width:960px;margin:22px auto 0;padding:0 22px;font-size:12px;color:#a9a49b"><a href="index.html" style="color:#d9b46a">← Catalogue des cours</a> · <a href="../../landing/index.html" style="color:#d9b46a">Présentation Élan</a></nav>
+<footer>élan · académie — musculation · forfait Départ · tes données restent sur ton appareil</footer>
+<script>
+function fr(n){return (Math.round(n*10)/10).toString().replace('.',',')}
+function suggerer(){
+  const kg=+document.getElementById('kg').value;
+  const reps=+document.getElementById('reps').value;
+  const cible=+document.getElementById('cible').value;
+  const inc=+document.getElementById('inc').value;
+  const d=document.getElementById('detail');
+  if(!(kg>0)||!(reps>0)||!(cible>1)||!(inc>0)){d.textContent='Renseigne une charge, des répétitions, une plage cible et un incrément valides.';return;}
+  let nextKg=kg,nextReps=reps,motif='';
+  if(reps>=cible){nextKg=Math.round((kg+inc)*10)/10;nextReps=8;motif='tu as atteint le haut de la plage ('+cible+' reps) : +'+fr(inc)+' kg et retour à 8 reps.';}
+  else if(reps>=8){nextReps=reps+1;motif='tu es dans la plage : même charge, une répétition de plus.';}
+  else {motif='tu es sous 8 reps : on consolide, même charge et mêmes répétitions.';}
+  const avant=kg*(1+reps/30);
+  const apres=nextKg*(1+nextReps/30);
+  const ecart=avant>0?(apres/avant-1)*100:0;
+  document.getElementById('r-next').textContent=fr(nextKg)+' × '+nextReps;
+  document.getElementById('r-rm').textContent=fr(apres)+' kg';
+  document.getElementById('r-gain').textContent=(ecart>=0?'+':'')+fr(ecart)+' %';
+  d.textContent='Dernière série : '+fr(kg)+' kg × '+reps+' → 1RM estimé '+fr(avant)+' kg. '+motif+' Prochaine série : '+fr(nextKg)+' kg × '+nextReps+' → 1RM estimé '+fr(apres)+' kg. Estimation Epley, indicative.';
+}
+suggerer();
+</script>
+</body>
+</html>

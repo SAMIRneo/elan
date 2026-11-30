@@ -38,6 +38,25 @@ document.addEventListener('click',e=>{
     }
     case 'hevy':openHevySheet();break;
     case 'license':licenseSheet();break;
+    /* --- Académie --- */
+    case 'academy':navigate('academy');break;
+    case 'aca-back':navigate('academy');break;
+    case 'aca-course':openSheet('Académie',academyCourseHTML(id));break;
+    case 'aca-open':openAcademyLesson(id);break;
+    case 'aca-locked':toast('Leçon réservée à une formule supérieure');break;
+    case 'aca-next':academyOpenNext();break;
+    case 'aca-complete':{
+      const f=academyFind(id),qs=(f&&f.lesson.quiz)||[];
+      let score=0;
+      qs.forEach((q,qi)=>{const el=document.querySelector(`#sheet input[name="aca-q-${qi}"]:checked`);if(el&&+el.value===q.answer)score++});
+      completeAcademyLesson(id,qs.length?score:null);break;
+    }
+    case 'aca-import':$('#aca-file')?.click();break;
+    case 'aca-do-import':{const f=$('#aca-file')?.files[0];if(f)importAcademyPack(f);break}
+    case 'aca-reset':
+      if(confirm2('Effacer ta progression dans les cours ?')){D.academy.done={};D.academy.seen={};commit();toast('Progression Académie effacée')}
+      break;
+    case 'aca-nps':D.checked=D.checked||{};D.checked['aca-nps']=true;commit();toast('Merci pour ton retour !');break;
     case 'lang':toggleLang();break;
     case 'sync-host':syncHost();break;
     case 'sync-join-open':syncJoinSheet();break;

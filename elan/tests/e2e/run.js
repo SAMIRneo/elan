@@ -442,7 +442,7 @@ async function addExo(page, query, name) {
     });
     await check('cache versionné présent', () => assert.ok(cache.keys.some(k => k.startsWith('elan-'))));
     await check('CSS et scripts précachés', () => {
-      ['/styles.css', '/js/01-core.js', '/js/13-sync.js', '/landing/index.html'].forEach(f => assert.ok(cache.names.includes(f), f + ' absent'));
+      ['/styles.css', '/js/01-core.js', '/js/13-sync.js', '/js/15-academy.js', '/assets/academy/fr.json', '/landing/index.html'].forEach(f => assert.ok(cache.names.includes(f), f + ' absent'));
     });
     await ctx.setOffline(true);
     await page.reload(); await page.waitForTimeout(500);
@@ -485,6 +485,40 @@ async function addExo(page, query, name) {
       await page.waitForTimeout(1500);
       await check('données synchronisées entre appareils', async () => assert.strictEqual(await page.evaluate(() => JSON.parse(localStorage.getItem('el-v1:p2pA')).gems), 99));
     } finally { await ctxB.close(); }
+  });
+
+  /* 12 — Académie : catalogue, gating par formule, progression et quiz */
+  await scenario('12. Académie et formules', async ({ page, check }) => {
+    await seed(page, 'aca');
+    await page.locator('[data-act="more"]').click();
+    await page.locator('#sheet [data-go="academy"]').click();
+    await check('3 parcours affichés', async () => {
+      const t = await page.locator('#view').innerText();
+      for (const n of ['Fondations', 'Hypertrophie', 'Transformation']) assert.ok(t.includes(n), n + ' absent');
+    });
+    await check('30 leçons chargées', async () => assert.strictEqual(await page.evaluate(() => ACADEMY.courses.reduce((n, c) => n + c.lessons.length, 0)), 30));
+    await page.locator('[data-act="aca-course"][data-id="fondations"]').click();
+    await check('leçons supérieures verrouillées en Départ', async () => assert.ok(await page.locator('[data-act="aca-locked"]').count() > 0));
+    await page.locator('[data-act="aca-open"][data-id="f1"]').click();
+    await page.locator('#sheet [data-act="aca-complete"]').click();
+    await check('leçon 1 terminée et sauvegardée', async () => assert.ok(await page.evaluate(() => !!JSON.parse(localStorage.getItem('el-v1:aca')).academy.done.f1)));
+    await page.reload(); await page.waitForSelector('#view');
+    await check('progression persistée après reload', async () => assert.ok(await page.evaluate(() => !!D.academy.done.f1)));
+    await page.evaluate(() => {
+      D.settings.license = { plan: 'pro', email: 'test@elan.local', exp: '', caps: {}, sub: '', status: 'active', term: 'monthly', graceUntil: '' };
+      save();
+    });
+    await page.reload(); await page.waitForSelector('#view');
+    await page.locator('[data-act="more"]').click();
+    await page.locator('#sheet [data-go="academy"]').click();
+    await page.locator('[data-act="aca-course"][data-id="fondations"]').click();
+    await check('leçon Pro débloquée', async () => assert.strictEqual(await page.locator('[data-act="aca-open"][data-id="f6"]').count(), 1));
+    await page.locator('[data-act="aca-open"][data-id="f5"]').click();
+    await page.locator('#sheet input[name="aca-q-0"][value="1"]').check();
+    await page.locator('#sheet input[name="aca-q-1"][value="1"]').check();
+    await page.locator('#sheet [data-act="aca-complete"]').click();
+    await check('score du quiz stocké', async () => assert.strictEqual(await page.evaluate(() => D.academy.done.f5.score), 2));
+    await check('pack invalide rejeté', async () => assert.strictEqual(await page.evaluate(() => validateAcademyPack({ schema: 1, courses: [] })), false));
   });
 
   for (const r of results) {

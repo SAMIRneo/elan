@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Élan · Individualiser son programme</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap');
+:root{--ink:#08090b;--panel:#12151b;--panel2:#0d0f13;--gold:#d9b46a;--gold2:#f6e6bd;--dim:#a9a49b;--good:#9fe08a;--warn:#ffb347;--lime:#c8ff3d}
+*{box-sizing:border-box}body{margin:0;background:var(--ink);color:#f3f1ec;font-family:'Manrope',Arial,sans-serif;line-height:1.65}
+a{color:var(--gold)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px 100px}
+header.top{padding:64px 22px 56px;background:linear-gradient(180deg,#15120f,var(--ink));border-bottom:1px solid rgba(217,180,106,.35)}
+header.top .wrap{padding-bottom:0}
+.crumb{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+h1{font-family:'Cinzel',Georgia,serif;font-size:clamp(32px,5vw,58px);line-height:1.1;margin:18px 0 12px;color:var(--gold2)}
+.sub{color:#d0cdc7;max-width:700px;font-size:17px;margin:0 0 22px}
+.meta{display:flex;gap:10px;flex-wrap:wrap}.chip{border:1px solid rgba(217,180,106,.45);padding:6px 12px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold2)}
+section{padding:54px 0;border-bottom:1px solid rgba(217,180,106,.16)}
+h2{font-family:'Cinzel',Georgia,serif;font-size:clamp(25px,3.2vw,36px);color:var(--gold2);margin:0 0 6px}
+h3{font-family:'Cinzel',Georgia,serif;font-size:20px;color:#f7ecd4;margin:28px 0 10px}
+p{color:#d3d1cd}.lead{font-size:17px;color:#e5e2dc}
+.card{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid rgba(217,180,106,.28);border-radius:4px;padding:26px;margin:22px 0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center}
+.kpi{text-align:center;border-top:2px solid var(--gold)}.kpi b{font-family:'Cinzel',Georgia,serif;font-size:34px;color:var(--gold2);display:block}.kpi span{font-size:12px;color:var(--dim);text-transform:uppercase;letter-spacing:.14em}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;margin-top:14px;color:var(--dim)}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.bar{height:16px;background:#22262e;border-radius:10px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%}
+.flow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;margin:24px 0}.flow .box{border:1px solid rgba(217,180,106,.5);padding:16px 20px;text-align:center;min-width:150px;background:#101319}.flow .box b{display:block;font-family:'Cinzel',Georgia,serif;color:var(--gold2);font-size:20px}.flow .box small{color:var(--dim)}.flow .arrow{color:var(--gold);font-size:26px}
+.formula{background:#0a0c10;border:1px dashed rgba(217,180,106,.55);padding:20px;text-align:center;font-family:Georgia,serif;font-size:clamp(17px,2.5vw,24px);color:var(--gold2);margin:18px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:16px 0}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.08)}th{color:var(--gold);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.calc{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.field label{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
+input,select{width:100%;padding:12px 14px;background:#0b0d11;color:#fff;border:1px solid rgba(217,180,106,.4);border-radius:3px;font-size:15px}
+button{background:linear-gradient(135deg,#f3d99b,#c9963c);color:#1a1206;border:0;padding:14px 24px;font-weight:700;cursor:pointer;border-radius:3px}
+.results{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}.result{text-align:center;padding:18px 10px;background:#0b0d11;border-top:2px solid var(--gold)}.result b{font-family:'Cinzel',Georgia,serif;font-size:27px;color:var(--gold2);display:block}.result small{color:var(--dim);font-size:11px;text-transform:uppercase;letter-spacing:.1em}
+.tip{border-left:3px solid var(--gold);padding:12px 18px;background:rgba(217,180,106,.07);margin:18px 0}.warn{border-left-color:var(--warn);background:rgba(255,179,71,.07)}
+ol.steps{padding-left:22px}ol.steps li{padding:8px 0;color:#d3d1cd}
+details{background:#0e1116;border:1px solid rgba(217,180,106,.25);padding:14px 18px;margin:12px 0;border-radius:3px}summary{cursor:pointer;color:var(--gold2);font-weight:600}details p{margin:10px 0 0;font-size:14px}
+.sources li{margin:8px 0;font-size:13px;color:#bfbcb6}
+footer{padding:36px 22px;color:var(--dim);font-size:12px;text-align:center;border-top:1px solid rgba(217,180,106,.2)}
+@media(max-width:780px){.grid,.grid2,.results,.calc{grid-template-columns:1fr}.flow .arrow{transform:rotate(90deg)}}
+/* Éléments propres à ce cours */
+.chip.offer{border-color:rgba(200,255,61,.55);color:var(--lime);background:rgba(200,255,61,.06)}
+.toc{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:22px}
+.toc a{display:flex;gap:12px;align-items:baseline;text-decoration:none;border:1px solid rgba(217,180,106,.3);background:#0e1116;padding:14px 16px;border-radius:3px;color:#e5e2dc;font-size:14px;transition:border-color .2s,transform .2s}
+.toc a:hover{border-color:var(--lime);transform:translateY(-2px)}
+.toc a b{font-family:'Cinzel',Georgia,serif;color:var(--gold2);font-size:15px;min-width:26px}
+.toc a span{color:var(--dim)}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}.tw svg{min-width:720px}
+.check{list-style:none;padding:0;margin:16px 0}.check li{position:relative;padding:7px 0 7px 30px;font-size:14px;color:#d3d1cd}.check li::before{content:'✓';position:absolute;left:0;top:7px;color:var(--lime);font-weight:700}
+.tree{margin:22px 0}
+.tree .node{background:#0e1116;border:1px solid rgba(217,180,106,.45);border-radius:3px;padding:14px 16px;font-size:14px;color:#e5e2dc}
+.tree .root{border-color:var(--lime);font-family:'Cinzel',Georgia,serif;color:var(--gold2);text-align:center;font-size:17px}
+.branches{display:flex;gap:14px;margin-top:16px}
+.branch{flex:1;border-left:1px solid rgba(217,180,106,.45);padding-left:14px}
+.branch .sub{margin-top:12px}
+.tag{display:inline-block;font-size:10px;letter-spacing:.14em;padding:3px 8px;border-radius:20px;margin-bottom:8px}
+.tag.oui{background:rgba(200,255,61,.14);color:var(--lime)}
+.tag.non{background:rgba(255,179,71,.14);color:var(--warn)}
+.cta{background:linear-gradient(135deg,#181510,#0d0f13);border:1px solid rgba(217,180,106,.55);border-top:3px solid var(--gold);padding:30px;border-radius:4px;margin:22px 0}
+.cta h2{margin-top:0}
+.price{font-family:'Cinzel',Georgia,serif;color:var(--gold2);font-size:30px;display:block;margin:8px 0 4px}
+.price small{font-family:'Manrope',Arial,sans-serif;font-size:12px;color:var(--dim);letter-spacing:.14em;text-transform:uppercase}
+a.btn{display:inline-block;text-decoration:none;background:linear-gradient(135deg,#f3d99b,#c9963c);color:#1a1206;padding:14px 24px;font-weight:700;border-radius:3px;margin-top:14px}
+a.btn:hover{filter:brightness(1.08)}
+.note{font-size:12px;color:var(--dim);margin-top:12px}
+@media(max-width:780px){.toc{grid-template-columns:1fr}.branches{flex-direction:column}.branch{border-left:0;border-top:1px solid rgba(217,180,106,.45);padding-left:0;padding-top:12px}.cta{padding:22px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="crumb">Académie · Musculation · Cours avancé · Forfait Transformation</div>
+  <h1>Individualiser son programme</h1>
+  <p class="sub">Quand ralentir, quoi garder, comment mesurer un record sans se tromper — et comment préserver ta force pendant une sèche.</p>
+  <div class="meta"><span class="chip offer">Forfait Transformation</span><span class="chip">45 min de lecture</span><span class="chip">5 chapitres · 2 outils</span></div>
+</div></header>
+
+<div class="wrap">
+
+<section>
+  <h2>Sommaire</h2>
+  <p class="lead">Ce cours s'adresse à toi si tu as déjà un historique de séances et que tu veux piloter, pas seulement suivre.</p>
+  <nav class="toc" aria-label="Sommaire du cours">
+    <a href="#deload"><b>01</b><span>Deload : quand ralentir</span></a>
+    <a href="#individualiser"><b>02</b><span>Individualiser son programme</span></a>
+    <a href="#records"><b>03</b><span>Suivre ses records sans se tromper</span></a>
+    <a href="#semaine"><b>04</b><span>Construire sa semaine type</span></a>
+    <a href="#seche"><b>05</b><span>Garder la force pendant la sèche</span></a>
+  </nav>
+</section>
+
+<section id="deload">
+  <h2>1. Deload : quand ralentir</h2>
+  <p>Une décharge est une semaine où tu réduis volume ou charge tout en gardant le mouvement. Ce n'est pas un abandon : c'est un outil de récupération planifié. Le principe vient de la planification cyclique : on alterne des phases de stimulation et des phases plus légères pour rester dans la zone où le corps s'adapte.</p>
+  <div class="card">
+    <h3 style="margin-top:0">Arbre de décision du deload</h3>
+    <div class="tree">
+      <div class="node root">3 séances de suite sous ta tendance ?</div>
+      <div class="branches">
+        <div class="branch">
+          <span class="tag non">NON</span>
+          <div class="node">Continue. Observe encore 2 semaines avant de conclure : une séance isolée ne dit rien.</div>
+        </div>
+        <div class="branch">
+          <span class="tag oui">OUI</span>
+          <div class="node">Sommeil, stress et sensation générale sont-ils corrects ?</div>
+          <div class="branches sub">
+            <div class="branch">
+              <span class="tag non">NON</span>
+              <div class="node">Protège le sommeil et allège la semaine. En cas de douleur, arrête et demande conseil à un professionnel de santé.</div>
+            </div>
+            <div class="branch">
+              <span class="tag oui">OUI</span>
+              <div class="node">Semaine de décharge : −40 à −50 % de séries, charge réduite d'environ 10 %, mêmes gestes.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <h3>Exemple chiffré</h3>
+  <p>Ta semaine habituelle sur un exercice : 4 séries à 60 kg. Semaine de décharge : <strong>2 séries à 55 kg</strong>, même tempo, même échauffement. Tu ne testes rien, tu ne cherches pas de record. À la reprise, tu reviens à 3 séries à 57,5 kg puis tu remontes d'un palier quand le geste et l'énergie sont là.</p>
+  <div class="tip"><strong>Honnêteté sur les chiffres :</strong> −40 à −50 % de volume et −10 % de charge sont des repères pratiques courants, pas une règle validée pour tout le monde. Une revue critique des modèles de périodisation rappelle qu'ils ne s'appliquent pas uniformément à tous les pratiquants. Observe ta propre réponse.</div>
+  <div class="tip warn"><strong>Si la baisse persiste après la décharge :</strong> ne l'enchaîne pas indéfiniment. Regarde le sommeil, l'apport alimentaire, le stress et la fréquence ; demande un avis professionnel si tu as mal ou si tu es malade.</div>
+</section>
+
+<section id="individualiser">
+  <h2>2. Individualiser son programme</h2>
+  <p>La méthode tient en une phrase : <strong>garde ce qui marche, retire ce qui coûte trop cher en récupération, et ajoute seulement ce qui sert un objectif clair.</strong></p>
+  <p>Écris trois lignes avant de modifier quoi que ce soit :</p>
+  <ol class="steps">
+    <li><strong>Ce qui progresse</strong> — ex. : développé couché, 50 × 8 → 52,5 × 8 sur trois semaines.</li>
+    <li><strong>Ce qui stagne</strong> — ex. : rowing, 50 × 8 depuis quatre séances.</li>
+    <li><strong>Ce que tu testes</strong> — ex. : +1 série sur le rowing, rien d'autre.</li>
+  </ol>
+  <div class="card">
+    <table><thead><tr><th>Observation</th><th>Décision</th><th>Ce que tu ne changes pas</th></tr></thead><tbody>
+      <tr><td>Un exercice progresse, l'autre stagne</td><td>Garde le premier, ajoute 1 série au second</td><td>La charge de l'exercice qui progresse</td></tr>
+      <tr><td>Tu es épuisé plus de 48 h après la séance</td><td>Retire 1 ou 2 séries par exercice</td><td>La fréquence et les gestes appris</td></tr>
+      <tr><td>Un seul groupe musculaire prend du retard</td><td>Ajoute 1 série hebdomadaire ciblée</td><td>Le reste du programme</td></tr>
+      <tr><td>Tout stagne en même temps</td><td>Décharge courte, puis reprise progressive</td><td>Les habitudes de sommeil et de repos</td></tr>
+    </tbody></table>
+  </div>
+  <div class="tip"><strong>Règle de stabilité :</strong> individualiser ne veut pas dire tout changer chaque semaine. Garde le même noyau d'exercices 6 à 8 semaines pour que ton historique reste lisible. C'est précisément ce que permet l'historique par exercice dans Élan.</div>
+</section>
+
+<section id="records">
+  <h2>3. Suivre ses records sans se tromper</h2>
+  <p>Un record personnel n'a de valeur que s'il est comparable au précédent. Quatre sources d'erreur reviennent souvent : une variante d'exercice changée sans le noter, une plage de répétitions différente, un 1RM estimé à partir de 15 répétitions, et une journée particulièrement bonne prise pour une tendance.</p>
+  <div class="grid">
+    <div class="card kpi"><b>PR</b><span>un événement ponctuel</span></div>
+    <div class="card kpi"><b>1RM</b><span>une estimation</span></div>
+    <div class="card kpi"><b>3 séances</b><span>le début d'un signal</span></div>
+  </div>
+  <h3>Règles de comparaison</h3>
+  <ul class="check">
+    <li>Même exercice, même variante, même nom dans le carnet.</li>
+    <li>Même plage de répétitions pour comparer les charges.</li>
+    <li>Pour estimer un 1RM, privilégie une série de 2 à 10 répétitions.</li>
+    <li>Un écart sous 2,5 % ressemble plus à du bruit qu'à un vrai changement.</li>
+  </ul>
+
+  <h3>Outil — détection de stagnation sur 3 séances</h3>
+  <p>Entre tes trois dernières séances du même exercice. L'outil convertit chaque série en 1RM estimé (Epley) puis compare la première et la troisième.</p>
+  <div class="card">
+    <div class="calc">
+      <div class="field"><label>Séance −2 · charge</label><input id="k1" type="number" value="50" min="0" step="0.5"></div>
+      <div class="field"><label>Séance −2 · reps</label><input id="r1" type="number" value="8" min="1" max="30"></div>
+      <div class="field"><label>Séance −1 · charge</label><input id="k2" type="number" value="50" min="0" step="0.5"></div>
+      <div class="field"><label>Séance −1 · reps</label><input id="r2" type="number" value="8" min="1" max="30"></div>
+      <div class="field"><label>Dernière séance · charge</label><input id="k3" type="number" value="50" min="0" step="0.5"></div>
+      <div class="field"><label>Dernière séance · reps</label><input id="r3" type="number" value="9" min="1" max="30"></div>
+    </div>
+    <div style="margin-top:20px"><button onclick="detecter()">Analyser mes 3 séances</button></div>
+    <div class="results">
+      <div class="result"><b id="r-base">—</b><small>1RM séance −2</small></div>
+      <div class="result"><b id="r-last">—</b><small>1RM dernière séance</small></div>
+      <div class="result"><b id="r-var">—</b><small>Variation</small></div>
+    </div>
+    <p id="verdict" style="font-size:15px;color:var(--gold2);margin-top:18px"></p>
+    <p id="detail" style="font-size:13px;color:var(--dim);margin-top:8px"></p>
+  </div>
+  <div class="tip warn"><strong>Ce que l'outil ne fait pas :</strong> il ne diagnostique rien. Il signale seulement que trois séances ne racontent pas la même histoire que les précédentes. La décision reste la tienne, et le sommeil comme le stress comptent autant que les chiffres.</div>
+  <p>Dans Élan, les PR sont enregistrés par exercice et le graphe affiche charge, répétitions et 1RM estimé dans le temps. Pense à nommer la variante dans ta note si tu changes de prise : sinon l'historique perd son sens.</p>
+</section>
+
+<section id="semaine">
+  <h2>4. Construire sa semaine type</h2>
+  <p>Une semaine type n'est pas une prison : c'est une carte que tu ouvres le dimanche et que tu fermes le samedi. Elle doit être assez simple pour être répétée, assez souple pour absorber une journée difficile.</p>
+  <div class="tw">
+    <table><thead><tr><th>Jour</th><th>Contenu</th><th>Durée indicative</th></tr></thead><tbody>
+      <tr><td>Lundi</td><td>Haut A · développé, tirage, accessoire</td><td>50 min</td></tr>
+      <tr><td>Mardi</td><td>Bas A · squat, hingement, mollet</td><td>50 min</td></tr>
+      <tr><td>Mercredi</td><td>Marche 30 min · repos planifié</td><td>30 min</td></tr>
+      <tr><td>Jeudi</td><td>Haut B · variantes et prise neutre</td><td>50 min</td></tr>
+      <tr><td>Vendredi</td><td>Bas B · variantes et unilateral</td><td>50 min</td></tr>
+      <tr><td>Samedi</td><td>Cardio léger 30 min, si tu veux</td><td>30 min</td></tr>
+      <tr><td>Dimanche</td><td>Jour de repos protégé</td><td>—</td></tr>
+    </tbody></table>
+  </div>
+  <ul class="check">
+    <li>Deux séances par groupe musculaire, espacées d'environ 48 h.</li>
+    <li>Deux jours de renforcement par semaine au minimum, d'après les repères de santé publique.</li>
+    <li>Une journée de repos protégée : c'est une décision, pas une défaite.</li>
+    <li>Si tu fais du cardio et de la force, espace les séances de plusieurs heures ou alterne les jours.</li>
+  </ul>
+
+  <h3>Schéma de périodisation — un mesocycle de 4 semaines</h3>
+  <div class="card">
+    <div class="tw">
+      <svg viewBox="0 0 900 270" role="img" aria-label="Périodisation sur quatre semaines avec trois semaines de progression puis une semaine de décharge" style="width:100%;height:auto">
+        <text x="0" y="26" font-family="Cinzel,Georgia,serif" font-size="18" fill="#f6e6bd">Micro = 1 semaine · Méso = 4 semaines · Macro ≈ 3 mois</text>
+        <line x1="70" y1="200" x2="870" y2="200" stroke="rgba(217,180,106,.35)"/>
+        <rect x="90" y="128" width="120" height="72" rx="4" fill="#d9b46a"/>
+        <rect x="250" y="108" width="120" height="92" rx="4" fill="#d9b46a"/>
+        <rect x="410" y="88" width="120" height="112" rx="4" fill="#d9b46a"/>
+        <rect x="570" y="158" width="120" height="42" rx="4" fill="#ffb347"/>
+        <rect x="730" y="108" width="120" height="92" rx="4" fill="#c8ff3d"/>
+        <g font-family="Manrope,Arial" font-size="13" fill="#1a1206" text-anchor="middle">
+          <text x="150" y="170">S1 · 50 kg</text>
+          <text x="310" y="158">S2 · 52,5</text>
+          <text x="470" y="148">S3 · 55 kg</text>
+          <text x="630" y="184" fill="#1a1206">S4 · décharge</text>
+          <text x="790" y="158">S5 · 52,5</text>
+        </g>
+        <g font-family="Cinzel,Georgia,serif" font-size="14" fill="#f6e6bd" text-anchor="middle">
+          <text x="150" y="222">PROGRESSION</text><text x="390" y="222"><tspan>PROGRESSION</tspan></text><text x="790" y="222">REPRISE</text>
+        </g>
+        <text x="570" y="222" text-anchor="middle" font-family="Cinzel,Georgia,serif" font-size="14" fill="#ffb347">DÉCHARGE</text>
+        <text x="0" y="258" font-family="Manrope,Arial" font-size="12" fill="#a9a49b">On progresse trois semaines, on allège la quatrième, puis on reprend un cran en dessous du dernier palier.</text>
+      </svg>
+    </div>
+    <div class="legend"><span><i class="dot" style="background:#d9b46a"></i>Semaines de charge</span><span><i class="dot" style="background:#ffb347"></i>Semaine allégée</span><span><i class="dot" style="background:#c8ff3d"></i>Reprise contrôlée</span></div>
+  </div>
+  <p>La heatmap d'Élan sur 16 semaines permet de voir l'ensemble : les blocs de régularité, les semaines allégées et les interruptions. C'est une carte de ta constance, pas un score.</p>
+</section>
+
+<section id="seche">
+  <h2>5. Garder la force pendant la sèche</h2>
+  <p>En déficit énergétique, l'objectif change : il s'agit surtout de <strong>préserver</strong> ce que tu as construit. Tu ne vas pas forcément battre des records chaque semaine, et ce n'est pas le but de cette période.</p>
+  <div class="grid2">
+    <div>
+      <h3>Les quatre leviers</h3>
+      <ol class="steps">
+        <li><strong>Garde les charges lourdes.</strong> Une à deux séances avec des charges élevées par semaine, même si le volume baisse.</li>
+        <li><strong>Réduis le volume avant l'intensité.</strong> Moins de séries, pas forcément moins de charge.</li>
+        <li><strong>Ne cours pas après les PR.</strong> Un 1RM estimé peut baisser avec la fatigue ; regarde la tendance sur plusieurs semaines.</li>
+        <li><strong>Protège le sommeil.</strong> C'est encore plus vrai quand l'apport énergétique baisse.</li>
+      </ol>
+    </div>
+    <div>
+      <h3>Ce que dit la recherche</h3>
+      <p>Un essai contrôlé de 2016 (Longland et al.) a comparé deux apports protéiques chez des adultes en déficit avec entraînement intense : le groupe à apport plus élevé a gagné davantage de masse maigre et perdu davantage de masse grasse. C'est un résultat de recherche sur un protocole précis, pas une prescription universelle.</p>
+      <p>Une synthèse plus récente rappelle que la qualité de la perte de poids — masse maigre, force, fonction — doit être regardée au-delà du seul chiffre sur la balance.</p>
+    </div>
+  </div>
+  <div class="tw">
+    <table><thead><tr><th>Variable</th><th>À garder</th><th>À ajuster</th></tr></thead><tbody>
+      <tr><td>Charge sur les gestes principaux</td><td>Au moins une séance lourde par semaine</td><td>Éventuellement un cran en dessous les jours de fatigue</td></tr>
+      <tr><td>Nombre de séries</td><td>Le noyau d'exercices</td><td>−1 à −2 séries par exercice si la récupération suit mal</td></tr>
+      <tr><td>Cardio</td><td>Ce que tu fais déjà</td><td>Ajouter progressivement, sans empiéter sur les jambes lourdes</td></tr>
+      <tr><td>Sommeil et repos</td><td>7 h ou plus, horaires réguliers</td><td>Aucune compression : c'est le levier à protéger</td></tr>
+    </tbody></table>
+  </div>
+  <div class="tip warn"><strong>Important :</strong> ce chapitre est pédagogique et ne constitue ni un avis médical ni un plan nutritionnel personnalisé. En cas de pathologie, de traitement, de grossesse ou d'antécédent de trouble alimentaire, demande conseil à un professionnel de santé.</div>
+</section>
+
+<section>
+  <h2>Check-list du pilote</h2>
+  <ul class="check">
+    <li>Je sais reconnaître trois séances sous la tendance.</li>
+    <li>J'ai un arbre de décision clair avant de décharger.</li>
+    <li>Je compare toujours la même variante d'exercice.</li>
+    <li>Je traite un écart sous 2,5 % comme du bruit.</li>
+    <li>Ma semaine type est écrite en sept lignes.</li>
+    <li>J'ai au moins une journée de repos protégée.</li>
+    <li>En sèche, je garde les charges lourdes et je réduis le volume.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Quiz — vérifie que tu as compris</h2>
+  <details><summary>1. À quoi sert une semaine de décharge ?</summary><p>À récupérer tout en gardant le mouvement, puis à relancer la progression. Ce n'est ni un abandon ni un test de charge.</p></details>
+  <details><summary>2. Pourquoi ne pas mélanger deux variantes dans une même courbe ?</summary><p>Parce que la prise ou l'angle change l'exercice. Tu comparerais deux mouvements différents et tu lirais une fausse régression.</p></details>
+  <details><summary>3. Trois séances sont stables, avec 1,8 % d'écart. Que conclure ?</summary><p>Pas grand-chose : sous le seuil de 2,5 %, c'est du bruit. Observe encore et garde la même variante.</p></details>
+  <details><summary>4. En sèche, que vaut-il mieux garder en priorité ?</summary><p>Les charges lourdes sur les gestes principaux et le sommeil. On réduit plutôt le nombre de séries que l'intensité.</p></details>
+</section>
+
+<section>
+  <h2>Pour aller plus loin</h2>
+  <div class="cta">
+    <h2>Le pilotage demande de l'historique.</h2>
+    <p>Avec Élan Transformation, tu gardes la vision long terme : historique par exercice, PR, 1RM estimé, heatmap de régularité et suggestion de progression. Tu vois les semaines de charge, les semaines allégées et la reprise — sur ton appareil, sans dépendre d'un service.</p>
+    <span class="price">39,90 € <small>achat unique · sans abonnement</small></span>
+    <div><a class="btn" href="https://elan-fr.myshopify.com/products/elan-transformation-achat-unique" target="_blank" rel="noopener">Découvrir Élan Transformation →</a></div>
+    <p class="note">Élan est un carnet et un outil de suivi : il n'établit pas de diagnostic, ne garantit aucun résultat et ne remplace pas un accompagnement professionnel.</p>
+  </div>
+  <p style="font-size:13px;color:var(--dim)">Avant ce niveau : <a href="muscu-geste.html">La surcharge progressive en 3 gestes</a> et <a href="muscu-complete.html">Musculation : le cours complet</a>.</p>
+</section>
+
+<section>
+  <h2>Sources</h2>
+  <ul class="sources">
+    <li><a href="https://en.wikipedia.org/wiki/Sports_periodization" target="_blank" rel="noopener">Sports periodization — cycles micro / méso / macro, alternance charge et récupération, limites du modèle</a></li>
+    <li><a href="https://pubmed.ncbi.nlm.nih.gov/29189930/" target="_blank" rel="noopener">Kiely (2018), Periodization Theory: Confronting an Inconvenient Truth — PMID 29189930</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/One-repetition_maximum" target="_blank" rel="noopener">One-repetition maximum — formule d'Epley et marge d'erreur des estimations</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/Strength_training" target="_blank" rel="noopener">Strength training — fréquence, volume, repos et adaptations</a></li>
+    <li><a href="https://www.cdc.gov/physical-activity-basics/guidelines/adults.html" target="_blank" rel="noopener">CDC — 2 jours ou plus de renforcement musculaire par semaine</a></li>
+    <li><a href="https://www.cdc.gov/sleep/about/index.html" target="_blank" rel="noopener">CDC — 7 heures ou plus de sommeil par nuit chez l'adulte</a></li>
+    <li><a href="https://pubmed.ncbi.nlm.nih.gov/26817506/" target="_blank" rel="noopener">Longland et al. (2016), apport protéique élevé vs faible en déficit avec exercice intense — PMID 26817506</a></li>
+    <li><a href="https://europepmc.org/article/MED/43092995" target="_blank" rel="noopener">Eun &amp; Yoo (2026), qualité de la perte de poids : masse maigre, force et fonction — PMID 43092995</a></li>
+  </ul>
+  <p style="font-size:12px;color:var(--dim)">Contenu pédagogique général. Ne remplace pas un avis médical ou nutritionnel. Les seuils et pourcentages présentés sont des repères, pas des garanties de résultat.</p>
+</section>
+
+</div>
+<nav class="backnav" style="max-width:960px;margin:22px auto 0;padding:0 22px;font-size:12px;color:#a9a49b"><a href="index.html" style="color:#d9b46a">← Catalogue des cours</a> · <a href="../../landing/index.html" style="color:#d9b46a">Présentation Élan</a></nav>
+<footer>élan · académie — musculation · forfait Transformation · tes données restent sur ton appareil</footer>
+<script>
+function fr(n){return (Math.round(n*10)/10).toString().replace('.',',')}
+function detecter(){
+  const k=[+document.getElementById('k1').value,+document.getElementById('k2').value,+document.getElementById('k3').value];
+  const r=[+document.getElementById('r1').value,+document.getElementById('r2').value,+document.getElementById('r3').value];
+  const d=document.getElementById('detail'),v=document.getElementById('verdict');
+  if(k.some(x=>!(x>0))||r.some(x=>!(x>0))){v.textContent='Renseigne les six chiffres.';d.textContent='';return;}
+  const rm=k.map((x,i)=>x*(1+r[i]/30));
+  const base=rm[0],last=rm[2];
+  const variation=base>0?(last/base-1)*100:0;
+  document.getElementById('r-base').textContent=fr(base)+' kg';
+  document.getElementById('r-last').textContent=fr(last)+' kg';
+  document.getElementById('r-var').textContent=(variation>=0?'+':'')+fr(variation)+' %';
+  let titre,action;
+  if(variation>=2.5){titre='Tendance positive';action='Continue la double progression sur cette variante, sans changer autre chose.';}
+  else if(variation>-2.5){titre='Stagnation probable';action='Vérifie le sommeil et le volume, puis applique l’arbre de décision du deload.';}
+  else {titre='Recul net';action='Allège la semaine, regarde la récupération et reprends un cran en dessous.';}
+  v.textContent=titre+' — '+action;
+  d.textContent='1RM Epley : S−2 = '+fr(rm[0])+' kg ('+fr(k[0])+' × '+r[0]+') · S−1 = '+fr(rm[1])+' kg ('+fr(k[1])+' × '+r[1]+') · S0 = '+fr(rm[2])+' kg ('+fr(k[2])+' × '+r[2]+'). Meilleure séance : '+fr(Math.max(...rm))+' kg. Seuil de lecture : 2,5 %. Outil indicatif, pas un diagnostic.';
+}
+detecter();
+</script>
+</body>
+</html>

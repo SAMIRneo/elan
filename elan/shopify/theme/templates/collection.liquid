@@ -1,0 +1,11 @@
+<div style="max-width:1000px;margin:0 auto;padding:56px 24px;background:#0b0c0f;min-height:70vh">
+  <h1 style="font-family:Georgia,serif;color:#f6e6bd">{{ collection.title | default: 'Toutes les formules' }}</h1>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px">
+  {% for product in collection.products %}
+    <a href="{{ product.url }}" style="border:1px solid rgba(217,180,106,.4);padding:24px;color:#fff">
+      <h2 style="font-family:Georgia,serif;color:#f6e6bd">{{ product.title }}</h2>
+      <p style="color:#d9b46a">{{ product.price | money }}</p>
+    </a>
+  {% endfor %}
+  </div>
+</div>
