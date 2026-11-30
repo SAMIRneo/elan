@@ -160,8 +160,12 @@ function b64ToBytes(value) {
   try { return Uint8Array.from(atob(s), c => c.charCodeAt(0)); } catch { return null; }
 }
 
-function toBase64(str) {
-  const bytes = new TextEncoder().encode(str);
+function toBase64(value) {
+  /* crypto.subtle.sign() renvoie un ArrayBuffer (pas une chaîne) : ne jamais
+     le convertir en chaîne, sinon on signe "[object ArrayBuffer]". */
+  const bytes = typeof value === 'string'
+    ? new TextEncoder().encode(value)
+    : value instanceof Uint8Array ? value : new Uint8Array(value);
   let binary = '';
   for (let i = 0; i < bytes.length; i += 0x8000) {
     binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
@@ -495,7 +499,10 @@ async function handlePaid(env, data) {
 /* ---------- Traitement orders/cancelled et refunds/create ---------- */
 
 async function handleCancellation(env, data, status) {
-  const orderId = sanitizeOrderId(data.id || data.order_id);
+  /* refunds/create : data.id est l'ID du remboursement, data.order_id est la commande. */
+  const orderId = status === 'refunded'
+    ? sanitizeOrderId(data.order_id || data.id)
+    : sanitizeOrderId(data.id || data.order_id);
   if (!orderId) {
     log('info', 'ignored', { result: 'no_order_id' });
     return ignored();
@@ -566,7 +573,11 @@ async function handleCancellation(env, data, status) {
     const latest = (await readJson(env.ORDERS, paidKey)) || updatedPaid;
     await putJson(env.ORDERS, paidKey, { ...latest, cancelEmailSent: mail.sent });
   } else {
-    log('info', 'revocation_logged', { orderId, plan, result: paid ? 'missing_private_key' : 'no_paid_record' });
+    log('info', 'revocation_logged', {
+      orderId,
+      plan,
+      result: !paid ? 'no_paid_record' : (!paid.email ? 'missing_recipient' : 'missing_private_key')
+    });
   }
   return json({ ok: true, canceled: true, plan, graceUntil });
 }
@@ -584,9 +595,13 @@ async function webhook(request, env) {
   const rate = await rateLimit(env, request, 'webhook');
   log('info', 'webhook_received', { topic, result: 'received' });
 
-  if (!await verifyHmac(env, body, request.headers.get('x-shopify-hmac-sha256'))) {
-    if (rate.blocked) log('warn', 'rate_limited', { result: 'blocked_invalid_signature', count: rate.count });
+  const hmacOk = await verifyHmac(env, body, request.headers.get('x-shopify-hmac-sha256'));
+  if (!hmacOk) {
     log('warn', 'signature_invalid', { result: 'rejected' });
+    if (rate.blocked) {
+      log('warn', 'rate_limited', { scope: 'webhook', result: 'blocked_invalid_signature', count: rate.count });
+      return json({ error: 'trop de requêtes' }, 429);
+    }
     return json({ error: 'signature invalide' }, 401);
   }
   /* Shopify est authentifié : on ne le bloque jamais, même en cas de pic. */
@@ -607,7 +622,8 @@ async function webhook(request, env) {
   }
   if (topic === 'orders/cancelled' || topic === 'refunds/create' ||
       (topic === 'unknown' && (data.refund_line_items || data.status === 'cancelled'))) {
-    return handleCancellation(env, data, topic === 'refunds/create' || data.order_id ? 'refunded' : 'canceled');
+    return handleCancellation(env, data,
+      topic === 'refunds/create' || (topic === 'unknown' && data.order_id) ? 'refunded' : 'canceled');
   }
   log('info', 'ignored', { topic, result: 'unsupported_topic' });
   return ignored();
@@ -694,7 +710,9 @@ async function retryEmail(request, env, rawOrderId) {
     return json({ error: 'configuration serveur' }, 503);
   }
 
-  const graceUntil = canceled ? isoOrNow(record.graceUntil) : undefined;
+  const graceUntil = canceled
+    ? (record.graceUntil || addDays(record.issuedAt || nowIso(), GRACE_DAYS))
+    : undefined;
   let license;
   try {
     /* Même iat, même charge utile : la licence est identique à l'originale.
@@ -705,14 +723,14 @@ async function retryEmail(request, env, rawOrderId) {
       sub: record.sub || orderId,
       iat: record.issuedAt,
       status: canceled ? 'canceled' : 'active',
-      graceUntil: canceled ? graceUntil || addDays(record.issuedAt, GRACE_DAYS) : undefined
+      graceUntil
     });
   } catch (err) {
     log('error', 'error', { orderId, plan, result: 'retry_issue_failed', reason: safeErrorType(err) });
     return json({ error: 'impossible de reconstruire la licence' }, 500);
   }
   const message = canceled
-    ? cancellationMessage(env, record, license, graceUntil || addDays(record.issuedAt, GRACE_DAYS))
+    ? cancellationMessage(env, record, license, graceUntil)
     : purchaseMessage(env, record, license);
   const mail = await sendWithRetry(env, message, { orderId, plan });
   const latest = (await readJson(env.ORDERS, key)) || record;

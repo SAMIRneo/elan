@@ -4,5 +4,5 @@
   <ul>{% for item in cart.items %}<li>{{ item.product.title }} × {{ item.quantity }} — {{ item.line_price | money }}</li>{% endfor %}</ul>
   <p>Total : {{ cart.total_price | money }}</p>
   {% endif %}
-  <p><a href="/collections/all" style="color:#d9b46a">Voir les formules →</a></p>
+  <p style="margin:24px 0"><a href="/checkout" style="display:inline-block;padding:14px 28px;background:#d9b46a;color:#1a1206;font-weight:700;border-radius:3px">Passer commande →</a></p><p><a href="/collections/all" style="color:#d9b46a">Voir les formules →</a></p>
 </div>
