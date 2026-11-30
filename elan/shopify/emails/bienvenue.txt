@@ -1,0 +1,133 @@
+ÉLAN — E-mail de bienvenue / présentation envoyé après paiement (version texte brut)
+Objet suggéré : Bienvenue dans Élan — voici comment accéder à vos cours
+
+VARIABLES À REMPLACER (8) — liste exacte :
+1. {{customer_first_name}}  Prénom de l'acheteur (ex. Camille).
+2. {{product_name}}         Nom du produit Shopify acheté (ex. Élan Progression — Achat unique).
+                            Sert aussi au ciblage de la formule via les conditions Liquid ci-dessous.
+3. {{plan_name}}            Nom court de la formule : Départ | Progression | Transformation.
+4. {{plan_price}}           Prix payé, tel qu'affiché (ex. 19,90 €).
+5. {{order_date}}           Date de la commande (ex. 30 novembre 2026).
+6. {{order_number}}         Numéro de commande Shopify (ex. #1042).
+7. {{download_url}}         Lien de téléchargement du pack de cours généré par Shopify / Digital Products.
+8. {{license_url}}          Lien direct vers le fichier de licence, s'il est envoyé séparément du ZIP.
+
+Les blocs {% if product_name contains '…' %} affichent les 3 / 6 / 9 cours de la formule achetée.
+Aucune URL de téléchargement réelle n'est inventée : seuls les liens publics (app, pages légales) sont écrits en dur.
+
+--------------------------------------------------------------------------------
+
+ÉLAN — Académie de l'Olympe · Formule {{plan_name}}
+
+Bienvenue dans Élan.
+
+Bonjour {{customer_first_name}},
+
+Merci pour votre confiance et bienvenue dans Élan. Votre paiement est confirmé : votre formule Élan {{plan_name}} est prête. Ce message vous explique tout, pas à pas, pour accéder à vos cours et activer votre licence — aucun compte en ligne n'est nécessaire.
+
+RÉCAPITULATIF DE VOTRE COMMANDE
+- Formule achetée : Élan {{plan_name}} — {{product_name}}
+- Prix payé : {{plan_price}} (paiement unique)
+- Date : {{order_date}}
+- Numéro de commande : {{order_number}}
+
+{% if product_name contains 'Départ' %}
+LES 3 COURS INCLUS DANS DÉPART — LE « SAVOIR FAIRE »
+
+1. Construire une assiette équilibrée (Nutrition · Départ · 6 min)
+   La méthode pratique : protéines, glucides, légumes et matière grasse, sans compter.
+2. La surcharge progressive en 3 gestes (Musculation · Départ · 7 min)
+   Noter sa dernière série, battre un seul chiffre, enregistrer dans Élan.
+3. Cardio : commencer sans se compliquer (Cardio · Départ · 6 min)
+   Deux séances courtes par semaine, la durée avant la distance, le test de conversation.
+
+{% elsif product_name contains 'Progression' %}
+LES 6 COURS INCLUS DANS PROGRESSION — PRATIQUE + COURS COMPLETS
+
+1. Construire une assiette équilibrée (Nutrition · Départ · 6 min)
+   La méthode pratique : protéines, glucides, légumes et matière grasse, sans compter.
+2. La surcharge progressive en 3 gestes (Musculation · Départ · 7 min)
+   Noter sa dernière série, battre un seul chiffre, enregistrer dans Élan.
+3. Cardio : commencer sans se compliquer (Cardio · Départ · 6 min)
+   Deux séances courtes par semaine, la durée avant la distance, le test de conversation.
+4. Nutrition : le cours complet (Nutrition · Progression · 45 min)
+   Besoins énergétiques, macros, étiquettes, hydratation et planification, au même endroit.
+5. Musculation : le cours complet (Musculation · Progression · 50 min)
+   Charges, séries, répétitions, tempo, fréquence, volume, courbe et récupération.
+6. Cardio : le cours complet (Cardio · Progression · 35 min)
+   Zones cardiaques, fréquence cible, règle 80/20 et choix de la modalité.
+
+{% else %}
+LES 9 COURS INCLUS DANS TRANSFORMATION — LE PARCOURS INTÉGRAL
+
+1. Construire une assiette équilibrée (Nutrition · Départ · 6 min)
+   La méthode pratique : protéines, glucides, légumes et matière grasse, sans compter.
+2. La surcharge progressive en 3 gestes (Musculation · Départ · 7 min)
+   Noter sa dernière série, battre un seul chiffre, enregistrer dans Élan.
+3. Cardio : commencer sans se compliquer (Cardio · Départ · 6 min)
+   Deux séances courtes par semaine, la durée avant la distance, le test de conversation.
+4. Nutrition : le cours complet (Nutrition · Progression · 45 min)
+   Besoins énergétiques, macros, étiquettes, hydratation et planification, au même endroit.
+5. Musculation : le cours complet (Musculation · Progression · 50 min)
+   Charges, séries, répétitions, tempo, fréquence, volume, courbe et récupération.
+6. Cardio : le cours complet (Cardio · Progression · 35 min)
+   Zones cardiaques, fréquence cible, règle 80/20 et choix de la modalité.
+7. Nutrition de précision (Nutrition · Transformation · 40 min)
+   Déficit, densité énergétique, plateaux, faim, sommeil et maintien.
+8. Individualiser son programme (Musculation · Transformation · 45 min)
+   Deload, stagnation, records, semaine type et force pendant la sèche.
+9. Cardio et récupération (Cardio · Transformation · 40 min)
+   Seuils, fractionné, cardio en sèche et intégration dans la semaine.
+
+{% endif %}
+Chaque cours suit le même standard : schémas explicatifs, outil interactif, check-list, quiz et sources vérifiées.
+
+MODE D'EMPLOI, ÉTAPE PAR ÉTAPE
+
+1. Téléchargez votre pack de cours
+   Utilisez le lien ci-dessous (ou cliquez sur le bouton « Télécharger mon pack de cours » dans la version HTML).
+   Le fichier ZIP contient l'académie Élan.
+   Lien de téléchargement : {{download_url}}
+
+2. Ouvrez index.html et explorez l'académie
+   Décompressez le ZIP, double-cliquez sur index.html et parcourez les 9 cours : Nutrition, Musculation et Cardio,
+   du geste pratique au perfectionnement. Aucune installation n'est requise.
+
+3. Ouvrez l'application Élan (gratuite) et importez votre licence
+   Application : https://samirneo.github.io/elan/
+   Puis suivez le chemin : ☰ → Profil → Licence → Importer le fichier.
+   La vérification se fait hors-ligne, sans compte ni connexion.
+   Si votre licence a été envoyée séparément du pack : {{license_url}}
+
+4. Retrouvez vos cours dans l'Académie
+   Dans l'application, ouvrez le menu ☰ → Académie : les cours se débloquent automatiquement selon votre formule
+   ({{plan_name}}), et votre progression est enregistrée sur votre appareil.
+
+5. Laissez le compagnon vous guider
+   Apollon (ou Athéna selon votre profil) donne des conseils sur l'entraînement, la nutrition, le sommeil
+   et la régularité. Si vous l'avez masqué, touchez le bouton « Réafficher Apollon » (ou « Réafficher Athéna »)
+   dans Profil, ou l'icône discrète en haut de l'écran.
+
+UN ACHAT, PAS UN ABONNEMENT
+Vous avez payé une seule fois : l'accès aux cours de votre formule est définitif, sans renouvellement ni prélèvement
+ultérieur. Aucune donnée de carte bancaire n'est stockée par Élan — le paiement est traité par Shopify.
+Vos séances, séries, notes et mesures restent sur votre appareil : aucune donnée d'entraînement n'est envoyée à un serveur.
+
+À NOTER
+Les cours sont un contenu pédagogique général. Ils ne remplacent pas un avis médical ou diététique, et Élan ne promet
+aucun résultat : la progression dépend de votre régularité et de votre contexte.
+
+UNE QUESTION ?
+Ilan Ahmed-Ali
+5 rue de la Porte de Buc, 78000 Versailles
+iale56173@gmail.com
+07 65 87 18 98
+
+LIENS ET INFORMATIONS LÉGALES
+Conditions générales de vente : https://elan-fr.myshopify.com/pages/conditions-generales-de-vente
+Confidentialité : https://elan-fr.myshopify.com/pages/politique-de-confidentialite
+Cookies : https://elan-fr.myshopify.com/pages/politique-de-cookies
+Droit de rétractation : https://elan-fr.myshopify.com/pages/droit-de-retractation
+
+Message envoyé automatiquement suite à votre commande {{order_number}}. Merci de ne pas répondre directement à cet e-mail.
+Élan · Académie de l'Olympe — contenu pédagogique général, sans promesse de résultat.

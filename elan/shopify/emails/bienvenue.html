@@ -1,0 +1,341 @@
+<!doctype html>
+<!--
+  ÉLAN — E-mail de bienvenue / présentation envoyé après paiement.
+  Objet suggéré : « Bienvenue dans Élan — voici comment accéder à vos cours »
+
+  VARIABLES À REMPLACER (8) — liste exacte :
+  1. {{customer_first_name}}  Prénom de l'acheteur (ex. Camille).
+  2. {{product_name}}         Nom du produit Shopify acheté (ex. Élan Progression — Achat unique).
+                              Sert aussi au ciblage de la formule via les conditions Liquid ci-dessous.
+  3. {{plan_name}}            Nom court de la formule : Départ | Progression | Transformation.
+  4. {{plan_price}}           Prix payé, tel qu'affiché (ex. 19,90 €).
+  5. {{order_date}}           Date de la commande (ex. 30 novembre 2026).
+  6. {{order_number}}         Numéro de commande Shopify (ex. #1042).
+  7. {{download_url}}         Lien de téléchargement du pack de cours généré par Shopify / Digital Products.
+  8. {{license_url}}          Lien direct vers le fichier de licence, s'il est envoyé séparément du ZIP.
+
+  Les blocs {% if product_name contains '…' %} affichent les 3 / 6 / 9 cours de la formule achetée.
+  Aucune URL de téléchargement réelle n'est inventée : seuls les liens publics (app, pages légales) sont écrits en dur.
+  Versions Outlook/Gmail/Apple Mail : tableau + styles inline, liens bruts sous chaque bouton.
+-->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="format-detection" content="telephone=no">
+<title>Bienvenue dans Élan — voici comment accéder à vos cours</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Manrope:wght@400;500;600;700&display=swap');
+  body,table,td,a,p,div{font-family:Manrope,Arial,Helvetica,sans-serif}
+  h1,h2,h3,.brand{font-family:Cinzel,Georgia,serif;letter-spacing:.02em}
+  a{color:#d9b46a}
+  @media only screen and (max-width:620px){
+    .pad{padding:24px 18px!important}
+    h1{font-size:23px!important}
+    .wrap{width:100%!important}
+    .btn{display:block!important;text-align:center}
+    .stack{display:block!important;width:100%!important}
+  }
+</style>
+</head>
+<body style="margin:0;padding:0;background-color:#08090b;">
+
+<!-- Aperçu dans la boîte de réception -->
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;mso-hide:all;font-size:1px;color:#08090b;line-height:1px;">
+  Votre formule Élan {{plan_name}} est prête : téléchargez vos cours, puis activez votre licence dans l'application.
+</div>
+
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#08090b;">
+<tr>
+  <td align="center" style="padding:26px 12px;">
+    <table role="presentation" class="wrap" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background-color:#111317;border:1px solid #2a2d33;border-radius:14px;">
+    <tr>
+      <td class="pad" style="padding:34px 30px;">
+
+        <!-- En-tête -->
+        <div class="brand" style="font-family:Cinzel,Georgia,serif;font-size:22px;font-weight:700;letter-spacing:.06em;color:#d9b46a;">ÉLAN</div>
+        <div style="font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#d9b46a;margin-top:16px;">Académie de l'Olympe · Formule {{plan_name}}</div>
+        <h1 style="font-family:Cinzel,Georgia,serif;font-size:27px;line-height:1.25;color:#e8e6e1;margin:8px 0 16px;">Bienvenue dans Élan.</h1>
+        <p style="font-size:14px;line-height:1.65;color:#e8e6e1;margin:0 0 12px;">Bonjour {{customer_first_name}},</p>
+        <p style="font-size:14px;line-height:1.65;color:#e8e6e1;margin:0 0 12px;">
+          Merci pour votre confiance et bienvenue dans Élan. Votre paiement est confirmé : votre formule
+          <strong style="color:#d9b46a;font-weight:700;">Élan {{plan_name}}</strong> est prête. Ce message vous explique
+          tout, pas à pas, pour accéder à vos cours et activer votre licence — aucun compte en ligne n'est nécessaire.
+        </p>
+
+        <!-- Récapitulatif -->
+        <h2 style="font-family:Cinzel,Georgia,serif;font-size:17px;color:#d9b46a;margin:26px 0 12px;">Récapitulatif de votre commande</h2>
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#111317;border:1px solid #2a2d33;border-radius:12px;">
+        <tr>
+          <td style="padding:18px 20px;">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+            <tr><td style="font-size:13px;color:#e8e6e1;padding:6px 0;border-bottom:1px solid #2a2d33;"><b style="color:#d9b46a;font-weight:600;">Formule achetée</b> : Élan {{plan_name}} — {{product_name}}</td></tr>
+            <tr><td style="font-size:13px;color:#e8e6e1;padding:6px 0;border-bottom:1px solid #2a2d33;"><b style="color:#d9b46a;font-weight:600;">Prix payé</b> : {{plan_price}} (paiement unique)</td></tr>
+            <tr><td style="font-size:13px;color:#e8e6e1;padding:6px 0;border-bottom:1px solid #2a2d33;"><b style="color:#d9b46a;font-weight:600;">Date</b> : {{order_date}}</td></tr>
+            <tr><td style="font-size:13px;color:#e8e6e1;padding:6px 0;"><b style="color:#d9b46a;font-weight:600;">Numéro de commande</b> : {{order_number}}</td></tr>
+            </table>
+          </td>
+        </tr>
+        </table>
+
+        <!-- Cours inclus : 3 / 6 / 9 selon la formule -->
+        {% if product_name contains 'Départ' %}
+        <h2 style="font-family:Cinzel,Georgia,serif;font-size:17px;color:#d9b46a;margin:26px 0 12px;">Les 3 cours inclus dans Départ — le « savoir faire »</h2>
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+        <tr><td style="font-size:12px;color:#e8e6e1;line-height:1.5;padding:10px 0;border-bottom:1px solid #2a2d33;">
+          <div style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#9aa0a6;">Nutrition · Départ · 6 min</div>
+          <div style="font-weight:700;padding-top:2px;">Construire une assiette équilibrée</div>
+          <div style="color:#9aa0a6;padding-top:2px;">La méthode pratique : protéines, glucides, légumes et matière grasse, sans compter.</div>
+        </td></tr>
+        <tr><td style="font-size:12px;color:#e8e6e1;line-height:1.5;padding:10px 0;border-bottom:1px solid #2a2d33;">
+          <div style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#9aa0a6;">Musculation · Départ · 7 min</div>
+          <div style="font-weight:700;padding-top:2px;">La surcharge progressive en 3 gestes</div>
+          <div style="color:#9aa0a6;padding-top:2px;">Noter sa dernière série, battre un seul chiffre, enregistrer dans Élan.</div>
+        </td></tr>
+        <tr><td style="font-size:12px;color:#e8e6e1;line-height:1.5;padding:10px 0;border-bottom:1px solid #2a2d33;">
+          <div style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#9aa0a6;">Cardio · Départ · 6 min</div>
+          <div style="font-weight:700;padding-top:2px;">Cardio : commencer sans se compliquer</div>
+          <div style="color:#9aa0a6;padding-top:2px;">Deux séances courtes par semaine, la durée avant la distance, le test de conversation.</div>
+        </td></tr>
+        </table>
+        {% elsif product_name contains 'Progression' %}
+        <h2 style="font-family:Cinzel,Georgia,serif;font-size:17px;color:#d9b46a;margin:26px 0 12px;">Les 6 cours inclus dans Progression — pratique + cours complets</h2>
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+        <tr><td style="font-size:12px;color:#e8e6e1;line-height:1.5;padding:10px 0;border-bottom:1px solid #2a2d33;">
+          <div style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#9aa0a6;">Nutrition · Départ · 6 min</div>
+          <div style="font-weight:700;padding-top:2px;">Construire une assiette équilibrée</div>
+          <div style="color:#9aa0a6;padding-top:2px;">La méthode pratique : protéines, glucides, légumes et matière grasse, sans compter.</div>
+        </td></tr>
+        <tr><td style="font-size:12px;color:#e8e6e1;line-height:1.5;padding:10px 0;border-bottom:1px solid #2a2d33;">
+          <div style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#9aa0a6;">Musculation · Départ · 7 min</div>
+          <div style="font-weight:700;padding-top:2px;">La surcharge progressive en 3 gestes</div>
+          <div style="color:#9aa0a6;padding-top:2px;">Noter sa dernière série, battre un seul chiffre, enregistrer dans Élan.</div>
+        </td></tr>
+        <tr><td style="font-size:12px;color:#e8e6e1;line-height:1.5;padding:10px 0;border-bottom:1px solid #2a2d33;">
+          <div style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#9aa0a6;">Cardio · Départ · 6 min</div>
+          <div style="font-weight:700;padding-top:2px;">Cardio : commencer sans se compliquer</div>
+          <div style="color:#9aa0a6;padding-top:2px;">Deux séances courtes par semaine, la durée avant la distance, le test de conversation.</div>
+        </td></tr>
+        <tr><td style="font-size:12px;color:#e8e6e1;line-height:1.5;padding:10px 0;border-bottom:1px solid #2a2d33;">
+          <div style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#9aa0a6;">Nutrition · Progression · 45 min</div>
+          <div style="font-weight:700;padding-top:2px;">Nutrition : le cours complet</div>
+          <div style="color:#9aa0a6;padding-top:2px;">Besoins énergétiques, macros, étiquettes, hydratation et planification, au même endroit.</div>
+        </td></tr>
+        <tr><td style="font-size:12px;color:#e8e6e1;line-height:1.5;padding:10px 0;border-bottom:1px solid #2a2d33;">
+          <div style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#9aa0a6;">Musculation · Progression · 50 min</div>
+          <div style="font-weight:700;padding-top:2px;">Musculation : le cours complet</div>
+          <div style="color:#9aa0a6;padding-top:2px;">Charges, séries, répétitions, tempo, fréquence, volume, courbe et récupération.</div>
+        </td></tr>
+        <tr><td style="font-size:12px;color:#e8e6e1;line-height:1.5;padding:10px 0;border-bottom:1px solid #2a2d33;">
+          <div style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#9aa0a6;">Cardio · Progression · 35 min</div>
+          <div style="font-weight:700;padding-top:2px;">Cardio : le cours complet</div>
+          <div style="color:#9aa0a6;padding-top:2px;">Zones cardiaques, fréquence cible, règle 80/20 et choix de la modalité.</div>
+        </td></tr>
+        </table>
+        {% else %}
+        <h2 style="font-family:Cinzel,Georgia,serif;font-size:17px;color:#d9b46a;margin:26px 0 12px;">Les 9 cours inclus dans Transformation — le parcours intégral</h2>
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+        <tr><td style="font-size:12px;color:#e8e6e1;line-height:1.5;padding:10px 0;border-bottom:1px solid #2a2d33;">
+          <div style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#9aa0a6;">Nutrition · Départ · 6 min</div>
+          <div style="font-weight:700;padding-top:2px;">Construire une assiette équilibrée</div>
+          <div style="color:#9aa0a6;padding-top:2px;">La méthode pratique : protéines, glucides, légumes et matière grasse, sans compter.</div>
+        </td></tr>
+        <tr><td style="font-size:12px;color:#e8e6e1;line-height:1.5;padding:10px 0;border-bottom:1px solid #2a2d33;">
+          <div style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#9aa0a6;">Musculation · Départ · 7 min</div>
+          <div style="font-weight:700;padding-top:2px;">La surcharge progressive en 3 gestes</div>
+          <div style="color:#9aa0a6;padding-top:2px;">Noter sa dernière série, battre un seul chiffre, enregistrer dans Élan.</div>
+        </td></tr>
+        <tr><td style="font-size:12px;color:#e8e6e1;line-height:1.5;padding:10px 0;border-bottom:1px solid #2a2d33;">
+          <div style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#9aa0a6;">Cardio · Départ · 6 min</div>
+          <div style="font-weight:700;padding-top:2px;">Cardio : commencer sans se compliquer</div>
+          <div style="color:#9aa0a6;padding-top:2px;">Deux séances courtes par semaine, la durée avant la distance, le test de conversation.</div>
+        </td></tr>
+        <tr><td style="font-size:12px;color:#e8e6e1;line-height:1.5;padding:10px 0;border-bottom:1px solid #2a2d33;">
+          <div style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#9aa0a6;">Nutrition · Progression · 45 min</div>
+          <div style="font-weight:700;padding-top:2px;">Nutrition : le cours complet</div>
+          <div style="color:#9aa0a6;padding-top:2px;">Besoins énergétiques, macros, étiquettes, hydratation et planification, au même endroit.</div>
+        </td></tr>
+        <tr><td style="font-size:12px;color:#e8e6e1;line-height:1.5;padding:10px 0;border-bottom:1px solid #2a2d33;">
+          <div style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#9aa0a6;">Musculation · Progression · 50 min</div>
+          <div style="font-weight:700;padding-top:2px;">Musculation : le cours complet</div>
+          <div style="color:#9aa0a6;padding-top:2px;">Charges, séries, répétitions, tempo, fréquence, volume, courbe et récupération.</div>
+        </td></tr>
+        <tr><td style="font-size:12px;color:#e8e6e1;line-height:1.5;padding:10px 0;border-bottom:1px solid #2a2d33;">
+          <div style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#9aa0a6;">Cardio · Progression · 35 min</div>
+          <div style="font-weight:700;padding-top:2px;">Cardio : le cours complet</div>
+          <div style="color:#9aa0a6;padding-top:2px;">Zones cardiaques, fréquence cible, règle 80/20 et choix de la modalité.</div>
+        </td></tr>
+        <tr><td style="font-size:12px;color:#e8e6e1;line-height:1.5;padding:10px 0;border-bottom:1px solid #2a2d33;">
+          <div style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#9aa0a6;">Nutrition · Transformation · 40 min</div>
+          <div style="font-weight:700;padding-top:2px;">Nutrition de précision</div>
+          <div style="color:#9aa0a6;padding-top:2px;">Déficit, densité énergétique, plateaux, faim, sommeil et maintien.</div>
+        </td></tr>
+        <tr><td style="font-size:12px;color:#e8e6e1;line-height:1.5;padding:10px 0;border-bottom:1px solid #2a2d33;">
+          <div style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#9aa0a6;">Musculation · Transformation · 45 min</div>
+          <div style="font-weight:700;padding-top:2px;">Individualiser son programme</div>
+          <div style="color:#9aa0a6;padding-top:2px;">Deload, stagnation, records, semaine type et force pendant la sèche.</div>
+        </td></tr>
+        <tr><td style="font-size:12px;color:#e8e6e1;line-height:1.5;padding:10px 0;border-bottom:1px solid #2a2d33;">
+          <div style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#9aa0a6;">Cardio · Transformation · 40 min</div>
+          <div style="font-weight:700;padding-top:2px;">Cardio et récupération</div>
+          <div style="color:#9aa0a6;padding-top:2px;">Seuils, fractionné, cardio en sèche et intégration dans la semaine.</div>
+        </td></tr>
+        </table>
+        {% endif %}
+        <p style="font-size:12px;color:#9aa0a6;line-height:1.6;margin:10px 0 0;">
+          Chaque cours suit le même standard : schémas explicatifs, outil interactif, check-list, quiz et sources vérifiées.
+        </p>
+
+        <!-- Mode d'emploi -->
+        <h2 style="font-family:Cinzel,Georgia,serif;font-size:17px;color:#d9b46a;margin:28px 0 12px;">Mode d'emploi, étape par étape</h2>
+
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 14px;">
+        <tr>
+          <td class="stack" width="36" valign="top" style="padding:8px 8px 8px 0;">
+            <div style="width:28px;height:28px;line-height:28px;text-align:center;border:1px solid #d9b46a;border-radius:50%;color:#d9b46a;font-size:13px;font-weight:700;">1</div>
+          </td>
+          <td class="stack" valign="top" style="padding:8px 0;">
+            <div style="font-size:14px;font-weight:700;color:#e8e6e1;">Téléchargez votre pack de cours</div>
+            <div style="font-size:13px;line-height:1.6;color:#e8e6e1;margin-top:4px;">
+              Utilisez le bouton ci-dessous, ou copiez le lien brut s'il n'apparaît pas. Le fichier ZIP contient l'académie Élan.
+            </div>
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin-top:12px;"><tr><td bgcolor="#d9b46a" style="border-radius:8px;">
+              <a class="btn" href="{{download_url}}" style="display:inline-block;background-color:#d9b46a;color:#08090b!important;font-weight:700;font-size:14px;text-decoration:none;padding:14px 26px;border-radius:8px;">Télécharger mon pack de cours</a>
+            </td></tr></table>
+            <div style="font-size:11px;color:#9aa0a6;word-break:break-all;margin-top:8px;">Lien brut : <a href="{{download_url}}" style="color:#d9b46a;">{{download_url}}</a></div>
+          </td>
+        </tr>
+        </table>
+
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 14px;">
+        <tr>
+          <td class="stack" width="36" valign="top" style="padding:8px 8px 8px 0;">
+            <div style="width:28px;height:28px;line-height:28px;text-align:center;border:1px solid #d9b46a;border-radius:50%;color:#d9b46a;font-size:13px;font-weight:700;">2</div>
+          </td>
+          <td class="stack" valign="top" style="padding:8px 0;">
+            <div style="font-size:14px;font-weight:700;color:#e8e6e1;">Ouvrez <span style="font-family:Consolas,monospace;">index.html</span> et explorez l'académie</div>
+            <div style="font-size:13px;line-height:1.6;color:#e8e6e1;margin-top:4px;">
+              Décompressez le ZIP, double-cliquez sur <span style="font-family:Consolas,monospace;">index.html</span> et parcourez les 9 cours :
+              Nutrition, Musculation et Cardio, du geste pratique au perfectionnement. Aucune installation n'est requise.
+            </div>
+          </td>
+        </tr>
+        </table>
+
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 14px;">
+        <tr>
+          <td class="stack" width="36" valign="top" style="padding:8px 8px 8px 0;">
+            <div style="width:28px;height:28px;line-height:28px;text-align:center;border:1px solid #d9b46a;border-radius:50%;color:#d9b46a;font-size:13px;font-weight:700;">3</div>
+          </td>
+          <td class="stack" valign="top" style="padding:8px 0;">
+            <div style="font-size:14px;font-weight:700;color:#e8e6e1;">Ouvrez l'application Élan (gratuite) et importez votre licence</div>
+            <div style="font-size:13px;line-height:1.6;color:#e8e6e1;margin-top:4px;">
+              Rendez-vous sur l'application, puis suivez le chemin <strong style="color:#d9b46a;">☰ → Profil → Licence → Importer le fichier</strong>.
+              La vérification se fait hors-ligne, sans compte ni connexion.
+            </div>
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin-top:12px;"><tr><td bgcolor="#d9b46a" style="border-radius:8px;">
+              <a class="btn" href="https://samirneo.github.io/elan/" style="display:inline-block;background-color:#d9b46a;color:#08090b!important;font-weight:700;font-size:14px;text-decoration:none;padding:14px 26px;border-radius:8px;">Ouvrir l'application Élan</a>
+            </td></tr></table>
+            <div style="font-size:11px;color:#9aa0a6;word-break:break-all;margin-top:8px;">Lien brut : <a href="https://samirneo.github.io/elan/" style="color:#d9b46a;">https://samirneo.github.io/elan/</a></div>
+            <div style="font-size:12px;color:#e8e6e1;line-height:1.6;margin-top:12px;">
+              Si votre licence a été envoyée séparément du pack, téléchargez-la ici :
+            </div>
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin-top:10px;"><tr><td bgcolor="#d9b46a" style="border-radius:8px;">
+              <a class="btn" href="{{license_url}}" style="display:inline-block;background-color:#d9b46a;color:#08090b!important;font-weight:700;font-size:14px;text-decoration:none;padding:14px 26px;border-radius:8px;">Télécharger ma licence</a>
+            </td></tr></table>
+            <div style="font-size:11px;color:#9aa0a6;word-break:break-all;margin-top:8px;">Lien brut : <a href="{{license_url}}" style="color:#d9b46a;">{{license_url}}</a></div>
+          </td>
+        </tr>
+        </table>
+
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 14px;">
+        <tr>
+          <td class="stack" width="36" valign="top" style="padding:8px 8px 8px 0;">
+            <div style="width:28px;height:28px;line-height:28px;text-align:center;border:1px solid #d9b46a;border-radius:50%;color:#d9b46a;font-size:13px;font-weight:700;">4</div>
+          </td>
+          <td class="stack" valign="top" style="padding:8px 0;">
+            <div style="font-size:14px;font-weight:700;color:#e8e6e1;">Retrouvez vos cours dans l'Académie</div>
+            <div style="font-size:13px;line-height:1.6;color:#e8e6e1;margin-top:4px;">
+              Dans l'application, ouvrez le menu <strong style="color:#d9b46a;">☰ → Académie</strong> : les cours se débloquent
+              automatiquement selon votre formule ({{plan_name}}), et votre progression est enregistrée sur votre appareil.
+            </div>
+          </td>
+        </tr>
+        </table>
+
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+        <tr>
+          <td class="stack" width="36" valign="top" style="padding:8px 8px 8px 0;">
+            <div style="width:28px;height:28px;line-height:28px;text-align:center;border:1px solid #d9b46a;border-radius:50%;color:#d9b46a;font-size:13px;font-weight:700;">5</div>
+          </td>
+          <td class="stack" valign="top" style="padding:8px 0;">
+            <div style="font-size:14px;font-weight:700;color:#e8e6e1;">Laissez le compagnon vous guider</div>
+            <div style="font-size:13px;line-height:1.6;color:#e8e6e1;margin-top:4px;">
+              <strong style="color:#d9b46a;">Apollon</strong> (ou <strong style="color:#d9b46a;">Athéna</strong> selon votre profil)
+              donne des conseils sur l'entraînement, la nutrition, le sommeil et la régularité. Si vous l'avez masqué,
+              touchez le bouton <strong style="color:#d9b46a;">« Réafficher Apollon »</strong> (ou « Réafficher Athéna »)
+              dans Profil, ou l'icône discrète en haut de l'écran.
+            </div>
+          </td>
+        </tr>
+        </table>
+
+        <!-- Rappels -->
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:24px;">
+        <tr><td style="background-color:rgba(217,180,106,.07);border-left:3px solid #d9b46a;padding:14px 18px;border-radius:0 8px 8px 0;">
+          <div style="font-size:13px;line-height:1.7;color:#e8e6e1;">
+            <strong style="color:#d9b46a;">Un achat, pas un abonnement.</strong> Vous avez payé une seule fois :
+            l'accès aux cours de votre formule est définitif, sans renouvellement ni prélèvement ultérieur.
+            Aucune donnée de carte bancaire n'est stockée par Élan — le paiement est traité par Shopify.
+            Vos séances, séries, notes et mesures restent sur votre appareil : aucune donnée d'entraînement
+            n'est envoyée à un serveur.
+          </div>
+        </td></tr>
+        </table>
+
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:14px;">
+        <tr><td style="background-color:#111317;border:1px solid #2a2d33;padding:14px 18px;border-radius:8px;">
+          <div style="font-size:12px;line-height:1.7;color:#9aa0a6;">
+            <strong style="color:#d9b46a;">À noter :</strong> les cours sont un contenu pédagogique général.
+            Ils ne remplacent pas un avis médical ou diététique, et Élan ne promet aucun résultat :
+            la progression dépend de votre régularité et de votre contexte.
+          </div>
+        </td></tr>
+        </table>
+
+        <!-- Contact -->
+        <p style="font-size:12px;line-height:1.7;color:#9aa0a6;margin:22px 0 0;">
+          Une question, un fichier manquant ? Écrivez-nous : <strong style="color:#e8e6e1;">Ilan Ahmed-Ali</strong> —
+          <a href="mailto:iale56173@gmail.com" style="color:#d9b46a;">iale56173@gmail.com</a> —
+          <a href="tel:+33765871898" style="color:#d9b46a;">07 65 87 18 98</a><br>
+          5 rue de la Porte de Buc, 78000 Versailles.
+        </p>
+
+        <!-- Pied de page -->
+        <div style="border-top:1px solid #2a2d33;margin-top:28px;padding-top:18px;font-size:11px;line-height:1.8;color:#9aa0a6;">
+          <div style="margin-bottom:8px;">
+            <a href="https://elan-fr.myshopify.com/pages/conditions-generales-de-vente" style="color:#d9b46a;">Conditions générales de vente</a> ·
+            <a href="https://elan-fr.myshopify.com/pages/politique-de-confidentialite" style="color:#d9b46a;">Confidentialité</a> ·
+            <a href="https://elan-fr.myshopify.com/pages/politique-de-cookies" style="color:#d9b46a;">Cookies</a> ·
+            <a href="https://elan-fr.myshopify.com/pages/droit-de-retractation" style="color:#d9b46a;">Droit de rétractation</a>
+          </div>
+          <div style="word-break:break-all;font-size:10px;">
+            https://elan-fr.myshopify.com/pages/conditions-generales-de-vente<br>
+            https://elan-fr.myshopify.com/pages/politique-de-confidentialite<br>
+            https://elan-fr.myshopify.com/pages/politique-de-cookies<br>
+            https://elan-fr.myshopify.com/pages/droit-de-retractation
+          </div>
+          <div style="margin-top:10px;">Message envoyé automatiquement suite à votre commande {{order_number}}. Merci de ne pas répondre directement à cet e-mail.</div>
+          <div>Élan · Académie de l'Olympe — contenu pédagogique général, sans promesse de résultat.</div>
+        </div>
+
+      </td>
+    </tr>
+    </table>
+  </td>
+</tr>
+</table>
+
+</body>
+</html>
