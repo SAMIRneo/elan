@@ -551,7 +551,7 @@ VIEWS.shop=()=>{
 
 /* ---------- Profil ---------- */
 VIEWS.profil=()=>{
-  const p=D.profile;
+  const p=D.profile,cn=p.sexe==='femme'?'Athéna':'Apollon';
   return `<h1 class="page">${icon('user')} Profil</h1>
   <div class="card">
     <div class="row">${avatarHTML('lg')}<div class="grow"><b style="font-size:19px">${esc(p.prenom||'Toi')}</b>${titleHTML()}
@@ -609,9 +609,13 @@ VIEWS.profil=()=>{
     <div class="row between small"><span>Muscu</span><span class="rank">${rankOf('muscu').name} · ${rankOf('muscu').n} badges</span></div>
     <div class="row between small" style="margin-top:6px"><span>Cardio</span><span class="rank">${rankOf('cardio').name} · ${rankOf('cardio').n} badges</span></div>
   </div>
-  <div class="card"><b class="small">Compagnon</b>
+  <div class="card"><div class="row between"><b class="small">Compagnon</b><span class="pill ${COACH_HIDDEN?'':'ac'}">${COACH_HIDDEN?'Masqué':'Visible'}</span></div>
     <p class="tiny muted" style="margin-top:6px">${p.sexe==='femme'?'Athéna · mode bienveillant':'Apollon · mode solaire'} — conseils et questions sur l'entraînement, le sommeil, la nutrition et la régularité.</p>
-    <div class="row" style="gap:8px;margin-top:10px"><button class="btn grow" data-act="coach">Voir les messages</button><button class="btn gh grow" data-act="coach-toggle">${COACH_HIDDEN?'Afficher':'Masquer'}</button></div>
+    ${COACH_HIDDEN?`<div class="hint" style="margin-top:10px">${cn} est masqué. Tu peux le réafficher quand tu veux, ici ou depuis l’en-tête.</div>`:''}
+    <div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap">
+      <button class="btn grow" data-act="coach">Voir les messages</button>
+      ${COACH_HIDDEN?`<button class="btn pri grow" data-act="coach-show" aria-label="Réafficher ${cn}">${icon('check')} Réafficher ${cn}</button>`:'<button class="btn gh grow" data-act="coach-toggle">Masquer</button>'}
+    </div>
   </div>
   <div class="card"><b class="small">Apparence</b>
     <button class="btn block" id="btn-colors-profil" style="margin-top:8px" data-act="colors">Couleurs</button>

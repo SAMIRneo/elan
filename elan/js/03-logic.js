@@ -132,12 +132,13 @@ globalThis.totalSets=function totalSets(){return allSets().length+manualWork().l
 globalThis.volumeKm=function volumeKm(){return D.activities.filter(a=>a.type==='cardio').reduce((s,a)=>s+(a.distance||0),0)}
 /* ============ VUES ============ */
 globalThis.header=function header(){
-  const th=D.settings.theme==='dark'?'☼':'☾';
+  const th=D.settings.theme==='dark'?'☼':'☾',rn=(globalThis.coachCfg?coachCfg().nom:'Apollon');
   return `<header class="top"><div class="topin">
     <div class="row" style="gap:10px"><div class="logo">élan<span class="dotac"></span></div><span class="gempill">${icon('gem')} ${D.gems||0}</span></div>
     <div class="topbtns">
       <button class="icobtn" id="btn-colors" data-act="colors" title="Couleurs" aria-label="Choisir les couleurs">${icon('palette')}</button>
       <button class="icobtn" data-act="lang" title="Langue / Language" aria-label="Changer de langue">${I18N.lang==='fr'?'FR':'EN'}</button>
+      <button class="icobtn coach-restore" id="btn-coach-restore" data-act="coach-show" title="Réafficher ${rn}" aria-label="Réafficher ${rn}" hidden>${icon('bolt')}</button>
       <button class="icobtn" data-act="theme" title="Changer de thème" aria-label="Changer de thème">${th}</button>
       <button class="icobtn" data-act="more" title="Menu" aria-label="Menu">${icon('menu')}</button>
       <button class="icobtn avatar-btn" data-act="compte" title="Compte" aria-label="Compte">${avatarHTML()}</button>

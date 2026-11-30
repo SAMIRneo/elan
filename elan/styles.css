@@ -403,6 +403,12 @@ input.f:focus,select.f:focus,textarea.f:focus{border-color:var(--ac);box-shadow:
 .coach-next{width:44px;height:44px}
 input.f:focus-visible,select.f:focus-visible,textarea.f:focus-visible,.ex-search:focus-visible,.set-in:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 @media (max-width:420px){.gempill{display:none}.topbtns{gap:4px}.icobtn{width:40px;height:40px}.icobtn.avatar-btn .avatar{width:36px;height:36px}}
+/* ---------- Réaffichage du compagnon ---------- */
+[hidden]{display:none!important}
+.icobtn.coach-restore{min-width:44px;min-height:44px;color:var(--ac-text);border-color:color-mix(in srgb,var(--ac) 45%,var(--line))}
+.icobtn.coach-restore:hover{color:var(--ac-text);border-color:var(--ac)}
+.icobtn.coach-restore:focus-visible,.btn[data-act="coach-show"]:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+@media (max-width:420px){.icobtn.coach-restore{width:44px;height:44px}}
 @media (max-width:359px){.topin{flex-wrap:wrap;gap:6px}.topbtns{width:100%;justify-content:space-between}}
 @media (max-width:1279px){.coach-msg{font-size:11px;-webkit-line-clamp:2}}
 @media (prefers-reduced-motion:reduce){.ex-fig{animation:none;background-position:calc(var(--fx0)*-36px) calc(var(--fy)*-48px)}}

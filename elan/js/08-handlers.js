@@ -86,9 +86,12 @@ document.addEventListener('click',e=>{
     case 'coach-next':coachAdvance();break;
     case 'coach-next-sheet':coachAdvance();coachSheet();break;
     case 'coach-change-pose':coachChangePose();break;
-    case 'coach-toggle':
+    case 'coach-show':coachShow();break;
+    case 'coach-toggle':{
+      const cfg=coachCfg();
       COACH_HIDDEN=!COACH_HIDDEN;D.settings.coachHidden=COACH_HIDDEN;save();closeSheet();updateCoach();
-      render();toast(COACH_HIDDEN?'Compagnon masqué':'Compagnon affiché');break;
+      render();toast(COACH_HIDDEN?`${cfg.nom} masqué — tu peux le réafficher depuis Profil ou l’en-tête.`:`${cfg.nom} est de retour`);break;
+    }
     case 'colors':colorsSheet();break;
     case 'theme-preset':{
       const t=THEMES[+a.dataset.i];if(!t)break;

@@ -60,6 +60,16 @@ globalThis.coachCfg=function coachCfg(){
   if(COACH_G!==f){COACH_G=f;COACH_I=-1}
   return f?COACH.femme:COACH.homme;
 }
+/* Réaffichage : une seule source de vérité (D.settings.coachHidden + son miroir COACH_HIDDEN). */
+globalThis.coachShow=function coachShow(){
+  if(!D)return;
+  const cfg=coachCfg(),fromHeader=document.activeElement?.id==='btn-coach-restore';
+  if(!COACH_HIDDEN&&!D.settings.coachHidden){toast(`${cfg.nom} est déjà là — ses conseils arrivent`);return}
+  COACH_HIDDEN=false;D.settings.coachHidden=false;
+  save();closeSheet();render();
+  toast(`${cfg.nom} est de retour — je reprends mes conseils.`);
+  if(fromHeader)$('#coach .coach-side')?.focus({preventScroll:true});
+};
 globalThis.coachSprite=function coachSprite(f){return f?'assets/coach-athena.png':'assets/coach-apollon.png'}
 globalThis.coachFrame=function coachFrame(el,f){
   if(!el)return;
@@ -83,6 +93,12 @@ globalThis.coachMessage=function coachMessage(){
   return cfg.msgs[((COACH_I%n)+n)%n];
 }
 globalThis.updateCoach=function updateCoach(){
+  /* Le bouton discret de l'en-tête reste joignable tant que le compagnon est masqué. */
+  const restore=$('#btn-coach-restore');
+  if(restore){
+    const lbl='Réafficher '+coachCfg().nom;
+    restore.hidden=!COACH_HIDDEN;restore.title=lbl;restore.setAttribute('aria-label',lbl);
+  }
   const el=$('#coach');if(!el)return;
   if(!D||!ACCTS.length||COACH_HIDDEN){el.classList.remove('on');el.innerHTML='';el._key='';return}
   const cfg=coachCfg(),f=D.profile.sexe==='femme',msg=coachMessage();
