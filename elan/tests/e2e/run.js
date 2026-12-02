@@ -334,6 +334,8 @@ async function addExo(page, query, name) {
     await page.locator('#sheet [data-act="hevy"]').click();
     await page.locator('[data-act="hevy-file"]').setInputFiles({ name: 'hevy.csv', mimeType: 'text/csv', buffer: Buffer.from(csv) });
     await page.waitForTimeout(500);
+    await page.locator('#sheet [data-act="cf-yes"]').click();
+    await page.waitForTimeout(800);
     const after = await page.evaluate(() => JSON.parse(localStorage.getItem('el-v1:hevy')).activities);
     await check('séances Hevy importées', () => assert.strictEqual(after.length, before + 1));
     await check('séries et source conservées', () => {

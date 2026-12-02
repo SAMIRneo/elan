@@ -234,20 +234,23 @@ globalThis.hevyImport=function hevyImport(text){
     const sec=num(hfield(r,HEVY_FIELDS.duree));if(Number.isFinite(sec)&&sec<86400)g.sec+=sec;
   });
   const existing=new Set(D.activities.filter(a=>a.src==='hevy').map(a=>a.date+'|'+a.program));
-  let added=0;
+  const plan=[];
   groups.forEach(g=>{
     const key=g.date+'|'+g.program;
     if(existing.has(key))return;
     const exos=[...g.exos.values()].filter(e=>e.sets.length);
     if(!exos.length)return;
-    D.activities.push({id:uid(),date:g.date,type:'muscu',program:g.program,exos,
-      note:g.note,avis:0,duree:Math.round(g.sec/60),mids:[],rids:[],src:'hevy'});
-    added++;
+    plan.push({date:g.date,program:g.program,exos,note:g.note,duree:Math.round(g.sec/60)});
   });
-  if(!added){toast('Aucune nouvelle séance à importer');return}
-  D.activities.sort((a,b)=>String(a.date).localeCompare(String(b.date)));
-  adoptData(D);closeSheet();navigate('muscu');
-  toast(added+' séances Hevy importées');
+  if(!plan.length){toast('Aucune nouvelle séance à importer');return}
+  (async()=>{
+    if(await confirmDialog(`Importer ${plan.length} séance${plan.length>1?'s':''} Hevy ? Tes données actuelles sont conservées et fusionnées.`,{danger:false})){
+      plan.forEach(g=>D.activities.push({id:uid(),date:g.date,type:'muscu',program:g.program,exos:g.exos,note:g.note,avis:0,duree:g.duree,mids:[],rids:[],src:'hevy'}));
+      D.activities.sort((a,b)=>String(a.date).localeCompare(String(b.date)));
+      adoptData(D);closeSheet();navigate('muscu');
+      toast(plan.length+' séances Hevy importées');
+    }
+  })();
 }
 globalThis.openHevySheet=function openHevySheet(){
   openSheet('Importer depuis Hevy',`
