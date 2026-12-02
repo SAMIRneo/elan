@@ -397,16 +397,15 @@ async function addExo(page, query, name) {
     await shot('10-chiffrement.png');
   });
 
-  /* 9 — Licence : un fichier invalide est rejeté, sans secret local */
-  await scenario('9. Rejet d’une licence invalide', async ({ page, check }) => {
+  /* 9 — Aucune licence : l'app est entièrement accessible */
+  await scenario('9. Application sans licence', async ({ page, check }) => {
     await seed(page, 'lic');
-    const buffer = Buffer.from(JSON.stringify({ app: 'elan', payload: { v: 1, plan: 'pro' }, sig: 'invalide' }));
     await page.locator('[data-act="more"]').click();
     await page.locator('#sheet [data-go="profil"]').click();
-    await page.locator('[data-act="license"]').click();
-    await page.locator('[data-act="license-file"]').setInputFiles({ name: 'lic.json', mimeType: 'application/json', buffer });
-    await page.waitForTimeout(500);
-    await check('licence invalide rejetée', async () => assert.strictEqual(await page.evaluate(() => JSON.parse(localStorage.getItem('el-v1:lic')).settings.license), null));
+    await check('aucune interface de licence', async () => assert.strictEqual(await page.locator('[data-act="license"]').count(), 0));
+    await check('toutes les fonctions sont accessibles', async () => assert.deepStrictEqual(
+      await page.evaluate(() => [typeof hasCap, typeof academyUnlocked, typeof effectivePlan]),
+      ['undefined', 'function', 'undefined']));
   });
 
   /* 10 — Service worker : precache et rechargement hors-ligne */

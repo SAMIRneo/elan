@@ -10,7 +10,6 @@ import './06-views.js';
 import './07-sheets.js';
 import './08-handlers.js';
 import './09-actions.js';
-import './12-license.js';
 import './13-sync.js';
 import './14-i18n.js';
 import './15-academy.js';

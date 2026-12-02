@@ -8,7 +8,7 @@ globalThis.blank=function blank(){
     activities:[],weights:[],customExos:[],programs:JSON.parse(JSON.stringify(DEF_PROGRAMS)),
     measurements:[],records:[],moods:{},challenges:{},nutrition:{eau:0,eauDate:ymd(),repas:[],mode:'assiettes'},
     cycle:{debut:'',longueur:28,regles:5},
-    badges:[],settings:{theme:'dark',lang:'fr',coachHidden:false,license:null,period:'equilibre',notify:false,notifyHour:19,lastNotify:'',noticeLog:{},lastBackup:'',pal:{dark:{bg:'#0b0d10',ac:'#c8ff3d'},light:{bg:'#f7f8f4',ac:'#4f6b00'}}},
+    badges:[],settings:{theme:'dark',lang:'fr',coachHidden:false,period:'equilibre',notify:false,notifyHour:19,lastNotify:'',noticeLog:{},lastBackup:'',pal:{dark:{bg:'#0b0d10',ac:'#c8ff3d'},light:{bg:'#f7f8f4',ac:'#4f6b00'}}},
     streak:{best:0,rest:[]},
     gems:0,gemLog:[],cosmetics:{owned:[],equipped:{flame:'classic',title:'',frame:'',banner:''}},
     academy:{v:1,pack:{version:'',source:'bundled'},done:{},active:{course:'',lesson:''},seen:{}}
@@ -19,27 +19,6 @@ globalThis.safeRaw=function safeRaw(k){try{return localStorage.getItem(k)}catch{
 globalThis.safeRemove=k=>{try{localStorage.removeItem(k);return true}catch{return false}};
 globalThis.safeSetRaw=(k,v)=>{try{localStorage.setItem(k,v);return true}catch{return false}};
 globalThis.safeGet=function safeGet(k,f){return safeParse(safeRaw(k),f)}
-/* Licence : v1 historique (pro/lifetime) et v2 (abonnement Shopify avec capacités). */
-globalThis.sanLicense=function sanLicense(l){
-  if(!l||typeof l!=='object')return null;
-  const plan=l.plan==='lifetime'?'elite':l.plan;
-  if(!['depart','pro','elite'].includes(plan))return null;
-  const date=v=>{
-    if(typeof v!=='string'||!/^\d{4}-\d{2}-\d{2}T/.test(v))return '';
-    const t=Date.parse(v);return Number.isFinite(t)?new Date(t).toISOString():'';
-  };
-  const S=v=>typeof v==='string'?v.slice(0,120).replace(/[<>"`]/g,''):'';
-  const caps={};
-  for(const k of ['routines','analytics','coach','exportEnc','themes','courses','period','support']){
-    const v=l.caps&&l.caps[k];
-    if(typeof v==='boolean')caps[k]=v;
-    else if(typeof v==='number'&&Number.isFinite(v))caps[k]=v;
-    else if(typeof v==='string'&&v.length<=24&&['none','base','full','core','all'].includes(v))caps[k]=v;
-  }
-  return {plan,email:S(l.email),exp:date(l.exp),caps,
-    sub:S(l.sub),status:['active','canceled'].includes(l.status)?l.status:'active',
-    term:['monthly','annual','lifetime'].includes(l.term)?l.term:'monthly',graceUntil:date(l.graceUntil),kid:S(l.kid)};
-};
 globalThis.safeSet=function safeSet(k,v){
   try{localStorage.setItem(k,JSON.stringify(v));return true}
   catch{toast('Stockage plein — données non sauvegardées');return false}
@@ -109,7 +88,6 @@ globalThis.sanitizeData=function sanitizeData(o){
   const inPal=s.pal||{},legacyBg=hex(s.bg)||'#0e1013',legacyAc=hex(s.accent)||'#ff7a52';
   const mkPal=(p,fb)=>({bg:hex(p?.bg)||fb.bg,ac:hex(p?.ac)||fb.ac});
   d.settings={theme:s.theme==='light'?'light':'dark',lang:s.lang==='en'?'en':'fr',coachHidden:s.coachHidden===true,
-    license:sanLicense(s.license),
     period:['force','volume','endurance','equilibre'].includes(s.period)?s.period:'equilibre',notify:s.notify===true,notifyHour:clamp(N(s.notifyHour,19,0,23),0,23),lastNotify:typeof s.lastNotify==='string'?s.lastNotify:'',noticeLog:(()=>{const o={};for(const k of Object.keys(s.noticeLog||{}))if(/^[a-z0-9-]+$/.test(k)&&/^\d{4}-\d{2}-\d{2}$/.test(s.noticeLog[k]))o[k]=s.noticeLog[k];return o})(),lastBackup:typeof s.lastBackup==='string'?s.lastBackup:'',pal:{dark:mkPal(inPal.dark,{bg:legacyBg,ac:legacyAc}),light:mkPal(inPal.light,THEMES[0].l)}};
   const st=o.streak||{};
   d.streak={best:N(st.best,0,0,10000),rest:A(st.rest).map(Dt).slice(0,1000)};
@@ -146,13 +124,19 @@ globalThis.loadAccount=function loadAccount(id){
     toast('Sauvegarde v4 impossible — conversion reportée');
     return D;
   }
-  _countSeen={};_badgeKey='';
-  D=sanitizeData(raw)||blank();
-  COACH_HIDDEN=!!D.settings.coachHidden;
-  I18N.lang=D.settings.lang==='en'?'en':'fr';
-  migrate();syncBadges();safeSet('el-v1:'+id,D);
+  adoptData(sanitizeData(raw)||blank());
+  safeSet('el-v1:'+id,D);
   return D;
 }
+/* Point unique d'adoption d'un jeu de données : miroirs et caches toujours alignés. */
+globalThis.adoptData=function adoptData(next){
+  D=next||blank();
+  _countSeen={};_badgeKey='';_doneKey='';_doneSet=null;_shellKey='';_themeKey='';
+  COACH_HIDDEN=!!D.settings?.coachHidden;
+  I18N.lang=D.settings?.lang==='en'?'en':'fr';
+  migrate();syncBadges();save();
+  return D;
+};
 globalThis.initState=function initState(){
   ACCTS=safeGet('sg-accounts',[]);
   if(!Array.isArray(ACCTS))ACCTS=[];

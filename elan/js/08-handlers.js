@@ -37,7 +37,6 @@ document.addEventListener('click',e=>{
       D.cosmetics.equipped[a.dataset.cat]='';commit();toast('Cosmétique retiré');break;
     }
     case 'hevy':openHevySheet();break;
-    case 'license':licenseSheet();break;
     /* --- Académie --- */
     case 'academy':navigate('academy');break;
     case 'aca-back':navigate('academy');break;
@@ -273,9 +272,9 @@ document.addEventListener('click',e=>{
       <button class="btn pri block" style="margin-top:12px" data-act="saveAcct">Créer</button>`);break;
     case 'saveAcct':{
       const n=val('#na-nom').trim();if(!n){toast('Donne un nom');break}
-      const id=uid();ACCTS.push({id,nom:n});CUR=id;D=blank();_countSeen={};_badgeKey='';
+      const id=uid();ACCTS.push({id,nom:n});CUR=id;adoptData(blank());
       safeSet('sg-accounts',ACCTS);safeSetRaw('sg-current',id);
-      save();closeSheet();navigate('today');toast('Compte créé');break;
+      closeSheet();navigate('today');toast('Compte créé');break;
     }
     case 'useacct':
       CUR=id;safeSetRaw('sg-current',id);
@@ -339,9 +338,6 @@ document.addEventListener('change',e=>{
   }
   if(e.target.matches('[data-act="pexo"]')){SUB.pexo=e.target.value;SUB.pmes='';render()}
   if(e.target.matches('[data-act="hexo"]')){SUB.hexo=e.target.value;render()}
-  if(e.target.matches('[data-act="license-file"]')){
-    const f=e.target.files[0];if(f)applyLicenseFile(f);return;
-  }
   if(e.target.matches('[data-act="hevy-file"]')){
     const f=e.target.files[0];if(!f)return;
     const r=new FileReader();
@@ -358,7 +354,7 @@ document.addEventListener('change',e=>{
       if(!clean){toast('Fichier invalide ou incompatible');return}
       if(!confirm2('Remplacer TOUTES tes données actuelles par ce fichier ?'))return;
       if(!safeSet('el-import-backup:'+CUR,D)){toast('Sauvegarde impossible — import annulé');return}
-      _countSeen={};_badgeKey='';D=clean;migrate();syncBadges();save();closeSheet();navigate(VIEW);toast('Import validé');
+      adoptData(clean);closeSheet();navigate(VIEW);toast('Import validé');
     };
     r.onerror=()=>toast('Lecture du fichier impossible');
     r.readAsText(f);

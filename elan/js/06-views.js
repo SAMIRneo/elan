@@ -574,10 +574,6 @@ VIEWS.profil=()=>{
     <div class="tiny muted" style="margin-top:6px">Stockées localement, redimensionnées en 256 × 256.</div>
   </div>
   ${syncSheetButton()}
-  <div class="card"><b class="small">Licence</b>
-    <div class="small muted" style="margin:8px 0">${D.settings.license?`Élan <b class="ac">${esc(D.settings.license.plan)}</b> actif${D.settings.license.exp?' · expire le '+esc(fmtDate(D.settings.license.exp.slice(0,10))):' · à vie'}`:'Version gratuite — toutes les fonctions de base sont disponibles.'}</div>
-    <button class="btn sm block" data-act="license">${D.settings.license?'Gérer la licence':'Importer une licence'}</button>
-  </div>
   <div class="card"><b class="small">Académie</b>
     <div class="small muted" style="margin:8px 0">Pack ${esc(D.academy?.pack?.version||globalThis.ACADEMY?.version||'')} · ${globalThis.academyOverall?academyOverall().done+'/'+academyOverall().total:''} leçons terminées.</div>
     <input type="file" id="aca-file" accept=".json,application/json" class="hidden" data-act="aca-do-import">

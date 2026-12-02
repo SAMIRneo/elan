@@ -5,3 +5,4 @@ PACK-README.md
 Thumbs.db
 .superpowers/
 tools/license-private.txt
+node_modules/

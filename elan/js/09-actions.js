@@ -246,7 +246,7 @@ globalThis.hevyImport=function hevyImport(text){
   });
   if(!added){toast('Aucune nouvelle séance à importer');return}
   D.activities.sort((a,b)=>String(a.date).localeCompare(String(b.date)));
-  _countSeen={};_badgeKey='';save();closeSheet();navigate('muscu');
+  adoptData(D);closeSheet();navigate('muscu');
   toast(added+' séances Hevy importées');
 }
 globalThis.openHevySheet=function openHevySheet(){
@@ -290,8 +290,7 @@ globalThis.encImport=async function encImport(file,pass){
     if(!clean){toast('Données incompatibles');return}
     if(!confirm2('Remplacer toutes tes données par ce fichier chiffré ?'))return;
     if(!safeSet('el-import-backup:'+CUR,D)){toast('Sauvegarde impossible');return}
-    clean.settings.license=null; /* l'entitlement n'est jamais transférable par import */
-    _countSeen={};_badgeKey='';D=clean;save();closeSheet();navigate(VIEW);toast('Import chiffré validé · licence à réactiver');
+    adoptData(clean);closeSheet();toast('Import chiffré validé');
   }catch{toast('Phrase secrète incorrecte')}
 }
 globalThis.openPassSheet=function openPassSheet(mode){

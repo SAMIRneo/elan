@@ -83,7 +83,7 @@ globalThis.syncReceive=function syncReceive(raw){
     if(!clean){toast('Données reçues incompatibles');return}
     if(!confirm2('Remplacer tes données par celles de l’autre appareil ? Une sauvegarde locale est conservée.'))return;
     if(!safeSet('el-p2p-backup:'+CUR,D)){toast('Sauvegarde impossible');return}
-    _countSeen={};_badgeKey='';D=clean;save();closeSheet();navigate(VIEW);toast('Synchronisation terminée');
+    adoptData(clean);closeSheet();navigate(VIEW);toast('Synchronisation terminée');
   }else SYNC_BUF+=m.b||'';
 }
 globalThis.syncSheetButton=function syncSheetButton(){
