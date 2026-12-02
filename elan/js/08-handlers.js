@@ -65,8 +65,20 @@ document.addEventListener('click',e=>{
     case 'aca-import':$('#aca-file')?.click();break;
     case 'aca-do-import':{const f=$('#aca-file')?.files[0];if(f)importAcademyPack(f);break}
     case 'aca-reset':
-      if(confirm2('Effacer ta progression dans les cours ?')){D.academy.done={};D.academy.seen={};commit();toast('Progression Académie effacée')}
+      (async()=>{if(await confirmDialog('Effacer ta progression dans les cours ?',{danger:true})){D.academy.done={};D.academy.seen={};commit();toast('Progression Académie effacée')}})();
       break;
+    case 'cf-yes':{
+      const p=globalThis.confirmState&&globalThis.confirmState.resolve;
+      closeSheet();
+      if(p)p(true);
+      break;
+    }
+    case 'cf-no':{
+      const p=globalThis.confirmState&&globalThis.confirmState.resolve;
+      closeSheet();
+      if(p)p(false);
+      break;
+    }
     case 'aca-nps':D.checked=D.checked||{};D.checked['aca-nps']=true;commit();toast('Merci pour ton retour !');break;
     case 'lang':toggleLang();break;
     case 'sync-host':syncHost();break;
@@ -74,7 +86,10 @@ document.addEventListener('click',e=>{
     case 'sync-join':syncJoin();break;
     case 'sync-finish':syncFinish();break;
     case 'sync-ready':closeSheet();break;
-    case 'sync-send':syncSend();break;
+    case 'sync-send':(async()=>{
+      if(D.settings&&D.settings.syncConsent){syncSend()}
+      else if(await confirmDialog('Envoyer mes séances et ma progression à l’autre appareil ?',{danger:false})){D.settings.syncConsent=true;syncSend()}
+    })();break;
     case 'sync-copy':{
       const code=$('#sync-code')?.value;
       if(code&&navigator.clipboard)navigator.clipboard.writeText(code).then(()=>toast('Code copié'));
@@ -117,7 +132,7 @@ document.addEventListener('click',e=>{
       toast(i>=0?'Jour de repos retiré':'Jour de repos noté');break;
     }
     case 'reset-streak':
-      if(confirm2('Effacer tous les jours de repos et recalculer le record ?')){D.streak.rest=[];D.streak.best=Math.max(D.streak.best,currentStreak());commit();toast('Streak réinitialisé')}
+      (async()=>{if(await confirmDialog('Effacer tous les jours de repos et recalculer le record ?',{danger:true})){D.streak.rest=[];D.streak.best=Math.max(D.streak.best,currentStreak());commit();toast('Streak réinitialisé')}})();
       break;
     case 'valid-defi':{
       const t=ymd(),ch=challengeOfDay();
@@ -148,13 +163,8 @@ document.addEventListener('click',e=>{
       </div>
       <button class="btn block" style="margin-top:10px" data-act="measure-open"> Mesurer un exercice</button>`);break;
     case 'del-act':
-      if(confirm2('Supprimer cette activité ?')){
-        const target=D.activities.find(x=>x.id===id);
-        if(target?.mids)D.measurements=D.measurements.filter(m=>!target.mids.includes(m.id));
-        if(target?.rids)D.records=D.records.filter(r=>!target.rids.includes(r.id));
-        D.activities=D.activities.filter(x=>x.id!==id);
-        commit();toast('Activité supprimée');
-      }break;
+      (async()=>{if(await confirmDialog('Supprimer cette activité ?',{danger:true})){const target=D.activities.find(x=>x.id===id);if(target?.mids)D.measurements=D.measurements.filter(m=>!target.mids.includes(m.id));if(target?.rids)D.records=D.records.filter(r=>!target.rids.includes(r.id));D.activities=D.activities.filter(x=>x.id!==id);commit();toast('Activité supprimée')}})();
+      break;
     /* --- muscu --- */
     case 'wprog':syncWorkout();{
       const p=D.programs.find(x=>x.id===id);
@@ -193,7 +203,8 @@ document.addEventListener('click',e=>{
     case 'pnew':openProgramEditor(null);break;
     case 'pedit':openProgramEditor(D.programs.find(p=>p.id===id));break;
     case 'pdel':
-      if(confirm2('Supprimer ce programme ?')){D.programs=D.programs.filter(p=>p.id!==id);if(EDIT.workout?.prog===id)EDIT.workout=null;commit()}break;
+      (async()=>{if(await confirmDialog('Supprimer ce programme ?',{danger:true})){D.programs=D.programs.filter(p=>p.id!==id);if(EDIT.workout?.prog===id)EDIT.workout=null;commit()}})();
+      break;
     case 'psaveProg':saveProgram();break;
     case 'ptoggle':{
       const on=a.classList.toggle('on');a.setAttribute('aria-pressed',on?'true':'false');
@@ -221,7 +232,8 @@ document.addEventListener('click',e=>{
     case 'exnew':openExoEditor(null);break;
     case 'exedit':openExoEditor(D.customExos.find(e=>e.id===id));break;
     case 'exdel':
-      if(confirm2('Supprimer cet exercice personnalisé ?')){D.customExos=D.customExos.filter(e=>e.id!==id);commit()}break;
+      (async()=>{if(await confirmDialog('Supprimer cet exercice personnalisé ?',{danger:true})){D.customExos=D.customExos.filter(e=>e.id!==id);commit()}})();
+      break;
     case 'saveExo':saveExo();break;
     /* --- nutrition --- */
     case 'water':{
@@ -257,11 +269,8 @@ document.addEventListener('click',e=>{
       commit();toast('Photo supprimée de la galerie');break;
     }
     case 'photo-clear':
-      if(confirm2('Effacer toutes tes photos enregistrées ?')){
-        const had=D.profile.photos.includes(D.profile.photo);
-        D.profile.photos=[];if(had)D.profile.photo='';
-        commit();toast('Galerie vidée');
-      }break;
+      (async()=>{if(await confirmDialog('Effacer toutes tes photos enregistrées ?',{danger:true})){const had=D.profile.photos.includes(D.profile.photo);D.profile.photos=[];if(had)D.profile.photo='';commit();toast('Galerie vidée')}})();
+      break;
     case 'photo-reset':D.profile.photo='';commit();toast('Silhouette restaurée');break;
     case 'photo-upload':$('#photo-file')?.click();break;
     case 'pfsave':{
@@ -272,10 +281,8 @@ document.addEventListener('click',e=>{
     case 'export':doExport();break;
     case 'import':doImport();break;
     case 'wipe':
-      if(confirm2('EFFACER TOUTES tes données ? Action irréversible.')){
-        for(const k of ['el-v1:'+CUR,'el-v4-backup:'+CUR,'el-import-backup:'+CUR])localStorage.removeItem(k);
-        D=blank();EDIT={};SUB={};commit();toast('Données effacées');
-      }break;
+      (async()=>{if(await confirmDialog('EFFACER TOUTES tes données ? Action irréversible.',{danger:true})){for(const k of ['el-v1:'+CUR,'el-v4-backup:'+CUR,'el-import-backup:'+CUR])localStorage.removeItem(k);D=blank();EDIT={};SUB={};commit();toast('Données effacées')}})();
+      break;
     /* --- comptes / onboarding --- */
     case 'obgoal':
       SUB.obGoal=id;
@@ -305,20 +312,8 @@ document.addEventListener('click',e=>{
       loadAccount(id);
       EDIT={};SUB={};closeSheet();navigate(VIEW);break;
     case 'delacct':
-      if(confirm2('Supprimer ce compte et ses données ?')){
-        ['el-v1:'+id,'el-v4-backup:'+id,'el-import-backup:'+id].forEach(safeRemove);
-        ACCTS=ACCTS.filter(a=>a.id!==id);
-        safeSet('sg-accounts',ACCTS);
-        if(CUR===id){
-          CUR=ACCTS[0]?.id||null;
-          safeSetRaw('sg-current',CUR||'');
-          if(CUR)loadAccount(CUR);
-          else D=null;
-        }
-        closeSheet();
-        if(!CUR){$('#app').innerHTML=onboarding();applyTheme()}
-        else navigate(VIEW);
-      }break;
+      (async()=>{if(await confirmDialog('Supprimer ce compte et ses données ?',{danger:true})){['el-v1:'+id,'el-v4-backup:'+id,'el-import-backup:'+id].forEach(safeRemove);ACCTS=ACCTS.filter(a=>a.id!==id);safeSet('sg-accounts',ACCTS);if(CUR===id){CUR=ACCTS[0]?.id||null;safeSetRaw('sg-current',CUR||'');if(CUR)loadAccount(CUR);else D=null}closeSheet();if(!CUR){$('#app').innerHTML=onboarding();applyTheme()}else navigate(VIEW)}})();
+      break;
   }
 });
 /* champs muscu synchronisés en direct */
@@ -358,7 +353,12 @@ document.addEventListener('change',e=>{
       img.onerror=()=>{URL.revokeObjectURL(obj);res()};
       img.src=obj;
     });
-    (async()=>{for(const f of files)await process(f);save();render();toast('Galerie mise à jour')})();
+    (async()=>{
+      try{
+        for(const f of files)await process(f);
+        save();render();toast('Galerie mise à jour');
+      }catch(err){toast('Galerie impossible : '+err.message)}
+    })();
   }
   if(e.target.matches('[data-act="pexo"]')){SUB.pexo=e.target.value;SUB.pmes='';render()}
   if(e.target.matches('[data-act="hexo"]')){SUB.hexo=e.target.value;render()}
@@ -373,10 +373,10 @@ document.addEventListener('change',e=>{
     const f=e.target.files[0];if(!f)return;
     if(f.size>25*1024*1024){toast('Fichier trop volumineux (25 Mo max)');return}
     const r=new FileReader();
-    r.onload=()=>{
+    r.onload=async()=>{
       const o=safeParse(r.result,null),clean=sanitizeData(o);
       if(!clean){toast('Fichier invalide ou incompatible');return}
-      if(!confirm2('Remplacer TOUTES tes données actuelles par ce fichier ?'))return;
+      if(!(await confirmDialog('Remplacer TOUTES tes données actuelles par ce fichier ?',{danger:true})))return;
       if(!safeSet('el-import-backup:'+CUR,D)){toast('Sauvegarde impossible — import annulé');return}
       adoptData(clean);closeSheet();navigate(VIEW);toast('Import validé');
     };

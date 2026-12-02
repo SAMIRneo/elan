@@ -270,25 +270,28 @@ globalThis.deriveKey=async function deriveKey(pass,salt){
 }
 globalThis.encExport=async function encExport(pass){
   if(!pass){toast('Phrase secrète requise');return}
-  const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
-  const key=await deriveKey(pass,salt);
-  const buf=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(JSON.stringify(D)));
-  const out={app:'elan',v:1,salt:[...salt],iv:[...iv],data:[...new Uint8Array(buf)]};
-  const blob=new Blob([JSON.stringify(out)],{type:'application/json'});
-  const u=URL.createObjectURL(blob),a=document.createElement('a');
-  a.href=u;a.download='elan-chiffre-'+ymd()+'.json';document.body.appendChild(a);a.click();a.remove();
-  setTimeout(()=>URL.revokeObjectURL(u),10000);
-  D.settings.lastBackup=ymd();save();closeSheet();render();toast('Export chiffré téléchargé');
+  try{
+    const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+    const key=await deriveKey(pass,salt);
+    const buf=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(JSON.stringify(D)));
+    const out={app:'elan',v:1,salt:[...salt],iv:[...iv],data:[...new Uint8Array(buf)]};
+    const blob=new Blob([JSON.stringify(out)],{type:'application/json'});
+    const u=URL.createObjectURL(blob),a=document.createElement('a');
+    a.href=u;a.download='elan-chiffre-'+ymd()+'.json';document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(u),10000);
+    D.settings.lastBackup=ymd();save();closeSheet();render();toast('Export chiffré téléchargé');
+  }catch(err){toast('Export chiffré impossible : '+err.message)}
 }
 globalThis.encImport=async function encImport(file,pass){
-  const o=safeParse(await file.text(),null);
+  let o;
+  try{o=safeParse(await file.text(),null)}catch{toast('Fichier chiffré illisible');return}
   if(!o||o.app!=='elan'||o.v!==1){toast('Fichier chiffré invalide');return}
   try{
     const key=await deriveKey(pass,new Uint8Array(o.salt));
     const buf=await crypto.subtle.decrypt({name:'AES-GCM',iv:new Uint8Array(o.iv)},key,new Uint8Array(o.data));
     const clean=sanitizeData(safeParse(new TextDecoder().decode(buf),null));
     if(!clean){toast('Données incompatibles');return}
-    if(!confirm2('Remplacer toutes tes données par ce fichier chiffré ?'))return;
+    if(!(await confirmDialog('Remplacer toutes tes données par ce fichier chiffré ?',{danger:true})))return;
     if(!safeSet('el-import-backup:'+CUR,D)){toast('Sauvegarde impossible');return}
     adoptData(clean);closeSheet();toast('Import chiffré validé');
   }catch{toast('Phrase secrète incorrecte')}

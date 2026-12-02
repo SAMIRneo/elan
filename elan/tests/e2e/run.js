@@ -447,6 +447,7 @@ async function addExo(page, query, name) {
       await seed(pageB, 'p2pB');
       await page.evaluate(() => { const k = 'el-v1:p2pA', d = JSON.parse(localStorage.getItem(k)); d.gems = 1; localStorage.setItem(k, JSON.stringify(d)); });
       await pageB.evaluate(() => { const k = 'el-v1:p2pB', d = JSON.parse(localStorage.getItem(k)); d.gems = 99; localStorage.setItem(k, JSON.stringify(d)); });
+      await pageB.evaluate(() => { const k='el-v1:p2pB'; const d=JSON.parse(localStorage.getItem(k)); d.settings=JSON.parse(JSON.stringify(d.settings||{})); d.settings.syncConsent=true; localStorage.setItem(k, JSON.stringify(d)); });
       await page.reload(); await pageB.reload();
 
       await page.locator('[data-act="more"]').click(); await page.locator('#sheet [data-go="profil"]').click();
@@ -467,6 +468,8 @@ async function addExo(page, query, name) {
       await check('canal P2P ouvert', async () => assert.strictEqual(await page.evaluate(() => SYNC_DC && SYNC_DC.readyState), 'open'));
 
       await pageB.locator('[data-act="sync-send"]').click();
+      await page.waitForTimeout(1500);
+      await page.locator('#sheet [data-act="cf-yes"]').click();
       await page.waitForTimeout(1500);
       await check('données synchronisées entre appareils', async () => assert.strictEqual(await page.evaluate(() => JSON.parse(localStorage.getItem('el-v1:p2pA')).gems), 99));
     } finally { await ctxB.close(); }

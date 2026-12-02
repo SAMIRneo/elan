@@ -26,7 +26,19 @@ globalThis.toast=function toast(msg,field){
     clearTimeout(field._et);field._et=setTimeout(()=>{e?.remove();field.removeAttribute('aria-invalid')},5000);
   }
 }
-globalThis.confirm2=function confirm2(msg){return window.confirm(msg)}
+/* Confirmation destructive : feuille native (Annuler / Confirmer), pas de window.confirm natif. */
+globalThis.confirmState={msg:'',resolve:null};
+globalThis.confirmDialog=function confirmDialog(msg,opts){
+  return new Promise(res=>{
+    globalThis.confirmState={msg,resolve:res};
+    openSheet('Confirmation',`
+      <div class="card"><b>${esc(msg)}</b></div>
+      <div class="row" style="margin-top:12px;gap:8px">
+        <button class="btn gh grow" data-act="cf-no">Annuler</button>
+        <button class="btn danger grow" data-act="cf-yes">${esc(opts&&opts.danger?'Confirmer la suppression':'Confirmer')}</button>
+      </div>`);
+  });
+}
 /* Pas de confettis : la validation reste silencieuse. */
 globalThis.burst=function burst(){}
 

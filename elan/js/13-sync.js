@@ -15,7 +15,7 @@ globalThis.syncWaitIce=function syncWaitIce(pc){
   });
 }
 globalThis.syncPC=function syncPC(){
-  const pc=new RTCPeerConnection({iceServers:[]});
+  const pc=new RTCPeerConnection({iceServers:[{urls:'stun:stun.l.google.com:19302'}]});
   pc.onicecandidate=()=>{};
   return pc;
 }
@@ -76,21 +76,21 @@ globalThis.syncSend=function syncSend(){
   /* Whitelist : jamais de photos ni de paramètres d'identification dans un échange entre pairs. */
   const d=D,shared={v:d.v,created:d.created,profile:{prenom:d.profile.prenom,sexe:d.profile.sexe,age:d.profile.age,taille:d.profile.taille,poids:d.profile.poids,objectif:d.profile.objectif,rythme:d.profile.rythme},
     activities:d.activities,weights:d.weights,customExos:d.customExos,programs:d.programs,measurements:d.measurements,records:d.records,moods:d.moods,challenges:d.challenges,
-    nutrition:d.nutrition,badges:d.badges,settings:{theme:d.settings.theme,lang:d.settings.lang,coachHidden:d.settings.coachHidden,period:d.settings.period,notify:d.settings.notify,notifyHour:d.settings.notifyHour},
+    nutrition:d.nutrition,badges:d.badges,settings:{theme:d.settings.theme,lang:d.settings.lang,coachHidden:d.settings.coachHidden,period:d.settings.period,notify:d.settings.notify,notifyHour:d.settings.notifyHour,syncConsent:d.settings.syncConsent},
     streak:d.streak,gems:d.gems,gemLog:d.gemLog,cosmetics:d.cosmetics,academy:d.academy};
   const payload=JSON.stringify({v:1,data:shared,from:ymd()}),size=8000;
   for(let i=0;i<payload.length;i+=size)SYNC_DC.send(JSON.stringify({b:payload.slice(i,i+size)}));
   SYNC_DC.send(JSON.stringify({end:true,len:payload.length}));
   toast('Données envoyées ('+Math.ceil(payload.length/1024)+' Ko)');
 }
-globalThis.syncReceive=function syncReceive(raw){
+globalThis.syncReceive=async function syncReceive(raw){
   const m=safeParse(raw,null);if(!m)return;
   if(m.end){
     if(Number(m.len)!==SYNC_BUF.length){SYNC_BUF='';toast('Transfert incomplet — rien n’a été appliqué');return}
     const obj=safeParse(SYNC_BUF,null);
     const clean=sanitizeData(obj&&obj.data?obj.data:obj);SYNC_BUF='';
     if(!clean){toast('Données reçues incompatibles');return}
-    if(!confirm2('Remplacer tes données par celles de l’autre appareil ? Une sauvegarde locale est conservée.'))return;
+    if(!(await confirmDialog('Remplacer tes données par celles de l’autre appareil ? Une sauvegarde locale est conservée.',{danger:true})))return;
     if(!safeSet('el-p2p-backup:'+CUR,D)){toast('Sauvegarde impossible');return}
     adoptData(clean);closeSheet();navigate(VIEW);toast('Synchronisation terminée');
   }else{

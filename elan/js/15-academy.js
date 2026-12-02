@@ -128,7 +128,8 @@ globalThis.validateAcademyPack = function validateAcademyPack(obj){
 globalThis.importAcademyPack = async function importAcademyPack(file){
   if(!file)return;
   if(file.size>500000){toast('Pack trop volumineux (500 Ko max)');return}
-  const obj=safeParse(await file.text(),null);
+  let obj;
+  try{obj=safeParse(await file.text(),null)}catch{toast('Pack illisible');return}
   if(!validateAcademyPack(obj)){toast('Pack Académie invalide');return}
   PACK=obj;globalThis.ACADEMY=obj;
   const s=academyState();
