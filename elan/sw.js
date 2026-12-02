@@ -1,16 +1,9 @@
-const CACHE="elan-v79";
+const CACHE="elan-v80";
+const RECHECK=new Map();
 const CRITICAL=["./","./index.html","./styles.css","./js/app.js","./js/14-i18n.js","./js/15-academy.js","./assets/academy/fr.json","./js/01-core.js","./js/02-state.js","./js/03-logic.js","./js/04-coach.js","./js/05-app.js","./js/06-views.js","./js/07-sheets.js","./js/08-handlers.js","./js/09-actions.js","./js/10-boot.js","./js/13-sync.js","./manifest.webmanifest","./icon.svg","./icon-192.png","./icon-512.png",
   "./assets/ex-figures.png","./assets/coach-apollon.png","./assets/coach-athena.png"];
-const OPTIONAL=[
-  "./landing/index.html",
-  "./assets/cos-flame-gold.jpg","./assets/cos-flame-ice.jpg","./assets/cos-flame-rainbow.jpg",
-  "./assets/cos-title-pr.jpg","./assets/cos-title-streak.jpg","./assets/cos-title-olympe.jpg",
-  "./assets/cos-frame-gold.jpg","./assets/cos-frame-laurel.jpg","./assets/cos-frame-volt.jpg",
-  "./assets/cos-banner-stade.jpg","./assets/cos-banner-temple.jpg","./assets/cos-banner-neon.jpg",
-  "./assets/laurel-gold.svg",
-  "./assets/frame-gold-ring.svg","./assets/frame-volt-ring.svg",
-  "./assets/title-plaque-gold.svg","./assets/title-plaque-ice.svg","./assets/title-plaque-olympe.svg"
-];
+/* Les cosmétiques ne sont pas précachés : ils sont mis en cache à la première utilisation. */
+const OPTIONAL=["./landing/index.html"];
 self.addEventListener("install",e=>{
   e.waitUntil((async()=>{
     const c=await caches.open(CACHE);
@@ -38,7 +31,7 @@ self.addEventListener("fetch",e=>{
       if(!res.ok)throw new Error("offline");
       const c=await caches.open(CACHE);
       // seules les pages de l'app peuvent devenir l'app-shell
-      if(["/", "/index.html", "/elan/index.html", "/elan/elan.html"].includes(url.pathname)&&
+      if((url.pathname==="/"||url.pathname.endsWith("/index.html")||url.pathname.endsWith("/elan.html"))&&
          (res.headers.get("content-type")||"").includes("text/html")){
         await c.put("./index.html",res.clone());
       }
@@ -54,9 +47,12 @@ self.addEventListener("fetch",e=>{
     const c=await caches.open(CACHE);
     const cached=await c.match(req); // uniquement notre cache, jamais un cache tiers
     if(cached){
-      fetch(req).then(async res=>{
-        if(res.ok)await c.put(req,res.clone());
-      }).catch(()=>{});
+      /* Une seule revalidation par ressource toutes les 5 minutes, pas une par requête. */
+      const now=Date.now(),last=RECHECK.get(req.url)||0;
+      if(now-last>300000){
+        RECHECK.set(req.url,now);
+        fetch(req).then(async res=>{if(res.ok)await c.put(req,res.clone())}).catch(()=>{});
+      }
       return cached;
     }
     try{

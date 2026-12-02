@@ -88,7 +88,7 @@ globalThis.rankOf=function rankOf(sp){const n=D.badges.filter(b=>b.startsWith(sp
 globalThis.olympe=function olympe(){return ['muscu','cardio'].filter(s=>rankOf(s).n>=20).length}
 globalThis.globalRank=function globalRank(){
   const total=D.badges.length;
-  if(total>=40)return 'Divinité';
+  if(total>=badgeDefs().length)return 'Divinité';
   if(total>=20)return 'Demi-dieu';
   if(total>=10)return 'Héros';
   if(total>=4)return 'Guerrier';
@@ -148,7 +148,8 @@ globalThis.header=function header(){
 globalThis.nav=function nav(){
   const it=[['today','cal','Jour'],['muscu','mus','Muscu'],['add','plus','Ajouter'],['cardio','run','Cardio'],['progres','chart','Progrès']];
   return `<nav id="nav"><div class="navin">${it.map(([id,ic,lb])=>
-    `<button class="nb ${VIEW===id?'on':''} ${id==='add'?'add':''}" ${id==='add'?'data-act="new" aria-label="Ajouter une activité"':`data-go="${id}"`}>${id==='add'?`<i>${icon('plus')}</i>`:`<span class="nb-ic">${icon(ic)}</span>`}<span>${lb}</span></button>`).join('')}</div></nav>`;
+    id==='add'?`<button class="nb add" data-act="new" aria-label="Ajouter une activité"><i>${icon('plus')}</i></button>`:
+    `<a class="nb ${VIEW===id?'on':''}" href="#${id}" data-go="${id}"><span class="nb-ic">${icon(ic)}</span><span>${lb}</span></a>`).join('')}</div></nav>`;
 }
 globalThis.bannerHTML=function bannerHTML(){
   const bn=equipped('banner');

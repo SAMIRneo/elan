@@ -252,8 +252,8 @@ globalThis.cardioSeance=function cardioSeance(){
   </div>
   <div class="card">
     <div class="grid2">
-      <div><label class="f">Durée (min)</label><input class="f" id="c-duree" type="text" inputmode="numeric" placeholder="30" value="${EDIT.cDuree||''}"></div>
-      <div><label class="f">${cfg.dist?'Distance (km)':'Séries / tours'}</label><input class="f" id="c-dist" type="text" inputmode="decimal" placeholder="${cfg.dist?'5':'ex: 8'}" value="${EDIT.cDist||''}"></div>
+      <div><label class="f">Durée (min)</label><input class="f" id="c-duree" type="text" inputmode="numeric" placeholder="30" value="${esc(EDIT.cDuree||'')}"></div>
+      <div><label class="f">${cfg.dist?'Distance (km)':'Séries / tours'}</label><input class="f" id="c-dist" type="text" inputmode="decimal" placeholder="${cfg.dist?'5':'ex: 8'}" value="${esc(EDIT.cDist||'')}"></div>
     </div>
     <label class="f">Note</label>
     <input class="f" id="c-note" placeholder="Optionnel" value="${esc(EDIT.cNote||'')}">
@@ -468,8 +468,8 @@ VIEWS.pantheon=()=>{
   return `<h1 class="page">${icon('crown')} Badges</h1><p class="sub">Musculation et cardio.</p>
   <div class="card">
     <div class="row between"><span class="sec-title" style="margin:0">Niveau</span><span class="rank">${globalRank()}</span></div>
-    <div class="bar" style="margin-top:12px"><i style="width:${clamp(got.length/40*100,0,100)}%"></i></div>
-    <div class="small muted" style="margin-top:8px">${got.length} / 40 badges</div>
+    <div class="bar" style="margin-top:12px"><i style="width:${clamp(got.length/badgeDefs().length*100,0,100)}%"></i></div>
+    <div class="small muted" style="margin-top:8px">${got.length} / ${badgeDefs().length} badges</div>
   </div>
   ${['muscu','cardio'].map(s=>{const r=rankOf(s),n=got.filter(b=>b.startsWith(s+'-')).length;
     const next=RANGS.find(x=>x.min>n);
@@ -635,7 +635,7 @@ globalThis.restTick=function restTick(){
 }
 globalThis.startRest=function startRest(sec){
   stopRest();REST.end=Date.now()+sec*1000;REST.total=sec;
-  REST.int=setInterval(restTick,250);restTick();toast('Repos '+sec+' s');
+  REST.int=setInterval(restTick,1000);restTick();toast('Repos '+sec+' s');
 }
 globalThis.restHTML=function restHTML(){
   return `<div class="card rest-box">

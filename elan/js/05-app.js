@@ -18,7 +18,7 @@ globalThis._shellKey='';
 globalThis.focusSig=el=>el&&el.dataset?[el.tagName,el.dataset.act||'',el.dataset.v||'',el.dataset.go||''].join('|'):'';
 globalThis.render=function render(){
   const fn=VIEWS[VIEW]||VIEWS.today,y=window.scrollY;
-  const key=[D?.gems,D?.profile?.photo,equipped('banner'),equipped('frame'),D?.settings?.theme,JSON.stringify(D?.settings?.pal),VIEW,ACCTS.length,D?.profile?.prenom].join('|');
+  const key=[D?.profile?.photo,equipped('banner'),equipped('frame'),equipped('title'),D?.settings?.theme,I18N.lang,JSON.stringify(D?.settings?.pal),VIEW,ACCTS.length,D?.profile?.prenom].join('|');
   const view=$('#view'),same=key===_shellKey,sig=focusSig(document.activeElement);
   if(same&&view){
     view.innerHTML=fn(); // actions fréquentes : on ne reconstruit que la vue
@@ -30,13 +30,20 @@ globalThis.render=function render(){
     const cand=$$('button,input,select,textarea').find(x=>focusSig(x)===sig);
     cand?.focus({preventScroll:true});
   }
-  applyTheme();enhanceA11y();updateCoach();animateCounts();applyI18n($('#app'));applyI18n($('#app'));
-  // on garde la position de scroll pour les simples actions (étoiles, onglets, défis…)
-  const max=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
-  if(y>0&&max>0)window.scrollTo({top:Math.min(y,max),behavior:'instant'});
+  applyTheme();enhanceA11y();updateCoach();animateCounts();applyI18n($('#app'));
+  // on garde la position de scroll sans forcer de reflow synchrone après innerHTML
+  if(y>0)requestAnimationFrame(()=>{
+    const max=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
+    if(max>0)window.scrollTo({top:Math.min(y,max),behavior:'instant'});
+  });
 }
 globalThis.navigate=function navigate(v){
+  if(VIEW==='cardio'&&v!=='cardio'&&globalThis.gpsStop)globalThis.gpsStop();
   VIEW=v;render();
   const h=$('#view h1');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}
   window.scrollTo({top:0,behavior:'instant'});
 }
+addEventListener('hashchange',()=>{
+  const v=location.hash.slice(1);
+  if(v&&VIEWS[v]&&v!==VIEW)navigate(v);
+});

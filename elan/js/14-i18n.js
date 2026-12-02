@@ -71,7 +71,11 @@ globalThis.applyI18n=function applyI18n(root=document){
   if(I18N.lang==='fr')return;
   const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
   const nodes=[];let n;
-  while((n=w.nextNode()))nodes.push(n);
+  while((n=w.nextNode())){
+    /* Les données saisies (prénom, exercices personnalisés, notes) ne sont pas à traduire. */
+    if(n.parentElement?.closest('h1.page,.nm,.grow,.note,[data-user-content]'))continue;
+    nodes.push(n);
+  }
   nodes.forEach(node=>{
     const raw=node.nodeValue,key=raw.trim();
     if(!key||!I18N.dict[key])return;

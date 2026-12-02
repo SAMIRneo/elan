@@ -15,7 +15,7 @@
   --bg:#f7f8f4;--bg2:#edf0e8;--card:#fff;--card2:#f0f3ea;--card3:#e3e8da;
   --tx:#111a12;--mut:#59655c;--dim:#748074;--line:#dce3d5;--line2:#c6d0bf;
   --ac:#4f6b00;--ac-text:#3e5400;--ac-tx:#fff;--ac-soft:rgba(79,107,0,.11);
-  --ok:#1f8a58;--wa:#8a5a00;--bad:#c43b3b;--info:#3566b8;--hi:#8a5a00;--hot:#c43b3b;--good:#1f8a58;
+  --ok:#1f8a58;--wa:#8a5a00;--bad:#a82929;--info:#2d5aa0;--hi:#8a5a00;--hot:#c43b3b;--good:#1f8a58;
   --maj:#9a7428;--maj-hi:#fff6dc;
   --sh:0 16px 44px rgba(30,45,25,.14);--sh-glow:0 0 24px rgba(79,107,0,.14);
 }
@@ -434,3 +434,17 @@ button[disabled]{opacity:.4;cursor:not-allowed}
 .grid2 .row.between{gap:8px;flex-wrap:wrap}
 .grid2 .pill{white-space:nowrap;flex:none}
 .academy-lesson blockquote{margin:8px 0;padding-left:10px;border-left:2px solid var(--line2)}
+
+/* Accessibilité et lisibilité */
+.skip{position:absolute;left:-9999px;top:0;z-index:300;padding:10px 14px;background:var(--ac);color:var(--ac-tx);border-radius:8px;text-decoration:none;font-size:14px}
+.skip:focus{left:8px;top:8px}
+#view{scroll-margin-top:80px}
+html{color-scheme:dark}
+[data-theme="light"]{color-scheme:light}
+.nb{text-decoration:none;color:var(--dim)}
+.nb.on{color:var(--ac)}
+.pick-del{min-width:24px;min-height:24px}
+.card .seg button{font-size:12px}
+.set-cap{font-size:11px}
+.set-num{color:var(--mut)}
+.nb{font-size:12px}

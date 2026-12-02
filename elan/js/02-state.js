@@ -88,6 +88,7 @@ globalThis.sanitizeData=function sanitizeData(o){
   const inPal=s.pal||{},legacyBg=hex(s.bg)||'#0e1013',legacyAc=hex(s.accent)||'#ff7a52';
   const mkPal=(p,fb)=>({bg:hex(p?.bg)||fb.bg,ac:hex(p?.ac)||fb.ac});
   d.settings={theme:s.theme==='light'?'light':'dark',lang:s.lang==='en'?'en':'fr',coachHidden:s.coachHidden===true,
+    friendDefi:(()=>{const f=s.friendDefi;return f&&typeof f==='object'&&/^d\d+$/.test(String(f.id))&&/^\d{4}-\d{2}-\d{2}$/.test(String(f.date))?{id:String(f.id).slice(0,20),t:String(f.t||'').slice(0,80),date:String(f.date)}:null})(),
     period:['force','volume','endurance','equilibre'].includes(s.period)?s.period:'equilibre',notify:s.notify===true,notifyHour:clamp(N(s.notifyHour,19,0,23),0,23),lastNotify:typeof s.lastNotify==='string'?s.lastNotify:'',noticeLog:(()=>{const o={};for(const k of Object.keys(s.noticeLog||{}))if(/^[a-z0-9-]+$/.test(k)&&/^\d{4}-\d{2}-\d{2}$/.test(s.noticeLog[k]))o[k]=s.noticeLog[k];return o})(),lastBackup:typeof s.lastBackup==='string'?s.lastBackup:'',pal:{dark:mkPal(inPal.dark,{bg:legacyBg,ac:legacyAc}),light:mkPal(inPal.light,THEMES[0].l)}};
   const st=o.streak||{};
   d.streak={best:N(st.best,0,0,10000),rest:A(st.rest).map(Dt).slice(0,1000)};

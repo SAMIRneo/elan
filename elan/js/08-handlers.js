@@ -2,7 +2,12 @@
 /* ============ HANDLERS ============ */
 document.addEventListener('click',e=>{
   const go=e.target.closest('[data-go]');
-  if(go){closeSheet();navigate(go.dataset.go);return}
+  if(go){
+    closeSheet();const v=go.dataset.go;
+    if(!VIEWS[v])return;
+    if(location.hash==='#'+v)navigate(v);else location.hash=v;
+    return;
+  }
   const sub=e.target.closest('[data-sub]');
   if(sub){SUB[sub.dataset.sub]=sub.dataset.v;render();return}
   const a=e.target.closest('[data-act]');
