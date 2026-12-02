@@ -5,12 +5,7 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const assert = require('assert');
-const { webcrypto } = require('crypto');
-
-let pw;
-try { pw = require('playwright'); }
-catch { pw = require('C:/Users/samir/AppData/Local/npm-cache/_npx/e41f203b7505f1fb/node_modules/playwright'); }
-const { chromium } = pw;
+const { chromium } = require('playwright');
 
 const ROOT = path.resolve(__dirname, '../..');
 const ART = path.join(__dirname, 'artifacts');
@@ -402,31 +397,16 @@ async function addExo(page, query, name) {
     await shot('10-chiffrement.png');
   });
 
-  /* 9 — Licence signée (vérification hors-ligne) */
-  await scenario('9. Licence signée Ed25519', async ({ page, check }) => {
+  /* 9 — Licence : un fichier invalide est rejeté, sans secret local */
+  await scenario('9. Rejet d’une licence invalide', async ({ page, check }) => {
     await seed(page, 'lic');
-    const privPath = path.join(__dirname, '../../tools/license-private.txt');
-    let payload, sig, invalid = false;
-    if (fs.existsSync(privPath)) {
-      const key = await webcrypto.subtle.importKey('pkcs8', Buffer.from(fs.readFileSync(privPath, 'utf8').trim(), 'base64'), { name: 'Ed25519' }, false, ['sign']);
-      payload = { v: 1, plan: 'pro', email: 'test@elan.local', iat: new Date().toISOString(), exp: null };
-      sig = Buffer.from(await webcrypto.subtle.sign('Ed25519', key, new TextEncoder().encode(JSON.stringify(payload)))).toString('base64');
-    } else {
-      invalid = true; // hors CI : on vérifie au moins le rejet d'un fichier invalide
-      payload = { v: 1, plan: 'pro' }; sig = 'invalide';
-    }
-    const buffer = Buffer.from(JSON.stringify({ app: 'elan', payload, sig }));
+    const buffer = Buffer.from(JSON.stringify({ app: 'elan', payload: { v: 1, plan: 'pro' }, sig: 'invalide' }));
     await page.locator('[data-act="more"]').click();
     await page.locator('#sheet [data-go="profil"]').click();
     await page.locator('[data-act="license"]').click();
     await page.locator('[data-act="license-file"]').setInputFiles({ name: 'lic.json', mimeType: 'application/json', buffer });
     await page.waitForTimeout(500);
-    if (invalid) {
-      await check('licence invalide rejetée', async () => assert.strictEqual(await page.evaluate(() => JSON.parse(localStorage.getItem('el-v1:lic')).settings.license), null));
-    } else {
-      await check('licence Pro vérifiée et activée', async () => assert.strictEqual(await page.evaluate(() => JSON.parse(localStorage.getItem('el-v1:lic')).settings.license.plan), 'pro'));
-      await check('signature Ed25519 valide', async () => assert.ok(await page.evaluate(({ payload, sig }) => verifyLicenseFile({ app: 'elan', payload, sig }), { payload, sig })));
-    }
+    await check('licence invalide rejetée', async () => assert.strictEqual(await page.evaluate(() => JSON.parse(localStorage.getItem('el-v1:lic')).settings.license), null));
   });
 
   /* 10 — Service worker : precache et rechargement hors-ligne */
@@ -487,37 +467,30 @@ async function addExo(page, query, name) {
     } finally { await ctxB.close(); }
   });
 
-  /* 12 — Académie : catalogue, gating par formule, progression et quiz */
-  await scenario('12. Académie et formules', async ({ page, check }) => {
+  /* 12 — Académie : 9 cours / 35 leçons, progression et quiz */
+  await scenario('12. Académie — catalogue, progression et quiz', async ({ page, check }) => {
     await seed(page, 'aca');
     await page.locator('[data-act="more"]').click();
     await page.locator('#sheet [data-go="academy"]').click();
-    await check('3 parcours affichés', async () => {
-      const t = await page.locator('#view').innerText();
-      for (const n of ['Fondations', 'Hypertrophie', 'Transformation']) assert.ok(t.includes(n), n + ' absent');
-    });
-    await check('30 leçons chargées', async () => assert.strictEqual(await page.evaluate(() => ACADEMY.courses.reduce((n, c) => n + c.lessons.length, 0)), 30));
-    await page.locator('[data-act="aca-course"][data-id="fondations"]').click();
-    await check('leçons supérieures verrouillées en Départ', async () => assert.ok(await page.locator('[data-act="aca-locked"]').count() > 0));
-    await page.locator('[data-act="aca-open"][data-id="f1"]').click();
+    await check('9 cours et 35 leçons chargés', async () => assert.deepStrictEqual(
+      await page.evaluate(() => [ACADEMY.courses.length, ACADEMY.courses.reduce((n, c) => n + c.lessons.length, 0)]), [9, 35]));
+    await check('9 cartes de cours affichées', async () => assert.strictEqual(await page.locator('[data-act="aca-course"]').count(), 9));
+    await page.locator('[data-act="aca-course"][data-id="nutrition-geste"]').click();
+    await check('aucune leçon verrouillée', async () => assert.strictEqual(await page.locator('[data-act="aca-locked"]').count(), 0));
+    await page.locator('[data-act="aca-open"][data-id="ng-assiette"]').click();
+    await check('leçon ouverte dans une feuille', async () => assert.ok(await page.locator('#sheet').isVisible()));
     await page.locator('#sheet [data-act="aca-complete"]').click();
-    await check('leçon 1 terminée et sauvegardée', async () => assert.ok(await page.evaluate(() => !!JSON.parse(localStorage.getItem('el-v1:aca')).academy.done.f1)));
+    await check('leçon terminée et sauvegardée', async () => assert.ok(await page.evaluate(() => !!JSON.parse(localStorage.getItem('el-v1:aca')).academy.done['ng-assiette'])));
     await page.reload(); await page.waitForSelector('#view');
-    await check('progression persistée après reload', async () => assert.ok(await page.evaluate(() => !!D.academy.done.f1)));
-    await page.evaluate(() => {
-      D.settings.license = { plan: 'pro', email: 'test@elan.local', exp: '', caps: {}, sub: '', status: 'active', term: 'monthly', graceUntil: '' };
-      save();
-    });
-    await page.reload(); await page.waitForSelector('#view');
+    await check('progression persistée après reload', async () => assert.ok(await page.evaluate(() => !!D.academy.done['ng-assiette'])));
     await page.locator('[data-act="more"]').click();
     await page.locator('#sheet [data-go="academy"]').click();
-    await page.locator('[data-act="aca-course"][data-id="fondations"]').click();
-    await check('leçon Pro débloquée', async () => assert.strictEqual(await page.locator('[data-act="aca-open"][data-id="f6"]').count(), 1));
-    await page.locator('[data-act="aca-open"][data-id="f5"]').click();
-    await page.locator('#sheet input[name="aca-q-0"][value="1"]').check();
-    await page.locator('#sheet input[name="aca-q-1"][value="1"]').check();
+    await page.locator('[data-act="aca-course"][data-id="muscu-geste"]').click();
+    await page.locator('[data-act="aca-open"][data-id="mg-surcharge"]').click();
+    const answer = await page.evaluate(() => ACADEMY.courses.flatMap(c => c.lessons).find(l => l.id === 'mg-surcharge').quiz[0].answer);
+    await page.locator(`#sheet input[name="aca-q-0"][value="${answer}"]`).check();
     await page.locator('#sheet [data-act="aca-complete"]').click();
-    await check('score du quiz stocké', async () => assert.strictEqual(await page.evaluate(() => D.academy.done.f5.score), 2));
+    await check('score du quiz stocké', async () => assert.strictEqual(await page.evaluate(() => D.academy.done['mg-surcharge'].score), 1));
     await check('pack invalide rejeté', async () => assert.strictEqual(await page.evaluate(() => validateAcademyPack({ schema: 1, courses: [] })), false));
   });
 

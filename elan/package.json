@@ -1,0 +1,12 @@
+{
+  "name": "elan",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Application de coaching fitness locale, hors ligne et sans compte",
+  "scripts": {
+    "test:e2e": "node tests/e2e/run.js"
+  },
+  "devDependencies": {
+    "playwright": "^1.55.0"
+  }
+}
