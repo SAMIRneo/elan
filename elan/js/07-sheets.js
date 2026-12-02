@@ -52,14 +52,10 @@ globalThis.onboarding=function onboarding(){
     <div class="center"><div class="logo" style="justify-content:center;font-size:32px">élan<span class="dotac"></span></div>
       <p class="sub" style="margin-top:8px">Musculation, cardio, régularité.</p></div>
     <div class="card" style="margin-top:28px">
-      <b>Comment t'appelles-tu ?</b><input class="f" id="ob-prenom" placeholder="Prénom" style="margin-top:8px">
-      <label class="f">Sexe</label><select class="f" id="ob-sexe"><option value="homme">Homme</option><option value="femme">Femme</option></select>
-      <div class="grid2"><div><label class="f">Âge</label><input class="f" id="ob-age" type="text" value="28"></div>
-        <div><label class="f">Taille (cm)</label><input class="f" id="ob-taille" type="text" value="175"></div></div>
-      <label class="f">Poids (kg)</label><input class="f" id="ob-poids" type="text" inputmode="decimal" value="75">
-      <label class="f">Objectif</label><input class="f" id="ob-objectif" value="Progresser">
-      <div class="grid2"><div><label class="f">Muscu / sem.</label><input class="f" id="ob-rm" type="text" value="3"></div>
-        <div><label class="f">Cardio / sem.</label><input class="f" id="ob-rc" type="text" value="2"></div></div>
+      <label class="f" for="ob-prenom">Comment t'appelles-tu ?</label><input class="f" id="ob-prenom" placeholder="Prénom" style="margin-top:8px">
+      <label class="f" for="ob-objectif" style="margin-top:16px">Ton objectif</label>
+      <div class="seg" style="margin-top:8px">${['Progresser','Prendre du muscle','Perdre du gras'].map(g=>`<button class="${(SUB.obGoal||'Progresser')===g?'on':''}" data-act="obgoal" data-v="${esc(g)}">${esc(g)}</button>`).join('')}</div>
+      <p class="tiny muted" style="margin-top:14px">Deux réponses suffisent. Tu pourras affiner ton profil plus tard, depuis ton compte.</p>
       <button class="btn pri block" style="margin-top:16px;min-height:56px" data-act="obdone">C'est parti →</button>
     </div>
   </div>`;

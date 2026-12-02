@@ -5,8 +5,8 @@
    renvoie une réponse. Les données passent en DTLS de pair à pair.
    ============================================================ */
 globalThis.SYNC_PC=null;globalThis.SYNC_DC=null;globalThis.SYNC_BUF='';
-globalThis.b64u=s=>btoa(unescape(encodeURIComponent(s))).replace(/=/g,'').replace(/\+/g,'-').replace(/\//g,'_');
-globalThis.unb64u=s=>decodeURIComponent(escape(atob(String(s).trim().replace(/-/g,'+').replace(/_/g,'/'))));
+globalThis.b64u=s=>{let x='';for(const c of new TextEncoder().encode(s))x+=String.fromCharCode(c);return btoa(x).replace(/=/g,'').replace(/\+/g,'-').replace(/\//g,'_')};
+globalThis.unb64u=s=>{const x=atob(String(s).trim().replace(/-/g,'+').replace(/_/g,'/'));const b=new Uint8Array(x.length);for(let i=0;i<x.length;i++)b[i]=x.charCodeAt(i);return new TextDecoder().decode(b)};
 globalThis.syncWaitIce=function syncWaitIce(pc){
   return new Promise(res=>{
     if(pc.iceGatheringState==='complete')return res();
@@ -21,7 +21,10 @@ globalThis.syncPC=function syncPC(){
 }
 globalThis.syncWire=function syncWire(dc){
   dc.onmessage=e=>syncReceive(e.data);
-  dc.onopen=()=>toast('Pair connecté — tu peux envoyer tes données');
+  dc.onopen=()=>{
+    toast('Pair connecté — tu peux envoyer tes données');
+    $$('[data-act="sync-send"]').forEach(b=>{b.disabled=false;b.textContent='Envoyer mes données'});
+  };
 }
 globalThis.syncHost=async function syncHost(){
   if(!('RTCPeerConnection' in window)){toast('WebRTC indisponible');return}
@@ -52,7 +55,7 @@ globalThis.syncJoin=async function syncJoin(){
 }
 globalThis.syncSheet=function syncSheet(role,code,isHost){
   openSheet('Sync P2P — '+role,`
-    <div class="hint">Échange ce code avec l'autre appareil. Les données ne passent que par WebRTC.</div>
+    <div class="hint">Deux appareils sur le même réseau. Échange ce code à usage unique. Seules tes séances, mesures, poids, humeurs et ta progression d'Académie sont transférées — pas tes photos.</div>
     <label class="f">Code à envoyer</label>
     <textarea class="f" id="sync-code" style="min-height:80px;font-size:10px">${esc(code)}</textarea>
     <button class="btn sm block" style="margin-top:6px" data-act="sync-copy">Copier le code</button>
@@ -61,7 +64,7 @@ globalThis.syncSheet=function syncSheet(role,code,isHost){
       <textarea class="f" id="sync-answer" style="min-height:80px;font-size:10px"></textarea>
       <button class="btn pri block" style="margin-top:8px" data-act="sync-finish">Établir la connexion</button>`
     :`<button class="btn pri block" style="margin-top:8px" data-act="sync-ready">Connexion établie</button>`}
-    <button class="btn block" style="margin-top:8px" data-act="sync-send">Envoyer mes données</button>`);
+    <button class="btn block" style="margin-top:8px" data-act="sync-send" ${SYNC_DC?.readyState==='open'?'':'disabled'}>${SYNC_DC?.readyState==='open'?'Envoyer mes données':'En attente de connexion'}</button>`);
 }
 globalThis.syncFinish=async function syncFinish(){
   const code=val('#sync-answer').trim();if(!code){toast('Colle la réponse');return}
@@ -70,7 +73,12 @@ globalThis.syncFinish=async function syncFinish(){
 }
 globalThis.syncSend=function syncSend(){
   if(!SYNC_DC||SYNC_DC.readyState!=='open'){toast('Pas de connexion P2P active');return}
-  const payload=JSON.stringify({v:1,data:D,from:ymd()}),size=8000;
+  /* Whitelist : jamais de photos ni de paramètres d'identification dans un échange entre pairs. */
+  const d=D,shared={v:d.v,created:d.created,profile:{prenom:d.profile.prenom,sexe:d.profile.sexe,age:d.profile.age,taille:d.profile.taille,poids:d.profile.poids,objectif:d.profile.objectif,rythme:d.profile.rythme},
+    activities:d.activities,weights:d.weights,customExos:d.customExos,programs:d.programs,measurements:d.measurements,records:d.records,moods:d.moods,challenges:d.challenges,
+    nutrition:d.nutrition,badges:d.badges,settings:{theme:d.settings.theme,lang:d.settings.lang,coachHidden:d.settings.coachHidden,period:d.settings.period,notify:d.settings.notify,notifyHour:d.settings.notifyHour},
+    streak:d.streak,gems:d.gems,gemLog:d.gemLog,cosmetics:d.cosmetics,academy:d.academy};
+  const payload=JSON.stringify({v:1,data:shared,from:ymd()}),size=8000;
   for(let i=0;i<payload.length;i+=size)SYNC_DC.send(JSON.stringify({b:payload.slice(i,i+size)}));
   SYNC_DC.send(JSON.stringify({end:true,len:payload.length}));
   toast('Données envoyées ('+Math.ceil(payload.length/1024)+' Ko)');
@@ -78,21 +86,26 @@ globalThis.syncSend=function syncSend(){
 globalThis.syncReceive=function syncReceive(raw){
   const m=safeParse(raw,null);if(!m)return;
   if(m.end){
+    if(Number(m.len)!==SYNC_BUF.length){SYNC_BUF='';toast('Transfert incomplet — rien n’a été appliqué');return}
     const obj=safeParse(SYNC_BUF,null);
     const clean=sanitizeData(obj&&obj.data?obj.data:obj);SYNC_BUF='';
     if(!clean){toast('Données reçues incompatibles');return}
     if(!confirm2('Remplacer tes données par celles de l’autre appareil ? Une sauvegarde locale est conservée.'))return;
     if(!safeSet('el-p2p-backup:'+CUR,D)){toast('Sauvegarde impossible');return}
     adoptData(clean);closeSheet();navigate(VIEW);toast('Synchronisation terminée');
-  }else SYNC_BUF+=m.b||'';
+  }else{
+    const part=String(m.b||'');
+    if(SYNC_BUF.length+part.length>25*1024*1024){SYNC_BUF='';toast('Données reçues trop volumineuses — transfert annulé');return}
+    SYNC_BUF+=part;
+  }
 }
 globalThis.syncSheetButton=function syncSheetButton(){
   return `<div class="card"><b class="small">Sync P2P (gratuite)</b>
-    <div class="tiny muted" style="margin:8px 0">Aucun serveur : deux appareils, un code échangé, données chiffrées de pair à pair.</div>
+    <div class="tiny muted" style="margin:8px 0">Deux appareils sur le même réseau, sans compte ni serveur. Séances et progression uniquement — pas tes photos.</div>
     <div class="row" style="gap:6px">
       <button class="btn sm grow" data-act="sync-host">Créer une session</button>
       <button class="btn sm grow" data-act="sync-join-open">Rejoindre</button>
     </div>
-    <button class="btn sm block" style="margin-top:6px" data-act="sync-send">Envoyer mes données</button>
+    <button class="btn sm block" style="margin-top:6px" data-act="sync-send" ${SYNC_DC?.readyState==='open'?'':'disabled'}>${SYNC_DC?.readyState==='open'?'Envoyer mes données':'En attente de connexion'}</button>
   </div>`;
 }

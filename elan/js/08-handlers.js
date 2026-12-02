@@ -46,8 +46,15 @@ document.addEventListener('click',e=>{
     case 'aca-next':academyOpenNext();break;
     case 'aca-complete':{
       const f=academyFind(id),qs=(f&&f.lesson.quiz)||[];
-      let score=0;
-      qs.forEach((q,qi)=>{const el=document.querySelector(`#sheet input[name="aca-q-${qi}"]:checked`);if(el&&+el.value===q.answer)score++});
+      let score=0,answered=0,firstWrong=null;
+      qs.forEach((q,qi)=>{
+        const el=document.querySelector(`#sheet input[name="aca-q-${qi}"]:checked`);
+        if(el)answered++;
+        if(el&&+el.value===q.answer)score++;
+        else if(el&&firstWrong===null)firstWrong=q.why;
+      });
+      if(answered<qs.length){toast('Réponds au quiz avant de terminer la leçon');break}
+      if(score<qs.length){toast(firstWrong||'Pas tout à fait — relis la leçon');break}
       completeAcademyLesson(id,qs.length?score:null);break;
     }
     case 'aca-import':$('#aca-file')?.click();break;
@@ -123,6 +130,12 @@ document.addEventListener('click',e=>{
       commit();break;
     }
     case 'mood':D.moods[ymd()]=+v;commit();toast('Humeur notée');break;
+    case 'wrepeat':{
+      const last=[...D.activities].reverse().find(a=>a.type==='muscu'&&(a.exos||[]).length);
+      if(!last){toast('Aucune séance à répéter');break}
+      EDIT.workout={prog:last.prog||'libre',exos:last.exos.map(e=>({id:e.id,nom:e.nom,sets:(e.sets||[]).map(s=>({kg:s.kg,reps:s.reps})),note:e.note||''}))};
+      EDIT.wDuree=String(last.duree||'');navigate('muscu');toast('Dernière séance reprise — modifie les charges');break;
+    }
     case 'new':openSheet('Nouvelle activité',`
       <div class="grid2">
         <button class="card" style="margin:0;text-align:left" data-go="muscu"><div style="font-size:32px"></div><b>Musculation</b><div class="tiny muted">Charges · reps · séries</div></button>
@@ -259,14 +272,20 @@ document.addEventListener('click',e=>{
         D=blank();EDIT={};SUB={};commit();toast('Données effacées');
       }break;
     /* --- comptes / onboarding --- */
+    case 'obgoal':
+      SUB.obGoal=id;
+      $$('[data-act="obgoal"]').forEach(b=>b.classList.toggle('on',b.dataset.v===id));
+      break;
     case 'obdone':{
       if(!ACCTS.length){
         CUR=uid();ACCTS.push({id:CUR,nom:val('#ob-prenom').trim()||'Mon compte'});
-        localStorage.setItem('sg-accounts',JSON.stringify(ACCTS));localStorage.setItem('sg-current',CUR);
-        D=blank();
+        safeSet('sg-accounts',ACCTS);safeSetRaw('sg-current',CUR);
+        adoptData(blank());
       }
-      Object.assign(D.profile,{prenom:val('#ob-prenom').trim().slice(0,40),sexe:val('#ob-sexe')==='femme'?'femme':'homme',age:clamp(numv('#ob-age')||28,10,120),taille:clamp(numv('#ob-taille')||175,100,230),poids:clamp(numv('#ob-poids')||75,20,400),objectif:val('#ob-objectif').trim().slice(0,80)||'Progresser',rythme:{muscu:clamp(numv('#ob-rm')||3,0,14),cardio:clamp(numv('#ob-rc')||2,0,14)}});
-      D.created=ymd();save();navigate('today');toast('Bienvenue dans Élan');break;
+      D.profile.prenom=val('#ob-prenom').trim().slice(0,40)||'Moi';
+      D.profile.objectif=SUB.obGoal||'Progresser';
+      SUB.obGoal='';
+      D.created=ymd();save();navigate('today');toast('Bienvenue — fais ta première séance');break;
     }
     case 'newacct':openSheet('Nouveau compte',`<label class="f">Nom du compte</label><input class="f" id="na-nom" placeholder="Ex : Moi, Sport…">
       <button class="btn pri block" style="margin-top:12px" data-act="saveAcct">Créer</button>`);break;

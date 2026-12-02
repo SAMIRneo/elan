@@ -73,7 +73,8 @@ globalThis.academyLessonHTML = function academyLessonHTML(id){
   const quiz=(l.quiz||[]).map((q,qi)=>`<div class="card" style="margin:10px 0"><b class="small">${esc(q.q)}</b>${(q.choices||[]).map((ch,ci)=>`<label class="row" style="gap:8px;margin-top:8px;min-height:44px"><input type="radio" name="aca-q-${qi}" value="${ci}"><span class="small">${esc(ch)}</span></label>`).join('')}</div>`).join('');
   return `<div class="tiny muted">${esc(f.course.titre)} · ${esc(l.duree)} min${done?' · terminée':''}</div>
     ${blocs}${quiz}
-    <button class="btn pri block" style="margin-top:14px" data-act="aca-complete" data-id="${esc(l.id)}">Terminer la leçon</button>`;
+    <button class="btn pri block" style="margin-top:14px" data-act="aca-complete" data-id="${esc(l.id)}">Terminer la leçon</button>
+    ${(()=>{const i=(f.course.lessons||[]).findIndex(x=>x.id===l.id),n=f.course.lessons[i+1];return n?`<button class="btn block" style="margin-top:8px" data-act="aca-open" data-id="${esc(n.id)}">Leçon suivante →</button>`:''})()}`;
 };
 globalThis.openAcademyLesson = function openAcademyLesson(id){
   const f=academyFind(id);

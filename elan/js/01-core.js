@@ -209,6 +209,7 @@ globalThis.MUSCU_EXOS=[
   {id:'etirement',nom:'Étirements globals',grp:'Général',cat:'stretch'}
 ];
 globalThis.DEF_PROGRAMS=[
+  {id:'debut',nom:'Débutant · poids du corps',ic:'',exos:['pompes','squat','fentes','planche']},
   {id:'push',nom:'Push',ic:'',exos:['dev-couch','dev-incline','dev-mil','lat-lateral','dips','poulie-triceps']},
   {id:'pull',nom:'Pull',ic:'',exos:['tirage-lat','row-barre','row-halteres','row-face','curl-biceps','deadlift']},
   {id:'legs',nom:'Legs',ic:'',exos:['squat','leg-press','fentes','curl-ischio','mollets','ab-crunch']},

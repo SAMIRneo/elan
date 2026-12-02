@@ -273,6 +273,11 @@ async function addExo(page, query, name) {
       d.activities.push({ id: 'prev1', date: '2026-11-27', type: 'muscu', program: 'Push',
         exos: [{ id: 'dev-couch', nom: 'Développé couché (barre)', sets: [{ kg: '40', reps: '8' }], note: '' }],
         duree: 45, avis: 0, note: '', mids: [], rids: [] });
+      for (const [id,date] of [['prev2','2026-11-28'],['prev3','2026-11-29']]) {
+        d.activities.push({ id, date, type: 'muscu', program: 'Legs',
+          exos: [{ id: 'squat', nom: 'Squat', sets: [{ kg: '60', reps: '10' }], note: '' }],
+          duree: 40, avis: 0, note: '', mids: [], rids: [] });
+      }
       localStorage.setItem(key, JSON.stringify(d));
     });
     await page.reload(); await page.waitForSelector('#view');
@@ -281,6 +286,7 @@ async function addExo(page, query, name) {
     await check('suggestion « Prochain pas » sur Jour', () => assert.ok(jour.toLowerCase().includes('prochain pas') && jour.includes('42,5'), jour.slice(-240)));
 
     await goNav(page, 'muscu');
+    await page.locator('[data-act="wprog"][data-id="push"]').click();
     await check('suggestion affichée dans la séance', async () => assert.ok((await page.locator('#view').innerText()).includes('Suivant : 42,5 kg')));
 
     await page.locator('[data-act="rest-start"][data-v="60"]').click();
@@ -478,6 +484,8 @@ async function addExo(page, query, name) {
     await check('aucune leçon verrouillée', async () => assert.strictEqual(await page.locator('[data-act="aca-locked"]').count(), 0));
     await page.locator('[data-act="aca-open"][data-id="ng-assiette"]').click();
     await check('leçon ouverte dans une feuille', async () => assert.ok(await page.locator('#sheet').isVisible()));
+    const firstAnswer = await page.evaluate(() => ACADEMY.courses.flatMap(c => c.lessons).find(l => l.id === 'ng-assiette').quiz[0].answer);
+    await page.locator(`#sheet input[name="aca-q-0"][value="${firstAnswer}"]`).check();
     await page.locator('#sheet [data-act="aca-complete"]').click();
     await check('leçon terminée et sauvegardée', async () => assert.ok(await page.evaluate(() => !!JSON.parse(localStorage.getItem('el-v1:aca')).academy.done['ng-assiette'])));
     await page.reload(); await page.waitForSelector('#view');

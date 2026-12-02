@@ -17,6 +17,7 @@ VIEWS.today=()=>{
   <p class="sub">${fmtDate(d,{weekday:'long',day:'numeric',month:'long'})}</p>
 
   <button class="btn pri block" style="margin:16px 0 0;min-height:54px" data-act="new">${icon('plus')} Nouvelle séance</button>
+  ${D.activities.some(a=>a.type==='muscu'&&(a.exos||[]).length)?`<button class="btn block" style="margin-top:8px" data-act="wrepeat">↻ Répéter ma dernière séance</button>`:''}
 
   <div class="bento">
     <div class="card hero span2">
@@ -177,7 +178,7 @@ globalThis.ensureWorkout=function ensureWorkout(){
   return EDIT.workout;
 }
 globalThis.muscuSeance=function muscuSeance(){
-  const w=ensureWorkout();
+  const w=ensureWorkout(),sessions=D.activities.filter(a=>a.type==='muscu').length;
   return `${restHTML()}
   <div class="card">
     <label class="f">Programme</label>
@@ -188,7 +189,7 @@ globalThis.muscuSeance=function muscuSeance(){
     <div class="row between"><b>Exercices de la séance</b><span class="pill">${w.exos.length} exo · ${w.exos.reduce((n,e)=>n+(e.sets||[]).length,0)} séries</span></div>
     <div class="tiny muted" style="margin:6px 0 8px">Laisse vide si tu n'as pas fait l'exercice.</div>
     ${w.exos.map((e,i)=>{
-      const hint=overloadHint(e.nom),sug=nextSuggestion(e.nom);
+      const hint=overloadHint(e.nom),sug=sessions>=3?nextSuggestion(e.nom):null;
       return `<div class="exo-block">
         <div class="exo-head">${exFigure(exoById(e.id)||e.nom)}<div class="nm">${esc(e.nom)}${hint?`<div class="tiny muted">Dernière fois : ${esc(hint)}</div>`:''}${sug?`<div class="tiny ac">Suivant : ${fmtNum(sug.kg)} kg × ${sug.reps} · 1RM ${fmtNum(sug.oneRM)}</div>`:''}</div>
           <button class="btn sm gh" data-act="wrm" data-i="${i}" title="Retirer l'exercice" aria-label="Retirer ${esc(e.nom)}">✕</button></div>
@@ -200,7 +201,7 @@ globalThis.muscuSeance=function muscuSeance(){
           <button class="set-del" data-act="wsetdel" data-i="${i}" data-s="${j}" title="Supprimer la série ${j+1}" aria-label="Supprimer la série ${j+1}">✕</button>
         </div>`).join('')}
         <button class="set-add" data-act="wsetadd" data-i="${i}">＋ Ajouter une série</button>
-        ${hint?`<button class="btn sm gh" style="margin-top:6px" data-act="surcharge" data-i="${i}">Surcharge</button>`:''}
+        ${hint&&sessions>=3?`<button class="btn sm gh" style="margin-top:6px" data-act="surcharge" data-i="${i}">Surcharge</button>`:''}
       </div>`}).join('')||'<div class="empty tiny">Aucun exercice.</div>'}
     <button class="btn block" style="margin-top:12px" data-act="wadd">＋ Ajouter un exercice</button>
   </div>
