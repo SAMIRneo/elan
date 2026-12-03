@@ -49,7 +49,7 @@ Aucun compte externe n'est nécessaire :
 
 ## Landing page (GTM)
 
-`landing/index.html` : page statique autonome qui reprend le design system Athlete OS — comparatif honnête Hevy vs Élan, 6 fonctionnalités, section confidentialité, tarifs prévus (gratuit / Pro / Lifetime) et FAQ. Aucun dépendance, aucun script, responsive 390 → 1440 px. Elle est precachée par le service worker (`CACHE` `elan-v80`) et accessible en `https://samirneo.github.io/elan/landing/`.
+`landing/index.html` : page statique autonome qui reprend le design system Athlete OS — comparatif honnête Hevy vs Élan, 6 fonctionnalités, section confidentialité, tarifs prévus (gratuit / Pro / Lifetime) et FAQ. Aucun dépendance, aucun script, responsive 390 → 1440 px. Elle est precachée par le service worker (`CACHE` `elan-v81`) et accessible en `https://samirneo.github.io/elan/landing/`.
 
 ## Phases 2 à 4 — intelligence, portabilité, écosystème
 

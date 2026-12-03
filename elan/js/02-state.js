@@ -214,6 +214,7 @@ globalThis.themeColor=function themeColor(raw,dark){
   if(!dark){let guard=0;while(luminance(t)>.18&&guard++<20)t=shade(t,-12)}
   return {c,text:dark?c:t};
 }
+/* DESIGN SYSTEM — source unique des tokens de couleur (échelle r1..r4 / s1..s6 dans styles.css :root). */
 globalThis._themeKey='';
 globalThis.applyTheme=function applyTheme(){
   const dark=(D?.settings.theme||'dark')==='dark';
